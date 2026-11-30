@@ -1,14 +1,15 @@
 관광빅데이터: 로컬 파일에 내용이 없어 실제 주소의 지난 자료를 받아 둡니다 — https://borapin.web.app/data/trend.json (시·군 160곳)
 지난 자료를 두었어요 → src/data/trend.json, public/data/trend.json
-방문자(all) 예시 [{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"3","daywkDivNm":"수요일","touDivCd":"1","touDivNm":"현지인(a)","touNum":"183788.5","baseYmd":"20261014"},{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"3","daywkDivNm":"수요일","touDivCd":"2","touDivNm":"외지인(b)","touNum":"430885.0","baseYmd":"20261014"}] 
+방문자(all) 예시 [{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"4","daywkDivNm":"목요일","touDivCd":"1","touDivNm":"현지인(a)","touNum":"178888.5","baseYmd":"20261015"},{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"4","daywkDivNm":"목요일","touDivCd":"2","touDivNm":"외지인(b)","touNum":"415086.0","baseYmd":"20261015"}] 
 방문자 받는 방식: 전체 한 번에(쪽으로)
-자료가 있는 마지막 날 2026-10-30 (어제보다 29일 전) → 최근 2026-10-03~2026-10-30, 작년 2025-10-04~2025-10-31
-방문자 원본 예시 [{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"6","daywkDivNm":"토요일","touDivCd":"1","touDivNm":"현지인(a)","touNum":"116375.0","baseYmd":"20261003"},{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"6","daywkDivNm":"토요일","touDivCd":"2","touDivNm":"외지인(b)","touNum":"561620.5","baseYmd":"20261003"}]
+자료가 있는 마지막 날 2026-10-31 (어제보다 29일 전) → 최근 2026-10-04~2026-10-31, 작년 2025-10-05~2025-11-01
+방문자 원본 예시 [{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"7","daywkDivNm":"일요일","touDivCd":"1","touDivNm":"현지인(a)","touNum":"108125.5","baseYmd":"20261004"},{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"7","daywkDivNm":"일요일","touDivCd":"2","touDivNm":"외지인(b)","touNum":"469213.5","baseYmd":"20261004"}]
 방문자: 최근 22596줄 → 시·군 160곳, 작년 22176줄 → 160곳 · 호출 53번
 연관 관광지 기준 달 202610
-연관 관광지 원본 예시 [{"baseYm":"202610","tAtsCd":"370a94de1961b98b7eda3dfb1f08cbe1","tAtsNm":"거잠포선착장","areaCd":"28","areaNm":"인천광역시","signguCd":"28155","signguNm":"영종구","rlteTatsCd":"38a26a16270ce8f2cf503ba9650b6c94","rlteTatsNm":"을왕리해수욕장","rlteRegnCd":"28","rlteRegnNm":"인천광역시","rlteSignguCd":"28155","rlteSignguNm":"영종구","rlteCtgryLclsNm":"관광지","rlteCtgryMclsNm":"자연관광","rlteCtgrySclsNm":"자연경관(하천/해양)","rlteRank":"1"},{"baseYm":"202610","tAtsCd":"370a94de1961b98b7eda3dfb1f08cbe1","tAtsNm":"거잠포선착장","areaCd":"28","areaNm":"인천광역시","signguCd":"28155","signguNm":"영종구","rlteTatsCd":"fa690646389708b9fa71d3bea7f765db","rlteTatsNm":"마시안해변","rlteRegnCd":"28","rlteRegnNm":"인천광역시","rlteSignguCd":"28155","rlteSignguNm":"영종구","rlteCtgryLclsNm":"관광지","rlteCtgryMclsNm":"자연관광","rlteCtgrySclsNm":"자연경관(하천/해양)","rlteRank":"2"}]
-붐빔 원본 예시 [{"baseYmd":"20261129","areaCd":"28","areaNm":"인천광역시","signguCd":"28200","signguNm":"남동구","tAtsNm":"논현포대","cnctrRate":"60.34"},{"baseYmd":"20261130","areaCd":"28","areaNm":"인천광역시","signguCd":"28200","signguNm":"남동구","tAtsNm":"논현포대","cnctrRate":"73.53"}]
-관광빅데이터: 시·군 160곳 (작년 비교 160곳 · 연관 137곳 · 붐빔 137곳) · 호출 557번 · 35초
-요즘 뜨는 곳: 과천시 12%, 고성군 9%, 안양시 6%, 성남시 3%, 오산시 3%, 양양군 3%, 서울 2%, 수원시 1%
-한적한 곳: 울릉군 4695, 영양군 4857, 장수군 6850, 양구군 8153, 화천군 12567, 청양군 13446, 장흥군 14521, 태백시 14855
+연관 관광지 원본 예시 [{"baseYm":"202610","tAtsCd":"3fba20a4125c4816db66636c0cff7b70","tAtsNm":"KT&G상상마당/부산","areaCd":"26","areaNm":"부산광역시","signguCd":"26230","signguNm":"부산진구","rlteTatsCd":"8877984a63c9640ad6a4dec3ef934719","rlteTatsNm":"롯데백화점/부산본점","rlteRegnCd":"26","rlteRegnNm":"부산광역시","rlteSignguCd":"26230","rlteSignguNm":"부산진구","rlteCtgryLclsNm":"관광지","rlteCtgryMclsNm":"쇼핑","rlteCtgrySclsNm":"백화점","rlteRank":"1"},{"baseYm":"202610","tAtsCd":"3fba20a4125c4816db66636c0cff7b70","tAtsNm":"KT&G상상마당/부산","areaCd":"26","areaNm":"부산광역시","signguCd":"26230","signguNm":"부산진구","rlteTatsCd":"88222e7e5f8172698373086e65c1fad1","rlteTatsNm":"해운대해수욕장","rlteRegnCd":"26","rlteRegnNm":"부산광역시","rlteSignguCd":"26350","rlteSignguNm":"해운대구","rlteCtgryLclsNm":"관광지","rlteCtgryMclsNm":"자연관광","rlteCtgrySclsNm":"자연경관(하천/해양)","rlteRank":"2"}]
+붐빔 원본 예시 [{"baseYmd":"20261130","areaCd":"26","areaNm":"부산광역시","signguCd":"26230","signguNm":"부산진구","tAtsNm":"KT&G 상상마당 부산","cnctrRate":"67.71"},{"baseYmd":"20261201","areaCd":"26","areaNm":"부산광역시","signguCd":"26230","signguNm":"부산진구","tAtsNm":"KT&G 상상마당 부산","cnctrRate":"66.27"}]
+areaBasedList1 44: fetch failed
+관광빅데이터: 시·군 160곳 (작년 비교 160곳 · 연관 137곳 · 붐빔 137곳) · 호출 565번 · 61초
+요즘 뜨는 곳: 과천시 10%, 안양시 6%, 양양군 4%, 성남시 3%, 오산시 3%, 서울 1%, 수원시 1%, 평택시 1%
+한적한 곳: 울릉군 4615, 영양군 4904, 장수군 6783, 양구군 8195, 화천군 12606, 청양군 13402, 장흥군 14535, 태백시 14789
 저장 → src/data/trend.json, public/data/trend.json
