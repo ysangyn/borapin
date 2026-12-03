@@ -24,6 +24,7 @@ export function loadStations(user: User | null): Promise<Station[]> {
       if (!r.ok) throw new Error(String(r.status));
       const j = (await r.json()) as { stations?: Station[] };
       const list = (j.stations ?? []).filter((s) => Array.isArray(s) && typeof s[0] === 'string' && Number.isFinite(s[1]) && Number.isFinite(s[2]));
+      if (list.length < 100) { memo = null; return list; } // 못 받았으면 다음에 다시
       try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), list })); } catch { /* 넘쳐도 이번엔 쓴다 */ }
       return list;
     } catch { memo = null; return []; }

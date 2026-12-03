@@ -425,13 +425,13 @@ async function handle(req: Request, env: Env): Promise<Response> {
       if (!rl7.success) return json({ error: 'too many requests', retry: 60 }, 429);
       try {
         const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'borapin/1.0 (+https://borapin.web.app)' }, body: `data=${encodeURIComponent(STATIONS_QUERY)}` });
-        if (!r.ok) return json({ error: 'upstream' }, 502);
+        if (!r.ok) return json({ stations: [], retry: true });
         const list = parseStations(await r.json());
-        if (list.length < 100) return json({ error: 'upstream' }, 502);
+        if (list.length < 100) return json({ stations: [], retry: true });
         const res = new Response(JSON.stringify({ stations: list }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=2592000' } });
         await caches.default.put(ck, res.clone());
         return new Response(res.body, { headers: { ...Object.fromEntries(res.headers), ...CORS } });
-      } catch { return json({ error: 'upstream' }, 502); }
+      } catch { return json({ stations: [], retry: true }); } // 오버패스가 바쁠 때가 잦다: 오류 대신 빈 목록(앱은 다음에 다시)
     }
     // 지금 여기 근처 관광지 (관광공사, 키는 Worker 비밀값 DATA_GO_KR_KEY)
     if (isNearby) {
