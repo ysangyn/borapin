@@ -2137,7 +2137,7 @@ button.pub-photo { cursor: zoom-in; }
 .guide-head { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 14px 2px; background: none; border: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
 .guide-head b { font-size: 15.5px; white-space: nowrap; }
 .guide-head .tiny { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.guide-chev { color: var(--ink3); font-size: 20px; transition: transform .15s; }
+.guide-chev { color: var(--ink3); transition: transform .15s; }
 .guide-sec.open .guide-chev { transform: rotate(90deg); }
 .guide-body { padding: 0 2px 14px; display: flex; flex-direction: column; gap: 10px; }
 .guide-dl { margin: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -2167,3 +2167,8 @@ button.pub-photo { cursor: zoom-in; }
 .city-guide .chips, .trip-brief .chips { gap: 6px; }
 /* 여행 탭: 위에 붙었을 때 아래 글이 비치지 않게 바탕을 깐다 */
 .seg.tabs { background: var(--page); padding-top: 6px; padding-bottom: 6px; box-shadow: 0 6px 10px -10px rgba(23, 20, 43, .5); }
+
+/* 흰 알림 위의 동작 글씨가 흐렸다 (12-04 점검) */
+.toast .toast-action { color: var(--violet); }
+/* 가이드 장 화살: 글자 대신 아이콘, 펼치면 아래로 */
+.guide-chev { display: grid; place-items: center; }

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { guideFor, type CityGuide } from '../lib/guides';
 import type { Place } from '../lib/types';
 import GuidePick from './GuidePick';
+import { Icon } from './ui';
 
 /**
  * 도시 가이드 (손으로 정리한 2층 자료): 들어가는 길 · 시내 교통 · 동네 · 근교 · 현지 요령 · 사 올 것.
@@ -16,7 +17,7 @@ export default function CityGuideView({ place, onAdd, onRemove, inPlan }: { plac
   const sec = (id: string, title: string, sub: string, body: React.ReactNode) => (
     <div className={'guide-sec' + (open === id ? ' open' : '')}>
       <button type="button" className="guide-head" aria-expanded={open === id} onClick={() => setOpen(open === id ? null : id)} data-testid={`guide-${id}`}>
-        <b>{title}</b><span className="tiny muted">{sub}</span><span className="guide-chev" aria-hidden="true">›</span>
+        <b>{title}</b><span className="tiny muted">{sub}</span><span className="guide-chev" aria-hidden="true"><Icon name="chev" size={16} /></span>
       </button>
       {open === id && <div className="guide-body">{body}</div>}
     </div>
