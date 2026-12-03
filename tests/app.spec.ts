@@ -1320,6 +1320,7 @@ test.describe.serial('보라핀 1단계', () => {
   });
 
   test('계획: 날짜 고르기는 달력. 떠나는 날 → 오는 날을 누르면 몇 박 며칠이 저절로 (사용자 의견 11-25)', async ({ page }) => {
+    test.setTimeout(120_000); // 달력 → 여행 만들기 → 떠나기 전 한눈에 → 가이드 → 예약까지 한 흐름
     // 환율은 CI가 날마다 받는 값이라 시험에서는 정해 둔 값으로
     await page.route('**/data/abroad.json', (r) => r.fulfill({ json: { fx: { TWD: 43.5 }, fxAt: '2026-12-02' } }));
     await signIn(page, OWNER);
@@ -1376,7 +1377,7 @@ test.describe.serial('보라핀 1단계', () => {
     await expect(page.getByTestId('plan-tab')).toContainText('지우펀');
 
     // 예약: 숙소 주소(현지 글자)를 넣으면 '주소'를 눌러 크게 보여 준다
-    await page.getByRole('button', { name: '준비' }).click();
+    await page.getByTestId('trip-tabs').getByRole('tab', { name: '준비' }).click();
     await page.getByTestId('booking-add').click();
     await page.getByRole('button', { name: '숙소' }).click();
     await page.getByLabel('예약 이름').fill('중산 호텔');
