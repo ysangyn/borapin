@@ -1,3 +1,4 @@
+import { josa } from 'es-hangul';
 import { useState } from 'react';
 import { useAuth } from '../lib/auth';
 import { useToast } from './ui';
@@ -66,7 +67,7 @@ export default function TripBrief({ trip, onOpenPlan }: { trip: Trip; onOpenPlan
     try {
       const order = (plan?.reduce((m, p) => Math.max(m, p.order), 0) ?? 0) + 1;
       await addPlan(trip.id, name, order, null, { kind });
-      toast(`'${name}'${kind === 'eat' ? ' 먹어 보기' : ''}를 일정에 넣었어요`, { label: '일정 보기', onClick: onOpenPlan });
+      toast(kind === 'eat' ? `'${name}' 먹어 보기를 일정에 넣었어요` : `'${name}'${josa.pick(name, '을/를')} 일정에 넣었어요`, { label: '일정 보기', onClick: onOpenPlan });
     } catch { toast('넣지 못했어요'); }
     setBusy(null);
   };
