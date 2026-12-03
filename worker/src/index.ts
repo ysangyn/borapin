@@ -19,6 +19,7 @@ import { bingQuery, parseBingRss, parseGoogleRss, type NewsItem } from './rss';
 import { about } from './about';
 import { nearby, spot } from './nearby';
 import { parseKakaoNear } from './kakaoParse';
+import { parseWeather, weatherUrl } from './weatherParse';
 import { overpassQuery, parseOsmNear, parseStations, STATIONS_QUERY } from './osmParse';
 import { parseStores, storeUrl } from './storeMatch';
 import { parseVideos, videoQuery, videosUrl } from './youtube';
@@ -311,7 +312,8 @@ async function handle(req: Request, env: Env): Promise<Response> {
     const isStores = req.method === 'GET' && url.pathname === '/stores';
     const isVideos = req.method === 'GET' && url.pathname === '/videos';
     const isStations = req.method === 'GET' && url.pathname === '/stations';
-    if (!isNews && !isPlace && !isGeo && !isNearby && !isSpot && !isFind && !isShops && !isAbout && !isStores && !isVideos && !isStations && (req.method !== 'POST' || !['/plan', '/answer'].includes(url.pathname))) return json({ error: 'not found' }, 404);
+    const isWeather = req.method === 'GET' && url.pathname === '/weather';
+    if (!isNews && !isPlace && !isGeo && !isNearby && !isSpot && !isFind && !isShops && !isAbout && !isStores && !isVideos && !isStations && !isWeather && (req.method !== 'POST' || !['/plan', '/answer'].includes(url.pathname))) return json({ error: 'not found' }, 404);
 
     const auth = req.headers.get('authorization') ?? '';
     const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
@@ -352,6 +354,24 @@ async function handle(req: Request, env: Env): Promise<Response> {
       res.headers.set('cache-control', `public, max-age=${j[0] ? 30 * 86400 : 600}`);
       await cache.put(key, res.clone());
       return res;
+    }
+    // 여행 날짜 날씨 예보 (Open-Meteo, 3시간 캐시). 자리는 소수 둘째 자리까지만 보낸다
+    if (isWeather) {
+      const lat = Number(url.searchParams.get('lat')), lng = Number(url.searchParams.get('lng'));
+      const from = url.searchParams.get('from') ?? '', to = url.searchParams.get('to') ?? '';
+      const day = /^\d{4}-\d{2}-\d{2}$/;
+      if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180 || !day.test(from) || !day.test(to) || to < from) return json({ error: 'bad request' }, 400);
+      const ck = new Request(`https://cache.borapin/weather?${lat.toFixed(2)},${lng.toFixed(2)},${from},${to}`);
+      const hit = await caches.default.match(ck);
+      if (hit) return new Response(hit.body, { headers: { ...Object.fromEntries(hit.headers), ...CORS } });
+      const rl8 = await env.PER_USER.limit({ key: who.uid });
+      if (!rl8.success) return json({ error: 'too many requests', retry: 60 }, 429);
+      const r = await fetch(weatherUrl(lat, lng, from, to)).catch(() => null);
+      const days = r && r.ok ? parseWeather(await r.json().catch(() => null)) : [];
+      if (!days.length) return json({ days: [] });
+      const res = new Response(JSON.stringify({ days }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=10800' } });
+      await caches.default.put(ck, res.clone());
+      return new Response(res.body, { headers: { ...Object.fromEntries(res.headers), ...CORS } });
     }
     // 국내 역 목록 (+ 창의 역 이름 찾기·오타 보정은 앱에서). 오픈스트리트맵, 30일 캐시
     if (isStations) {

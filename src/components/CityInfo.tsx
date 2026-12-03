@@ -14,7 +14,7 @@ import { wearLine, type CityClimate } from '../lib/wear';
 
 /** 도시 달별 기후는 도시 카드를 열 때만 받는다 (첫 묶음에 넣지 않게) */
 let WEAR: Record<string, CityClimate> | null = null;
-function useWear(key: string) {
+export function useWear(key: string) {
   const [c, setC] = useState<CityClimate | null>(() => WEAR?.[key] ?? null);
   useEffect(() => {
     let on = true;

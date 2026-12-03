@@ -5,6 +5,8 @@ import { useAuth, displayName } from '../lib/auth';
 import { createPlace, useTrips } from '../lib/data';
 import { fetchNearby, fetchShops, fetchStores, here, walkText, type NearbyItem } from '../lib/nearby';
 import { matchStore, type Store } from '../lib/storeMatch';
+import FxCalc from '../components/FxCalc';
+import { cityFor, useWorld } from '../lib/world';
 import { useMute, usePubsFor } from '../lib/pub';
 import { againCounts } from '../lib/pubShape';
 import { KAKAO_NAME_UNTIL_MATCH, pickFromItem, type Pick, type Pos } from '../lib/herePick';
@@ -121,6 +123,7 @@ export default function HerePage() {
           <>
             <div className="here-where small muted" data-testid="here-pos">{where ? `${placeLabel(where)}${region ? ' · 지금 있는 곳' : ''}` : ''}{trip ? ` · ${trip.title} 중` : ''}</div>
             <b className="jua" style={{ fontSize: 22 }} aria-live="polite">{msg}</b>
+            {where?.t === 'country' && <HereFx place={where} />}
             {!!items?.length && (
               <div className="here-list" data-testid="here-list">
                 {items.slice(0, shown).map((it) => (
@@ -166,5 +169,17 @@ export default function HerePage() {
         )}
       </div>
     </>
+  );
+}
+
+/** 해외에 있을 때: 가격표를 바로 원화로 (접어 두고, 누르면 펼친다) */
+function HereFx({ place }: { place: Place }) {
+  const w = cityFor(useWorld(), place);
+  if (!w) return null;
+  return (
+    <details className="here-fx card white" data-testid="here-fx">
+      <summary>환율 계산 · 가격표를 우리 돈으로</summary>
+      <FxCalc cur={w.cur} compact />
+    </details>
   );
 }

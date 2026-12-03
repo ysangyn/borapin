@@ -1308,6 +1308,8 @@ test.describe.serial('보라핀 1단계', () => {
   });
 
   test('계획: 날짜 고르기는 달력. 떠나는 날 → 오는 날을 누르면 몇 박 며칠이 저절로 (사용자 의견 11-25)', async ({ page }) => {
+    // 환율은 CI가 날마다 받는 값이라 시험에서는 정해 둔 값으로
+    await page.route('**/data/abroad.json', (r) => r.fulfill({ json: { fx: { TWD: 43.5 }, fxAt: '2026-12-02' } }));
     await signIn(page, OWNER);
     await page.goto('/plan?place=country:TWN:%ED%83%80%EC%9D%B4%EB%B2%A0%EC%9D%B4');
     await page.getByRole('button', { name: '날짜 고르기' }).click();
@@ -1323,6 +1325,31 @@ test.describe.serial('보라핀 1단계', () => {
     await expect(page.getByTestId('mcal-sum')).toContainText('3박 4일');
     await expect(cal.getByRole('gridcell', { name: /오는 날/ })).toHaveCount(1);
     await shot(page, '33-plan-calendar');
+
+    // 만든 여행의 개요: 떠나기 전 한눈에 — 날씨·환율 계산·대표 볼거리(눌러서 일정에) (사용자 의견 12-03)
+    await page.getByTestId('planner-make').click();
+    await expect(page).toHaveURL(/\/trips\/[^/?]+\/plan-next/);
+    await page.goto(page.url().replace(/\/plan-next.*$/, ''));
+    const brief = page.getByTestId('trip-brief');
+    await expect(brief.getByTestId('brief-weather')).toContainText(/낮 \d+°/);
+    // 환율 계산: 대만 달러 350 × 2 = 700 × 43.5원 = 30,450 → 30,500원. 거꾸로 5만 원은 1,149 대만달러
+    await expect(brief.getByTestId('fx-rate')).toContainText('43.5원');
+    await brief.getByTestId('fx-input').fill('350×2');
+    await expect(brief.getByTestId('fx-out')).toContainText('30,500원');
+    await brief.getByTestId('fx-fee').check();
+    await expect(brief.getByTestId('fx-out')).toContainText('30,900원');
+    await shot(page, '33b-trip-brief');
+    await brief.getByTestId('fx-swap').click();
+    await brief.getByTestId('fx-input').fill('50000');
+    await expect(brief.getByTestId('fx-out')).toContainText(/1,13\d/); // 수수료 1.5% 켠 채: 50000 ÷ (43.5 × 1.015)
+    // 대표 볼거리를 누르면 일정에 들어가고 ✓로 바뀐다
+    const pick = brief.getByTestId('brief-pick').first();
+    const name = (await pick.innerText()).replace('＋', '').trim();
+    await pick.click();
+    await expect(page.getByRole('status')).toContainText('일정에 넣었어요');
+    await expect(pick).toBeDisabled();
+    await page.getByRole('status').getByRole('button', { name: '일정 보기' }).click();
+    await expect(page.getByTestId('plan-tab')).toContainText(name);
   });
 
   test('어디든 찾아보기: 홈에서 서산을 찾으면 큰 지도에서 서산 창이 열리고, 지도에서 교토를 찾으면 세계로 (사용자 의견 11-21)', async ({ page }) => {

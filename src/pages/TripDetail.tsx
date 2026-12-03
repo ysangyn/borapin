@@ -1,5 +1,6 @@
 import LeftoverCard from '../components/LeftoverCard';
 import { TripHopesLookback, TripPlanSummary } from '../components/TripPlanSummary';
+import TripBrief from '../components/TripBrief';
 import { PLAN_STEPS, PLAN_STEP_LABEL, nextPlanStep } from '../lib/planPick';
 import { toneOf } from '../lib/members';
 import { useEffect, useMemo, useState } from 'react';
@@ -166,6 +167,7 @@ export default function TripDetail() {
 
         {trip.status === 'planned' ? <PackingSummary trip={trip} onOpen={() => setTab('prep')} /> : <PlacesSummary trip={trip} recs={tripRecs} onOpen={() => setTab('plan')} />}
         {trip.status === 'planned' && <TripPlanSummary trip={trip} />}
+        {trip.status === 'planned' && <TripBrief trip={trip} onOpenPlan={() => setTab('plan')} />}
         {trip.status === 'done' && <TripHopesLookback trip={trip} />}
         {trip.status === 'done' && <LeftoverCard trip={trip} />}
 
