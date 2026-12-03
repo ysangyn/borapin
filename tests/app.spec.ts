@@ -1345,6 +1345,12 @@ test.describe.serial('보라핀 1단계', () => {
     await page.goto(page.url().replace(/\/plan-next.*$/, ''));
     const brief = page.getByTestId('trip-brief');
     await expect(brief.getByTestId('brief-weather')).toContainText(/낮 \d+°/);
+    // 규칙으로만: 첫날 해 뜨고 지는 시각, 날씨·콘센트로 챙길 것 (대만은 A·B형이라 어댑터) → 준비물에 넣기
+    await expect(brief.getByTestId('brief-sun')).toContainText(/해 0[67]:\d\d에 뜨고 1[78]:\d\d에 져요/);
+    await expect(brief.getByTestId('brief-pack')).toContainText('콘센트 어댑터');
+    await brief.getByTestId('brief-pack-add').click();
+    await expect(page.getByRole('status')).toContainText('준비물에');
+    await expect(brief.getByTestId('brief-pack')).toHaveCount(0);
     // 환율 계산: 대만 달러 350 × 2 = 700 × 43.5원 = 30,450 → 30,500원. 거꾸로 5만 원은 1,149 대만달러
     await expect(brief.getByTestId('fx-rate')).toContainText('43.5원');
     await brief.getByTestId('fx-input').fill('350×2');

@@ -2,7 +2,7 @@
  * 달별 옷차림 한 줄 (설계서 A9 기본정보): 도시의 평년 기후(src/data/wear.json, scripts/wear.ts)로 만든다.
  * 기준은 낮 최고·아침 최저기온과 하루 강수량. 숫자 단정 대신 '쯤'으로, 떠나기 전 날씨는 다시 확인.
  */
-export interface CityClimate { t: number[]; hi: number[]; lo: number[]; r: number[] }
+export interface CityClimate { t?: number[]; hi: number[]; lo: number[]; r: number[] }
 
 function clothes(hi: number, lo: number): string {
   if (hi >= 30) return '반팔·반바지, 햇볕 가릴 모자';

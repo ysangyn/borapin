@@ -19,7 +19,7 @@ import { bingQuery, parseBingRss, parseGoogleRss, type NewsItem } from './rss';
 import { about } from './about';
 import { nearby, spot } from './nearby';
 import { parseKakaoNear } from './kakaoParse';
-import { parseWeather, weatherUrl } from './weatherParse';
+import { climateUrl, holidaysUrl, parseClimate, parseHolidays, parseWeather, weatherUrl } from './weatherParse';
 import { overpassQuery, parseOsmNear, parseStations, STATIONS_QUERY } from './osmParse';
 import { parseStores, storeUrl } from './storeMatch';
 import { parseVideos, videoQuery, videosUrl } from './youtube';
@@ -313,7 +313,9 @@ async function handle(req: Request, env: Env): Promise<Response> {
     const isVideos = req.method === 'GET' && url.pathname === '/videos';
     const isStations = req.method === 'GET' && url.pathname === '/stations';
     const isWeather = req.method === 'GET' && url.pathname === '/weather';
-    if (!isNews && !isPlace && !isGeo && !isNearby && !isSpot && !isFind && !isShops && !isAbout && !isStores && !isVideos && !isStations && !isWeather && (req.method !== 'POST' || !['/plan', '/answer'].includes(url.pathname))) return json({ error: 'not found' }, 404);
+    const isClimate = req.method === 'GET' && url.pathname === '/climate';
+    const isHolidays = req.method === 'GET' && url.pathname === '/holidays';
+    if (!isNews && !isPlace && !isGeo && !isNearby && !isSpot && !isFind && !isShops && !isAbout && !isStores && !isVideos && !isStations && !isWeather && !isClimate && !isHolidays && (req.method !== 'POST' || !['/plan', '/answer'].includes(url.pathname))) return json({ error: 'not found' }, 404);
 
     const auth = req.headers.get('authorization') ?? '';
     const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
@@ -354,6 +356,36 @@ async function handle(req: Request, env: Env): Promise<Response> {
       res.headers.set('cache-control', `public, max-age=${j[0] ? 30 * 86400 : 600}`);
       await cache.put(key, res.clone());
       return res;
+    }
+    // 어느 도시든 평년 기후 (지난 세 해 기록의 달별 평균, 90일 캐시) + 현지 시차 — 옷차림·해 뜨고 지는 시각 규칙에 쓴다
+    if (isClimate) {
+      const lat = Number(url.searchParams.get('lat')), lng = Number(url.searchParams.get('lng'));
+      if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return json({ error: 'bad request' }, 400);
+      const ck = new Request(`https://cache.borapin/climate?${lat.toFixed(1)},${lng.toFixed(1)}`);
+      const hit = await caches.default.match(ck);
+      if (hit) return new Response(hit.body, { headers: { ...Object.fromEntries(hit.headers), ...CORS } });
+      const rl9 = await env.PER_USER.limit({ key: who.uid });
+      if (!rl9.success) return json({ error: 'too many requests', retry: 60 }, 429);
+      const r = await fetch(climateUrl(Math.round(lat * 10) / 10, Math.round(lng * 10) / 10)).catch(() => null);
+      const c = r && r.ok ? parseClimate(await r.json().catch(() => null)) : null;
+      if (!c) return json({ climate: null });
+      const res = new Response(JSON.stringify({ climate: c }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=7776000' } });
+      await caches.default.put(ck, res.clone());
+      return new Response(res.body, { headers: { ...Object.fromEntries(res.headers), ...CORS } });
+    }
+    // 나라 공휴일 (30일 캐시): 여행 날짜에 걸리면 '쉬는 곳·붐빔' 알림
+    if (isHolidays) {
+      const cc = (url.searchParams.get('cc') ?? '').toUpperCase();
+      const year = Number(url.searchParams.get('year'));
+      if (!/^[A-Z]{2}$/.test(cc) || !Number.isInteger(year) || year < 2020 || year > 2100) return json({ error: 'bad request' }, 400);
+      const ck = new Request(`https://cache.borapin/holidays?${cc}&${year}`);
+      const hit = await caches.default.match(ck);
+      if (hit) return new Response(hit.body, { headers: { ...Object.fromEntries(hit.headers), ...CORS } });
+      const r = await fetch(holidaysUrl(cc, year)).catch(() => null);
+      const list = r && r.ok ? parseHolidays(await r.json().catch(() => null)) : [];
+      const res = new Response(JSON.stringify({ holidays: list }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': `public, max-age=${list.length ? 2592000 : 86400}` } });
+      await caches.default.put(ck, res.clone());
+      return new Response(res.body, { headers: { ...Object.fromEntries(res.headers), ...CORS } });
     }
     // 여행 날짜 날씨 예보 (Open-Meteo, 3시간 캐시). 자리는 소수 둘째 자리까지만 보낸다
     if (isWeather) {

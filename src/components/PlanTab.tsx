@@ -1,5 +1,5 @@
 import { wayClash } from '../lib/way';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { josa } from 'es-hangul';
 import { Icon, useToast } from './ui';
 import { addPlan, dayLabel, deletePlan, restorePlan, tripDays, updatePlan, usePlan } from '../lib/tripExtras';
@@ -9,6 +9,7 @@ import { placeLabel } from '../lib/geo';
 import type { PlaceRec, PlanItem, Trip } from '../lib/types';
 import { useTravelInfo } from '../lib/travelinfo';
 import { groupByDistance, moveItem, type Slot } from '../lib/planOrder';
+import { moveHint } from '../lib/rules';
 import { geoNearOf, lookupGeo } from '../lib/placeLookup';
 
 /** 00:00~23:45, 15분 간격 (24시간 표기) */
@@ -175,8 +176,13 @@ export default function PlanTab({ trip, recs }: { trip: Trip; recs: PlaceRec[] }
                   </div>
                 );
               }
+              // 같은 날 앞 곳에서 여기까지 이동 어림 (둘 다 자리를 알 때만, 규칙으로)
+              const prev = idx > 0 && g.key !== 'none' ? g.list[idx - 1] : null;
+              const hop = prev && prev.lat != null && prev.lng != null && it.lat != null && it.lng != null ? moveHint({ lat: prev.lat, lng: prev.lng }, { lat: it.lat, lng: it.lng }) : null;
               return (
-                <div key={it.id} className={'plan-row' + (it.done ? ' done' : '')} data-testid="plan-item">
+                <Fragment key={it.id}>
+                {hop && <div className={'plan-hop' + (hop.how === 'ride' && hop.min >= 50 ? ' far' : '')} data-testid="plan-hop">{hop.how === 'walk' ? '🚶' : '🚇'} {hop.text}{hop.how === 'ride' && hop.min >= 50 ? ' · 하루에 넣기엔 멀 수 있어요' : ''}</div>}
+                <div className={'plan-row' + (it.done ? ' done' : '')} data-testid="plan-item">
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <input type="checkbox" checked={it.done} onChange={(e) => updatePlan(it.id, { done: e.target.checked }).catch(() => toast('저장하지 못했어요'))} aria-label={`${it.name} 다녀옴`} />
                     <button className="plan-name" onClick={() => setOpen(isOpen ? null : it.id)} aria-expanded={isOpen}>
@@ -210,6 +216,7 @@ export default function PlanTab({ trip, recs }: { trip: Trip; recs: PlaceRec[] }
                     </div>
                   )}
                 </div>
+                </Fragment>
               );
             })}
           </div>
