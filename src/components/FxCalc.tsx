@@ -45,7 +45,7 @@ export default function FxCalc({ cur, compact }: { cur: string; compact?: boolea
           <input value={text} onChange={(e) => setText(e.target.value.slice(0, 24))} inputMode="decimal" placeholder={toWon ? '가격표 숫자' : '원화 금액'} aria-label={toWon ? `${c.unit} 금액` : '원화 금액'} data-testid="fx-input" />
         </label>
         <button type="button" className="fx-swap" onClick={() => { setToWon(!toWon); setText(''); }} aria-label={toWon ? '원화에서 그 나라 돈으로 바꾸기' : '그 나라 돈에서 원화로 바꾸기'} data-testid="fx-swap">⇄</button>
-        <output className="fx-out" aria-live="polite" data-testid="fx-out">{out ? <><span className="tiny muted">{toWon ? '우리 돈으로' : `${c.unit}로`} 약</span><b>{out}</b></> : <span className="muted small">{text ? '숫자를 확인해 주세요' : toWon ? '얼마인지 넣어 보세요' : '얼마를 쓸지 넣어 보세요'}</span>}</output>
+        <div className="fx-out" aria-live="polite" data-testid="fx-out">{out ? <><span className="tiny muted">{toWon ? '우리 돈으로' : `${c.unit}로`} 약</span><b>{out}</b></> : <span className="muted small">{text ? '숫자를 확인해 주세요' : toWon ? '얼마인지 넣어 보세요' : '얼마를 쓸지 넣어 보세요'}</span>}</div>
       </div>
       <div className="fx-tools">
         <button type="button" className="chip" onClick={() => put('×')} aria-label="곱하기">× 개수</button>
