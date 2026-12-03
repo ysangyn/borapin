@@ -19,6 +19,7 @@ import { bingQuery, parseBingRss, parseGoogleRss, type NewsItem } from './rss';
 import { about } from './about';
 import { nearby, spot } from './nearby';
 import { parseKakaoNear } from './kakaoParse';
+import { isPlaceKey } from './placeKey';
 import { climateUrl, holidaysUrl, parseClimate, parseHolidays, parseWeather, weatherUrl } from './weatherParse';
 import { overpassQuery, parseOsmNear, parseStations, STATIONS_QUERY } from './osmParse';
 import { parseStores, storeUrl } from './storeMatch';
@@ -29,6 +30,8 @@ import { checkPayload, MEMBER_TTL_MS, memberDocUrl, memberFromStatus, profileDoc
 export interface Env {
   AI: Ai;
   QUOTA: KVNamespace;
+  /** 도시별 열람 수 (Analytics Engine). 없을 수도 있다 */
+  VIEWS?: AnalyticsEngineDataset;
   PER_USER: { limit(opts: { key: string }): Promise<{ success: boolean }> };
   FIREBASE_PROJECTS: string;
   MODEL: string;
@@ -314,8 +317,9 @@ async function handle(req: Request, env: Env): Promise<Response> {
     const isStations = req.method === 'GET' && url.pathname === '/stations';
     const isWeather = req.method === 'GET' && url.pathname === '/weather';
     const isClimate = req.method === 'GET' && url.pathname === '/climate';
+    const isSeen = req.method === 'POST' && url.pathname === '/seen';
     const isHolidays = req.method === 'GET' && url.pathname === '/holidays';
-    if (!isNews && !isPlace && !isGeo && !isNearby && !isSpot && !isFind && !isShops && !isAbout && !isStores && !isVideos && !isStations && !isWeather && !isClimate && !isHolidays && (req.method !== 'POST' || !['/plan', '/answer'].includes(url.pathname))) return json({ error: 'not found' }, 404);
+    if (!isNews && !isPlace && !isGeo && !isNearby && !isSpot && !isFind && !isShops && !isAbout && !isStores && !isVideos && !isStations && !isWeather && !isClimate && !isHolidays && !isSeen && (req.method !== 'POST' || !['/plan', '/answer'].includes(url.pathname))) return json({ error: 'not found' }, 404);
 
     const auth = req.headers.get('authorization') ?? '';
     const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
@@ -356,6 +360,13 @@ async function handle(req: Request, env: Env): Promise<Response> {
       res.headers.set('cache-control', `public, max-age=${j[0] ? 30 * 86400 : 600}`);
       await cache.put(key, res.clone());
       return res;
+    }
+    // 도시 열람 한 번 (앱이 하루에 한 번만 보낸다). 사람은 남기지 않고 곳 이름만 — 많이 찾는 도시부터 가이드를 채우려고
+    if (isSeen) {
+      const key = (url.searchParams.get('k') ?? '').slice(0, 40);
+      if (!isPlaceKey(key)) return json({ error: 'bad request' }, 400);
+      try { env.VIEWS?.writeDataPoint({ blobs: [key], indexes: [key.slice(0, 32)], doubles: [1] }); } catch { /* 세기는 덤 */ }
+      return json({ ok: true });
     }
     // 어느 도시든 평년 기후 (지난 세 해 기록의 달별 평균, 90일 캐시) + 현지 시차 — 옷차림·해 뜨고 지는 시각 규칙에 쓴다
     if (isClimate) {

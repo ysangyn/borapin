@@ -26,3 +26,8 @@ id = "REPLACED_BY_CI"
 name = "PER_USER"
 namespace_id = "1001"
 simple = { limit = 20, period = 60 }
+
+# 도시별 열람 수 (Workers Analytics Engine, 무료 하루 10만 점): 누가 봤는지는 남기지 않고 '나라:도시'만 센다
+[[analytics_engine_datasets]]
+binding = "VIEWS"
+dataset = "borapin_city_views"

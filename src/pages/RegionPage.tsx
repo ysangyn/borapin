@@ -1,5 +1,5 @@
 import BeenWant from '../components/BeenWant';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Icon, TopBar, useToast } from '../components/ui';
 import PlaceRecRow from '../components/PlaceRecRow';
@@ -32,6 +32,7 @@ import type { PlaceRec } from '../lib/types';
 import FirstTime from '../components/FirstTime';
 import { firstPlanFor } from '../lib/firstTime';
 import CityGuideView from '../components/CityGuideView';
+import { noteView } from '../lib/views';
 import CityAuto from '../components/CityAuto';
 import FindTogether from '../components/FindTogether';
 import { CITIES } from '../lib/geo';
@@ -53,6 +54,9 @@ export default function RegionPage() {
   const s = useMemo(() => (place ? summarize(place, places ?? [], trips ?? [], wishes ?? []) : null), [place, places, trips, wishes]);
   const tab: RegionTab = s ? defaultTab(sp.get('tab'), s) : 'glance';
   const setTab = (t: RegionTab) => setSp((q) => { q.set('tab', t); return q; }, { replace: true });
+  // 열어 본 곳 세기 (하루 한 번, 곳 이름만) — 많이 찾는 도시부터 가이드를 채운다
+  const auth = useAuth();
+  useEffect(() => { if (place && auth.status === 'ready') noteView(auth.user, place); }, [param, auth.status]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!place) return <><TopBar back title="지역" /><div className="empty"><b>어느 지역인지 모르겠어요</b></div></>;
   if (!s || !trips || !places || !wishes) return <><TopBar back title={placeLabel(place)} /><div className="page"><div className="skeleton-list" aria-busy="true"><i /><i /><i /></div></div></>;
   const name = placeLabel(place);

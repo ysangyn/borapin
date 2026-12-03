@@ -86,6 +86,13 @@ jobs:
           test -n "$URL"
           curl -sf "$URL/health" | tee -a worker-output.txt
           echo "url=$URL" >> "$GITHUB_OUTPUT"
+      - name: 도시별 열람 수 (많이 찾는 도시부터 가이드 채우기)
+        if: steps.has.outputs.ok == 'true' && github.event_name != 'pull_request'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes tsx scripts/city-views.ts 2>&1 | tee -a worker/worker-output.txt
       - name: 결과 올리기
         if: always() && github.event_name != 'pull_request'
         env:
