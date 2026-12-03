@@ -1381,10 +1381,14 @@ test.describe.serial('보라핀 1단계', () => {
     await page.getByTestId('booking-add').click();
     await page.getByRole('button', { name: '숙소' }).click();
     await page.getByLabel('예약 이름').fill('중산 호텔');
-    await page.getByLabel('체크아웃 날짜').fill('2026-12-26');
+    // 나오는 날은 들어가는 날(여행 첫날) 사흘 뒤
+    const inDay = await page.getByLabel('체크인 날짜').inputValue();
+    const out = new Date(`${inDay}T00:00:00`); out.setDate(out.getDate() + 3);
+    const outStr = `${out.getFullYear()}-${String(out.getMonth() + 1).padStart(2, '0')}-${String(out.getDate()).padStart(2, '0')}`;
+    await page.getByLabel('체크아웃 날짜').fill(outStr);
     await page.getByTestId('booking-addr-input').fill('台北市中山區南京西路1號');
     await page.getByTestId('booking-save').click();
-    await expect(page.getByTestId('booking').filter({ hasText: '중산 호텔' })).toContainText('~12월 26일');
+    await expect(page.getByTestId('booking').filter({ hasText: '중산 호텔' })).toContainText(`~${out.getMonth() + 1}월 ${out.getDate()}일`);
     await page.getByTestId('booking-addr').click();
     await expect(page.getByTestId('addr-show')).toContainText('台北市中山區南京西路1號');
     await shot(page, '33d-addr-show');
