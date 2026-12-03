@@ -26,13 +26,21 @@ env.FIREBASE_PROJECTS ("borapin,borapin-test")                          Environm
 env.MODEL ("@cf/meta/llama-3.3-70b-instruct-fp8-f...")                  Environment Variable      
 env.DAILY_LIMIT ("80")                                                  Environment Variable      
 
-Uploaded borapin-ask (1.70 sec)
-Deployed borapin-ask triggers (0.38 sec)
-  https://borapin-ask.ysangyn.workers.dev
-Current Version ID: 07b789e8-0494-4156-9fb1-110c6e6c1a33
-관광공사 키: 넣음
-카카오 키: 넣음
-유튜브 키: 넣음
-상가정보: "resultCode" : "00" "resultMsg" : "NORMAL SERVICE" HTTP 200 
-유튜브: 영상 2개 받음
-{"ok":true,"model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast"}
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mA fetch request failed, likely due to a connectivity issue.[0m
+
+  
+  Common causes:
+    - No internet connection or network connectivity problems
+    - Firewall or VPN blocking the request
+    - Network proxy configuration issues
+  
+  Please check your network connection and try again.
+
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mfetch failed[0m
+
+
+[32mIf you think this is a bug then please create an issue at https://github.com/cloudflare/workers-sdk/issues/new/choose[0m
+Note that there is a newer version of Wrangler available (4.170.0). Consider checking whether upgrading resolves this error.
+🪵  Logs were written to "/home/runner/.config/.wrangler/logs/wrangler-2026-12-03_10-17-47_875.log"
