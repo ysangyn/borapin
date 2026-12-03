@@ -28,6 +28,8 @@ namespace_id = "1001"
 simple = { limit = 20, period = 60 }
 
 # 도시별 열람 수 (Workers Analytics Engine, 무료 하루 10만 점): 누가 봤는지는 남기지 않고 '나라:도시'만 센다
-[[analytics_engine_datasets]]
-binding = "VIEWS"
-dataset = "borapin_city_views"
+# 계정에서 Analytics Engine을 켜야 배포된다 (대시보드 › Workers › Analytics Engine). 켜기 전에는 아래 세 줄을 주석으로 둔다 —
+# 바인딩이 없으면 /seen은 아무것도 안 하고 ok만 돌려준다.
+# [[analytics_engine_datasets]]
+# binding = "VIEWS"
+# dataset = "borapin_city_views"
