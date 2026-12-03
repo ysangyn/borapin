@@ -7,7 +7,7 @@ import GuidePick from './GuidePick';
  * 도시 가이드 (손으로 정리한 2층 자료): 들어가는 길 · 시내 교통 · 동네 · 근교 · 현지 요령 · 사 올 것.
  * 책처럼 장을 나누고 하나씩 펼친다. onAdd를 주면 동네 볼거리·근교를 눌러 일정에 넣는다.
  */
-export default function CityGuideView({ place, onAdd, inPlan }: { place: Place; onAdd?: (name: string, kind: 'see' | 'eat') => void; inPlan?: (name: string) => boolean }) {
+export default function CityGuideView({ place, onAdd, onRemove, inPlan }: { place: Place; onAdd?: (name: string, kind: 'see' | 'eat') => void; onRemove?: (name: string) => void; inPlan?: (name: string) => boolean }) {
   const g = guideFor(place);
   const [open, setOpen] = useState<string | null>(null);
   if (!g) return null;
@@ -21,7 +21,7 @@ export default function CityGuideView({ place, onAdd, inPlan }: { place: Place; 
       {open === id && <div className="guide-body">{body}</div>}
     </div>
   );
-  const add = (name: string, kind: 'see' | 'eat') => <GuidePick name={name} place={place} kind={kind} added={inPlan?.(name)} onAdd={onAdd ? () => onAdd(name, kind) : undefined} />;
+  const add = (name: string, kind: 'see' | 'eat') => <GuidePick name={name} place={place} kind={kind} added={inPlan?.(name)} onAdd={onAdd ? () => onAdd(name, kind) : undefined} onRemove={onRemove ? () => onRemove(name) : undefined} />;
   const tds = (list: CityGuide['getIn']) => <dl className="guide-dl">{list.map((x) => <div key={x.t}><dt>{x.t}</dt><dd>{x.d}</dd></div>)}</dl>;
   return (
     <section className="card white city-guide" data-testid="city-guide">

@@ -1372,7 +1372,14 @@ test.describe.serial('보라핀 1단계', () => {
     await expect(spotDlg).toHaveCount(0);
     await pick.getByRole('button', { name: `${name} 일정에 넣기` }).click();
     await expect(page.getByRole('status')).toContainText('일정에 넣었어요');
-    await expect(pick.getByRole('button', { name: `${name}, 일정에 있음` })).toBeDisabled();
+    const undo = pick.getByRole('button', { name: `${name} 일정에서 빼기` });
+    await expect(undo).toHaveAttribute('aria-pressed', 'true');
+    // ✓를 다시 누르면 빠진다 (사용자 의견 12-04: 선택 해제가 안 됐다) → 되돌리기로 다시
+    await undo.click();
+    await expect(page.getByRole('status')).toContainText('일정에서 뺐어요');
+    await expect(pick.getByRole('button', { name: `${name} 일정에 넣기` })).toHaveAttribute('aria-pressed', 'false');
+    await page.getByRole('status').getByRole('button', { name: '되돌리기' }).click();
+    await expect(undo).toBeVisible();
     // 도시 가이드: 장을 펼치고, 근교를 눌러 일정에 (사용자 의견 12-03: 계획이 곧 가이드북)
     const guide = page.getByTestId('city-guide');
     await expect(guide).toContainText('타이베이 가이드');
@@ -1380,7 +1387,7 @@ test.describe.serial('보라핀 1단계', () => {
     await expect(guide).toContainText('가는 법');
     await guide.getByRole('button', { name: '지우펀 일정에 넣기' }).click();
     await expect(page.getByRole('status')).toContainText('지우펀');
-    await expect(guide.getByRole('button', { name: '지우펀, 일정에 있음' })).toBeDisabled();
+    await expect(guide.getByRole('button', { name: '지우펀 일정에서 빼기' })).toHaveAttribute('aria-pressed', 'true');
     await guide.getByTestId('guide-in').click();
     await expect(guide).toContainText('타오위안');
     await shot(page, '33c-city-guide');

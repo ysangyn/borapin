@@ -10,7 +10,7 @@ import { wxSummary, wxWord } from '../lib/wx';
 import { wearLine } from '../lib/wear';
 import { useWear } from './CityInfo';
 import { safetyNews, useAbroad } from '../lib/abroad';
-import { addPlan, usePlan } from '../lib/tripExtras';
+import { addPlan, deletePlan, restorePlan, usePlan } from '../lib/tripExtras';
 import FxCalc from './FxCalc';
 import NewsStrip from './NewsStrip';
 import CityGuideView from './CityGuideView';
@@ -73,9 +73,16 @@ export default function TripBrief({ trip, onOpenPlan }: { trip: Trip; onOpenPlan
     setBusy(null);
   };
   // 이름을 누르면 알아보기, ＋는 일정에 넣기 (사용자 의견 12-04: 뭔지 알아야 담는다)
+  /** ✓를 다시 누르면 일정에서 뺀다 (이름이 같은 곳, 되돌리기 있음) */
+  const remove = (name: string) => {
+    const it = plan?.find((p) => p.name === name);
+    if (!it) return;
+    deletePlan(it.id).catch(() => toast('빼지 못했어요'));
+    toast(`'${name}'${josa.pick(name, '을/를')} 일정에서 뺐어요`, { label: '되돌리기', onClick: () => void restorePlan(it) });
+  };
   const chips = (list: string[], kind: 'see' | 'eat') => (
     <div className="chips">
-      {list.map((t) => <GuidePick key={t} name={t} place={place} kind={kind} added={inPlan(t)} onAdd={() => void add(t, kind)} />)}
+      {list.map((t) => <GuidePick key={t} name={t} place={place} kind={kind} added={inPlan(t)} onAdd={() => void add(t, kind)} onRemove={() => remove(t)} />)}
     </div>
   );
   const hasWx = !!days?.length || !!wear || !!sun || holsIn.length > 0 || hints.length > 0;
@@ -128,7 +135,7 @@ export default function TripBrief({ trip, onOpenPlan }: { trip: Trip; onOpenPlan
 
       {w && (
         <div className="brief-block" data-testid="brief-picks">
-          <b className="brief-h">대표 볼거리 <span className="tiny muted" style={{ fontWeight: 400 }}>이름은 알아보기 · ＋는 일정에 넣기</span></b>
+          <b className="brief-h">대표 볼거리 <span className="tiny muted" style={{ fontWeight: 400 }}>이름을 누르면 알아보기 · ＋ 넣기 · ✓ 빼기</span></b>
           {chips(w.see, 'see')}
           <b className="brief-h" style={{ marginTop: 4 }}>먹어 볼 것</b>
           {chips(w.eat, 'eat')}
@@ -142,7 +149,7 @@ export default function TripBrief({ trip, onOpenPlan }: { trip: Trip; onOpenPlan
         </div>
       )}
     </section>
-    <CityGuideView place={place} onAdd={(n, k) => void add(n, k)} inPlan={inPlan} />
+    <CityGuideView place={place} onAdd={(n, k) => void add(n, k)} onRemove={remove} inPlan={inPlan} />
     </>
   );
 }
