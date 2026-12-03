@@ -7,7 +7,7 @@ import type { Booking, BookingKind, Trip } from '../lib/types';
 
 const KINDS: BookingKind[] = ['flight', 'stay', 'train', 'bus', 'car', 'ticket', 'etc'];
 const ICON: Record<BookingKind, string> = { flight: '✈️', stay: '🏨', train: '🚄', bus: '🚌', car: '🚗', ticket: '🎟️', etc: '📌' };
-const blank = (kind: BookingKind = 'flight', date: string | null = null): Booking => ({ id: '', kind, title: '', date, time: null, code: '', memo: '' });
+const blank = (kind: BookingKind = 'flight', date: string | null = null): Booking => ({ id: '', kind, title: '', date, time: null, code: '', memo: '', end: null, addr: '' });
 
 /**
  * 준비 탭 '예약': 비행기 편명·숙소 체크인·기차·표의 날짜·시각·예약번호를 한곳에 (메일함을 뒤지지 않게).
@@ -19,6 +19,7 @@ export default function BookingsCard({ trip }: { trip: Trip }) {
   const days = tripDays(trip.when);
   const [edit, setEdit] = useState<Booking | null>(null);
   const [saving, setSaving] = useState(false);
+  const [show, setShow] = useState<Booking | null>(null);
   const save = async (next: Booking[], msg: string) => {
     setSaving(true);
     try { await patchTrip(trip.id, { bookings: next }); toast(msg); setEdit(null); } catch { toast('저장하지 못했어요. 다시 해 주세요'); }
@@ -26,7 +27,7 @@ export default function BookingsCard({ trip }: { trip: Trip }) {
   };
   const submit = () => {
     if (!edit || !edit.title.trim()) return;
-    const b = { ...edit, title: edit.title.trim().slice(0, 80), code: edit.code.trim().slice(0, 40), memo: edit.memo.trim().slice(0, 200) };
+    const b: Booking = { ...edit, title: edit.title.trim().slice(0, 80), code: edit.code.trim().slice(0, 40), memo: edit.memo.trim().slice(0, 200), addr: (edit.addr ?? '').trim().slice(0, 200), end: edit.end && edit.date && edit.end >= edit.date ? edit.end : null };
     if (b.id) void save((trip.bookings ?? []).map((x) => (x.id === b.id ? b : x)), '예약을 고쳤어요');
     else void save([...(trip.bookings ?? []), { ...b, id: Math.random().toString(36).slice(2, 10) }], '예약을 넣었어요');
   };
@@ -47,6 +48,7 @@ export default function BookingsCard({ trip }: { trip: Trip }) {
             <b>{b.title}</b>
             <span className="tiny muted">{bookingLine({ ...b, title: '', code: '' }).trim() || BOOKING_LABEL[b.kind]}{b.memo ? ` · ${b.memo}` : ''}</span>
           </button>
+          {b.addr && <button type="button" className="chip booking-code" onClick={() => setShow(b)} aria-label={`${b.title} 주소 크게 보기`} data-testid="booking-addr">주소</button>}
           {b.code && <button type="button" className="chip booking-code" onClick={() => copy(b.code)} aria-label={`예약번호 ${b.code} 복사`}>{b.code}</button>}
         </div>
       ))}
@@ -58,12 +60,31 @@ export default function BookingsCard({ trip }: { trip: Trip }) {
             <input className="input" type="date" aria-label={edit.kind === 'stay' ? '체크인 날짜' : '날짜'} value={edit.date ?? ''} onChange={(e) => setEdit({ ...edit, date: e.target.value || null })} style={{ flex: 1.3 }} />
             <input className="input" type="time" aria-label={edit.kind === 'stay' ? '체크인 시각' : '시각'} value={edit.time ?? ''} onChange={(e) => setEdit({ ...edit, time: e.target.value || null })} style={{ flex: 1 }} />
           </div>
+          {(edit.kind === 'stay' || edit.kind === 'car') && (
+            <label className="small muted" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>{edit.kind === 'stay' ? '나오는 날' : '돌려주는 날'}
+              <input className="input" type="date" aria-label={edit.kind === 'stay' ? '체크아웃 날짜' : '돌려주는 날짜'} value={edit.end ?? ''} min={edit.date ?? undefined} onChange={(e) => setEdit({ ...edit, end: e.target.value || null })} style={{ flex: 1 }} />
+            </label>
+          )}
+          {edit.kind !== 'flight' && <textarea className="input" rows={2} aria-label="주소" placeholder="주소 — 현지 글자 그대로 붙여 넣으면 택시에서 크게 보여 줄 수 있어요 (선택)" value={edit.addr ?? ''} onChange={(e) => setEdit({ ...edit, addr: e.target.value })} maxLength={200} data-testid="booking-addr-input" />}
           <input className="input" aria-label="예약번호" placeholder="예약번호 (선택)" value={edit.code} onChange={(e) => setEdit({ ...edit, code: e.target.value })} maxLength={40} />
           <input className="input" aria-label="예약 메모" placeholder="메모 (터미널·좌석·조식 등, 선택)" value={edit.memo} onChange={(e) => setEdit({ ...edit, memo: e.target.value })} maxLength={200} />
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <button type="button" className="btn sm" disabled={saving || !edit.title.trim()} onClick={submit} data-testid="booking-save">{saving ? '저장하는 중…' : edit.id ? '고치기' : '넣기'}</button>
             <button type="button" className="link-btn" onClick={() => setEdit(null)}>그만두기</button>
             {edit.id && <button type="button" className="link-btn" style={{ marginLeft: 'auto', color: 'var(--danger)' }} onClick={() => remove(edit)}><Icon name="trash" size={14} />지우기</button>}
+          </div>
+        </div>
+      )}
+      {show?.addr && (
+        <div className="arrive-scrim addr-show" role="dialog" aria-modal="true" aria-label={`${show.title} 주소`} onClick={() => setShow(null)} data-testid="addr-show">
+          <div className="addr-card" onClick={(e) => e.stopPropagation()}>
+            <span className="small muted">{show.title}</span>
+            <p className="addr-big" lang="">{show.addr}</p>
+            <span className="tiny muted">기사님께 이 화면을 보여 주세요</span>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <a className="btn sm ghost" style={{ flex: 1 }} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(show.addr)}`} target="_blank" rel="noreferrer">지도에서 보기</a>
+              <button type="button" className="btn sm" style={{ flex: 1 }} onClick={() => setShow(null)}>닫기</button>
+            </div>
           </div>
         </div>
       )}

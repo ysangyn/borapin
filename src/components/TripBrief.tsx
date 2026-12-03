@@ -12,6 +12,7 @@ import { safetyNews, useAbroad } from '../lib/abroad';
 import { addPlan, usePlan } from '../lib/tripExtras';
 import FxCalc from './FxCalc';
 import NewsStrip from './NewsStrip';
+import CityGuideView from './CityGuideView';
 import type { Trip } from '../lib/types';
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
@@ -63,6 +64,7 @@ export default function TripBrief({ trip, onOpenPlan }: { trip: Trip; onOpenPlan
   if (!hasWx && !w) return <NewsStrip place={place} title="요즘 그곳 소식" />;
 
   return (
+    <>
     <section className="card white trip-brief" data-testid="trip-brief">
       <h2 className="h2" style={{ fontSize: 17 }}>떠나기 전 한눈에</h2>
 
@@ -114,5 +116,7 @@ export default function TripBrief({ trip, onOpenPlan }: { trip: Trip; onOpenPlan
         </div>
       )}
     </section>
+    <CityGuideView place={place} onAdd={(n, k) => void add(n, k)} inPlan={inPlan} />
+    </>
   );
 }

@@ -273,6 +273,10 @@ export interface Booking {
   /** 예약번호 */
   code: string;
   memo: string;
+  /** 숙소 나오는 날 등 끝나는 날 'YYYY-MM-DD' (선택) */
+  end?: string | null;
+  /** 주소: 현지 글자 그대로 (택시 기사님께 크게 보여 주기, 선택) */
+  addr?: string;
 }
 
 export interface WayPick {

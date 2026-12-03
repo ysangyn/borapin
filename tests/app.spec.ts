@@ -1279,6 +1279,18 @@ test.describe.serial('보라핀 1단계', () => {
     await expect(page.getByText('캄퐁 아에르').first()).toBeVisible();
   });
 
+  test('정리된 가이드가 없는 도시도 기본 카드: 같은 나라의 돈·시차·콘센트 (사용자 의견 12-03)', async ({ page }) => {
+    await signIn(page, OWNER);
+    await page.goto(`/region/country:TWN:${encodeURIComponent('타이난')}`);
+    const card = page.getByTestId('city-auto');
+    await expect(card).toContainText('타이난');
+    await expect(card).toContainText('대만달러');
+    await expect(card).toContainText('콘센트');
+    await expect(page.getByTestId('city-guide')).toHaveCount(0);
+    await page.goto('/region/country:TWN:%ED%83%80%EC%9D%B4%EB%B2%A0%EC%9D%B4');
+    await expect(page.getByTestId('city-guide')).toBeVisible();
+  });
+
   test("+ 창: 역 이름도 찾고, '대회역'처럼 한 끗 틀리면 '혹시 이 역인가요?'로 대화역 → 둘레 맛집·볼거리 창 (사용자 의견 11-25)", async ({ page }) => {
     await signIn(page, OWNER);
     // 역 목록은 뒷단(오픈스트리트맵)에서 받아 폰에 둔다 — 시험에선 폰에 둔 것처럼 넣어 둔다
@@ -1348,8 +1360,34 @@ test.describe.serial('보라핀 1단계', () => {
     await pick.click();
     await expect(page.getByRole('status')).toContainText('일정에 넣었어요');
     await expect(pick).toBeDisabled();
+    // 도시 가이드: 장을 펼치고, 근교를 눌러 일정에 (사용자 의견 12-03: 계획이 곧 가이드북)
+    const guide = page.getByTestId('city-guide');
+    await expect(guide).toContainText('타이베이 가이드');
+    await guide.getByTestId('guide-trips').click();
+    await expect(guide).toContainText('가는 법');
+    await guide.getByRole('button', { name: '지우펀 일정에 넣기' }).click();
+    await expect(page.getByRole('status')).toContainText('지우펀');
+    await expect(guide.getByRole('button', { name: '지우펀, 일정에 있음' })).toBeDisabled();
+    await guide.getByTestId('guide-in').click();
+    await expect(guide).toContainText('타오위안');
+    await shot(page, '33c-city-guide');
     await page.getByRole('status').getByRole('button', { name: '일정 보기' }).click();
     await expect(page.getByTestId('plan-tab')).toContainText(name);
+    await expect(page.getByTestId('plan-tab')).toContainText('지우펀');
+
+    // 예약: 숙소 주소(현지 글자)를 넣으면 '주소'를 눌러 크게 보여 준다
+    await page.getByRole('button', { name: '준비' }).click();
+    await page.getByTestId('booking-add').click();
+    await page.getByRole('button', { name: '숙소' }).click();
+    await page.getByLabel('예약 이름').fill('중산 호텔');
+    await page.getByLabel('체크아웃 날짜').fill('2026-12-26');
+    await page.getByTestId('booking-addr-input').fill('台北市中山區南京西路1號');
+    await page.getByTestId('booking-save').click();
+    await expect(page.getByTestId('booking').filter({ hasText: '중산 호텔' })).toContainText('~12월 26일');
+    await page.getByTestId('booking-addr').click();
+    await expect(page.getByTestId('addr-show')).toContainText('台北市中山區南京西路1號');
+    await shot(page, '33d-addr-show');
+    await page.getByTestId('addr-show').getByRole('button', { name: '닫기' }).click();
   });
 
   test('어디든 찾아보기: 홈에서 서산을 찾으면 큰 지도에서 서산 창이 열리고, 지도에서 교토를 찾으면 세계로 (사용자 의견 11-21)', async ({ page }) => {

@@ -31,7 +31,14 @@ import { times } from '../lib/ko';
 import type { PlaceRec } from '../lib/types';
 import FirstTime from '../components/FirstTime';
 import { firstPlanFor } from '../lib/firstTime';
+import CityGuideView from '../components/CityGuideView';
+import CityAuto from '../components/CityAuto';
+import FindTogether from '../components/FindTogether';
+import { CITIES } from '../lib/geo';
 import { useWorld } from '../lib/world';
+
+/** 도시의 영어 이름 (위키보이지 찾기용) */
+const cityEnOf = (p: { t: string; id?: string; city?: string }) => (p.t === 'country' ? CITIES.find((c) => c.country === p.id && c.name === p.city)?.en : undefined);
 
 /**
  * 지역 한 장 (/region/:param?tab=): 한 지역의 모든 것이 한 곳에.
@@ -196,6 +203,10 @@ function Glance({ place, s, onTab }: { place: ReturnType<typeof parsePlaceParam>
       )}
       {/* 다녀온 나라·도시도 그곳 정보는 보이게: 우리 기록 아래에 '다시 간다면' (사용자 의견 11-22: 하코다테를 누르면 아무 정보가 없다) */}
       {cityInfo && !firstTime && <FirstTime place={place} again />}
+      {/* 도시 가이드(손으로 정리) → 없으면 기본 카드(공개 자료) → 위키보이지 같이 찾기 (사용자 의견 12-03) */}
+      {place.t === 'country' && place.city && <CityGuideView place={place} />}
+      {place.t === 'country' && place.city && !cityInfo && <CityAuto place={place} />}
+      {place.t === 'country' && place.city && cityEnOf(place) && <FindTogether place={place} cityEn={cityEnOf(place)!} />}
     </div>
   );
 }
