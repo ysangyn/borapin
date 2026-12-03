@@ -2153,3 +2153,12 @@ button.pub-photo { cursor: zoom-in; }
 .brief-pack { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 12px; background: var(--mist); }
 .plan-hop { font-size: 12.5px; color: var(--ink3); padding: 2px 0 2px 34px; }
 .plan-hop.far { color: #b4472c; }
+/* 업데이트 띠: 위에 붙는 탭보다 위, 단추는 손가락 크기로 (사용자 신고 12-04) */
+.status-banner { z-index: 70; }
+.status-banner .update-now { background: #fff; color: var(--night); text-decoration: none; border-radius: 999px; padding: 8px 14px; min-height: 36px; flex: none; }
+/* 가이드의 곳: 이름 = 알아보기, ＋ = 일정에 넣기 (사용자 의견 12-04) */
+.guide-pick { display: inline-flex; align-items: stretch; border: 1.5px solid var(--edge); border-radius: 999px; background: var(--card); overflow: hidden; }
+.guide-pick-name { border: none; background: none; font: inherit; font-size: 14.5px; color: var(--ink); padding: 7px 10px 7px 14px; cursor: pointer; text-decoration: underline dotted var(--ink3); text-underline-offset: 4px; }
+.guide-pick-add { border: none; border-left: 1.5px solid var(--edge); background: var(--mist); color: var(--violet); font-weight: 700; font-size: 16px; min-width: 40px; cursor: pointer; }
+.guide-pick-add:disabled { background: var(--violet); color: #fff; cursor: default; }
+.guide-pick.on { border-color: var(--violet); }

@@ -1361,12 +1361,18 @@ test.describe.serial('보라핀 1단계', () => {
     await brief.getByTestId('fx-swap').click();
     await brief.getByTestId('fx-input').fill('50000');
     await expect(brief.getByTestId('fx-out')).toContainText(/1,13\d/); // 수수료 1.5% 켠 채: 50000 ÷ (43.5 × 1.015)
-    // 대표 볼거리를 누르면 일정에 들어가고 ✓로 바뀐다
-    const pick = brief.getByTestId('brief-pick').first();
-    const name = (await pick.innerText()).replace('＋', '').trim();
-    await pick.click();
+    // 대표 볼거리: 이름을 누르면 알아보기 창, ＋를 누르면 일정에 들어가고 ✓ (사용자 의견 12-04: 뭔지 알아야 담는다)
+    const pick = brief.getByTestId('brief-picks').getByTestId('guide-pick').first();
+    const name = (await pick.getByRole('button').first().innerText()).trim();
+    await pick.getByRole('button', { name: `${name} 알아보기` }).click();
+    const spotDlg = page.getByRole('dialog', { name: new RegExp(name) });
+    await expect(spotDlg).toBeVisible();
+    await expect(spotDlg).toContainText('네이버 블로그 후기');
+    await spotDlg.getByRole('button', { name: '닫기' }).click();
+    await expect(spotDlg).toHaveCount(0);
+    await pick.getByRole('button', { name: `${name} 일정에 넣기` }).click();
     await expect(page.getByRole('status')).toContainText('일정에 넣었어요');
-    await expect(pick).toBeDisabled();
+    await expect(pick.getByRole('button', { name: `${name}, 일정에 있음` })).toBeDisabled();
     // 도시 가이드: 장을 펼치고, 근교를 눌러 일정에 (사용자 의견 12-03: 계획이 곧 가이드북)
     const guide = page.getByTestId('city-guide');
     await expect(guide).toContainText('타이베이 가이드');

@@ -3,6 +3,7 @@ import { useLocation, useNavigationType } from 'react-router-dom';
 import { sendReport } from '../lib/admin';
 import { StoreCtx, useStore } from '../lib/store';
 import { onLateWriteError } from '../lib/writes';
+import { applyNow } from '../lib/applyUpdate';
 import { IDLE_MS, isTextField, shouldApplyUpdate, type GateState, type Moment } from '../lib/updateGate';
 import { busyCount, useToast } from './ui';
 import { useRegisterSW } from 'virtual:pwa-register/react';
@@ -171,6 +172,7 @@ export function UpdateWatcher() {
     },
   });
   const [waiting, setWaiting] = useState(false);
+  const [applying, setApplying] = useState(false);
   const needRef = useRef(false);
   needRef.current = need;
   /** 이 순간에 받아도 되면 받고 true, 아니면 띠를 띄우고 false */
@@ -217,7 +219,12 @@ export function UpdateWatcher() {
   return (
     <div className="status-banner" role="status" data-testid="update-banner">
       새 버전이 나왔어요. 하던 일을 마치고 다른 화면으로 넘어가면 바뀌어요.
-      <button onClick={() => apply('button')}>지금 바꾸기</button>
+      <button type="button" className="update-now" disabled={applying} onClick={() => { setApplying(true); void applyNow({
+        update: () => updateServiceWorker(true),
+        getWaiting: async () => (await navigator.serviceWorker?.getRegistration())?.waiting ?? null,
+        reload: () => window.location.reload(),
+        wait: (ms) => new Promise((r) => window.setTimeout(r, ms)),
+      }); }} data-testid="update-now">{applying ? '바꾸는 중…' : '지금 바꾸기'}</button>
     </div>
   );
 }

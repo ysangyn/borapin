@@ -14,6 +14,7 @@ import { addPlan, usePlan } from '../lib/tripExtras';
 import FxCalc from './FxCalc';
 import NewsStrip from './NewsStrip';
 import CityGuideView from './CityGuideView';
+import GuidePick from './GuidePick';
 import { useClimate, useHolidays, usePlacePos } from '../lib/climate';
 import { holidaysIn, packHints, sunTimes } from '../lib/rules';
 import { COUNTRY_BY_ID } from '../lib/geo';
@@ -71,13 +72,10 @@ export default function TripBrief({ trip, onOpenPlan }: { trip: Trip; onOpenPlan
     } catch { toast('넣지 못했어요'); }
     setBusy(null);
   };
+  // 이름을 누르면 알아보기, ＋는 일정에 넣기 (사용자 의견 12-04: 뭔지 알아야 담는다)
   const chips = (list: string[], kind: 'see' | 'eat') => (
     <div className="chips">
-      {list.map((t) => (
-        <button key={t} type="button" className={'chip brief-pick' + (inPlan(t) ? ' on' : '')} disabled={inPlan(t) || busy === t} onClick={() => void add(t, kind)} aria-label={inPlan(t) ? `${t}, 일정에 있음` : `${t} 일정에 넣기`} data-testid="brief-pick">
-          <span aria-hidden="true">{inPlan(t) ? '✓' : '＋'}</span>{t}
-        </button>
-      ))}
+      {list.map((t) => <GuidePick key={t} name={t} place={place} kind={kind} added={inPlan(t)} onAdd={() => void add(t, kind)} />)}
     </div>
   );
   const hasWx = !!days?.length || !!wear || !!sun || holsIn.length > 0 || hints.length > 0;
@@ -130,7 +128,7 @@ export default function TripBrief({ trip, onOpenPlan }: { trip: Trip; onOpenPlan
 
       {w && (
         <div className="brief-block" data-testid="brief-picks">
-          <b className="brief-h">대표 볼거리 <span className="tiny muted" style={{ fontWeight: 400 }}>누르면 일정에 들어가요</span></b>
+          <b className="brief-h">대표 볼거리 <span className="tiny muted" style={{ fontWeight: 400 }}>이름은 알아보기 · ＋는 일정에 넣기</span></b>
           {chips(w.see, 'see')}
           <b className="brief-h" style={{ marginTop: 4 }}>먹어 볼 것</b>
           {chips(w.eat, 'eat')}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { guideFor, type CityGuide } from '../lib/guides';
 import type { Place } from '../lib/types';
+import GuidePick from './GuidePick';
 
 /**
  * 도시 가이드 (손으로 정리한 2층 자료): 들어가는 길 · 시내 교통 · 동네 · 근교 · 현지 요령 · 사 올 것.
@@ -20,11 +21,7 @@ export default function CityGuideView({ place, onAdd, inPlan }: { place: Place; 
       {open === id && <div className="guide-body">{body}</div>}
     </div>
   );
-  const add = (name: string, kind: 'see' | 'eat') => onAdd && (
-    <button type="button" className="chip sm brief-pick" disabled={inPlan?.(name)} onClick={() => onAdd(name, kind)} aria-label={inPlan?.(name) ? `${name}, 일정에 있음` : `${name} 일정에 넣기`}>
-      <span aria-hidden="true">{inPlan?.(name) ? '✓' : '＋'}</span>{name}
-    </button>
-  );
+  const add = (name: string, kind: 'see' | 'eat') => <GuidePick name={name} place={place} kind={kind} added={inPlan?.(name)} onAdd={onAdd ? () => onAdd(name, kind) : undefined} />;
   const tds = (list: CityGuide['getIn']) => <dl className="guide-dl">{list.map((x) => <div key={x.t}><dt>{x.t}</dt><dd>{x.d}</dd></div>)}</dl>;
   return (
     <section className="card white city-guide" data-testid="city-guide">
@@ -40,7 +37,7 @@ export default function CityGuideView({ place, onAdd, inPlan }: { place: Place; 
             <div key={a.name} className="guide-area">
               <b>{a.name}</b>
               <span className="small">{a.line}</span>
-              <div className="chips">{onAdd ? a.see.map((s) => <span key={s}>{add(s, 'see')}</span>) : <span className="small muted">볼거리 · {a.see.join(', ')}</span>}</div>
+              <div className="chips">{a.see.map((s) => <span key={s}>{add(s, 'see')}</span>)}</div>
               {a.eat.length > 0 && <span className="tiny muted">먹을 것 · {a.eat.join(', ')}</span>}
             </div>
           ))}
@@ -53,7 +50,7 @@ export default function CityGuideView({ place, onAdd, inPlan }: { place: Place; 
               <div className="row-between" style={{ alignItems: 'center' }}><b>{t.name}</b><span className="tiny muted">{t.time}</span></div>
               <span className="small">{t.line}</span>
               <span className="tiny muted">가는 법 · {t.how}</span>
-              {onAdd && <div className="chips">{add(t.name, 'see')}</div>}
+              <div className="chips">{add(t.name, 'see')}</div>
             </div>
           ))}
         </div>
