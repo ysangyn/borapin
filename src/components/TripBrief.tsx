@@ -14,6 +14,7 @@ import { addPlan, deletePlan, restorePlan, usePlan } from '../lib/tripExtras';
 import FxCalc from './FxCalc';
 import NewsStrip from './NewsStrip';
 import CityGuideView from './CityGuideView';
+import CitySights from './CitySights';
 import GuidePick from './GuidePick';
 import { useClimate, useHolidays, usePlacePos } from '../lib/climate';
 import { holidaysIn, packHints, sunTimes } from '../lib/rules';
@@ -150,6 +151,7 @@ export default function TripBrief({ trip, onOpenPlan }: { trip: Trip; onOpenPlan
       )}
     </section>
     <CityGuideView place={place} onAdd={(n, k) => void add(n, k)} onRemove={remove} inPlan={inPlan} />
+    <CitySights place={place} trip={trip} onOpenPlan={onOpenPlan} />
     </>
   );
 }

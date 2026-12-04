@@ -2163,6 +2163,9 @@ button.pub-photo { cursor: zoom-in; }
 .guide-pick-add { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--edge); background: var(--card); color: var(--violet); font-weight: 700; font-size: 15px; line-height: 1; padding: 0; cursor: pointer; display: grid; place-items: center; position: relative; }
 .guide-pick-add::after { content: ''; position: absolute; inset: -8px; } /* 누르는 자리는 넉넉히 */
 .guide-pick-add[aria-pressed='true'] { background: var(--violet); border-color: var(--violet); color: #fff; }
+.guide-pick-label { font-size: 11px; font-weight: 400; color: var(--muted); margin-left: 5px; }
+.city-sights { display: flex; flex-direction: column; gap: 10px; }
+.city-sights .btn { align-self: flex-start; }
 .guide-pick.on { border-color: var(--edge); background: var(--mist); }
 .city-guide .chips, .trip-brief .chips { gap: 6px; }
 /* 여행 탭: 위에 붙었을 때 아래 글이 비치지 않게 바탕을 깐다 */

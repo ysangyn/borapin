@@ -34,6 +34,7 @@ import { firstPlanFor } from '../lib/firstTime';
 import CityGuideView from '../components/CityGuideView';
 import { noteView } from '../lib/views';
 import CityAuto from '../components/CityAuto';
+import CitySights from '../components/CitySights';
 import FindTogether from '../components/FindTogether';
 import { CITIES } from '../lib/geo';
 import { useWorld } from '../lib/world';
@@ -210,6 +211,7 @@ function Glance({ place, s, onTab }: { place: ReturnType<typeof parsePlaceParam>
       {/* 도시 가이드(손으로 정리) → 없으면 기본 카드(공개 자료) → 위키보이지 같이 찾기 (사용자 의견 12-03) */}
       {place.t === 'country' && place.city && <CityGuideView place={place} />}
       {place.t === 'country' && place.city && !cityInfo && <CityAuto place={place} />}
+      {place.t === 'country' && place.city && <CitySights place={place} />}
       {place.t === 'country' && place.city && cityEnOf(place) && <FindTogether place={place} cityEn={cityEnOf(place)!} />}
     </div>
   );
