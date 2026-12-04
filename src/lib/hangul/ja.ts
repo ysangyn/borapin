@@ -19,8 +19,8 @@ const CONS: Record<string, Cons> = {
 };
 const PLAIN: Record<string, string> = { a: 'ㅏ', i: 'ㅣ', u: 'ㅜ', e: 'ㅔ', o: 'ㅗ' };
 const PAL: Record<string, string> = { a: 'ㅑ', i: 'ㅣ', u: 'ㅠ', e: 'ㅖ', o: 'ㅛ' };
-// 훈령식 철자(si, ti, tu, hu, zi)도 받는다
-const ALIAS: Record<string, string> = { si: 'shi', ti: 'chi', tu: 'tsu', hu: 'fu', zi: 'ji', di: 'ji', du: 'zu' };
+// 훈령식 철자 si·zi만 받는다. ti·tu·hu까지 받으면 영어 낱말(maritime 등)이 로마자로 읽혀 버린다
+const ALIAS: Record<string, string> = { si: 'shi', zi: 'ji' };
 const CONS_KEYS = Object.keys(CONS).filter(Boolean).sort((a, b) => b.length - a.length);
 
 function strip(s: string): string {
@@ -54,6 +54,8 @@ function word(w: string, wordInitial: boolean): string | null {
     if (alias) k = alias.slice(0, -1);
     const con = CONS[k];
     if (!con) return null;
+    // 헵번식에 없는 소리(ti·tu·di·du·hu·wi·wu·we·yi·ye)가 나오면 일본어가 아닌 낱말로 본다
+    if (((k === 't' || k === 'd') && (v === 'i' || v === 'u')) || (k === 'h' && v === 'u') || (k === 'w' && 'iue'.includes(v)) || (k === 'y' && 'ie'.includes(v))) return null;
     let vowel = con.vow?.[v] ?? (con.pal ? PAL[v] : PLAIN[v]);
     if (k === 'sh' && v === 'i') vowel = 'ㅣ';
     const onset = initial ? con.a : (con.m ?? con.a);

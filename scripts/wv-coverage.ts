@@ -7,9 +7,7 @@
  */
 import { writeFileSync } from 'node:fs';
 import { pinyin } from 'pinyin-pro';
-import { toRomaji } from 'wanakana';
 import { parseListings, type FindItem } from '../worker/src/findParse';
-import { jaToHangul, kanaRomajiToHangul } from '../src/lib/hangul/ja';
 import { jaPlaceName, zhPlaceName } from '../src/lib/hangul/names';
 import { findMatch, keysOf, pct, summarize, type CitySum, type OsmEl, type Row } from './wv-match';
 
@@ -19,24 +17,16 @@ const CITIES: [string, string, Lang][] = [
   ['하코다테', 'Hakodate', 'ja'], ['가오슝', 'Kaohsiung', 'zh'], ['타이중', 'Taichung', 'zh'], ['상하이', 'Shanghai', 'zh'], ['칭다오', 'Qingdao', 'zh'],
 ];
 
-/** 표기 규칙으로 한글 이름 짓기 (못 지으면 undefined) */
-function ruleName(lang: Lang, it: FindItem, tags?: Record<string, string>): string | undefined {
-  if (lang === 'ja') {
-    const fromWv = jaPlaceName(it.name);
-    if (fromWv) return fromWv;
-    const latn = tags?.['name:ja-Latn'] ?? tags?.['name:ja_rm'];
-    if (latn) { const h = jaToHangul(latn); if (h) return h; }
-    const kana = tags?.['name:ja-Hira'] ?? tags?.['name:ja_kana'] ?? tags?.['name:ja-Kana'];
-    if (kana) { const h = kanaRomajiToHangul(toRomaji(kana)); if (h) return h; }
-    return undefined;
-  }
+/** 표기 규칙으로 한글 이름 짓기 (못 지으면 undefined). 틀린 이름보다 없는 이름이 낫다 */
+export function ruleName(lang: Lang, it: { name: string }, tags?: Record<string, string>): string | undefined {
+  if (lang === 'ja') return jaPlaceName(it.name) ?? undefined;
   const hanzi = [tags?.name, tags?.['name:zh-Hant'], tags?.['name:zh'], ...keysOf([it.name]).cjk].find(h => h && /^[\u3400-\u9fff]+$/.test(h));
   if (!hanzi) return undefined;
-  return zhPlaceName(pinyin(hanzi, { toneType: 'none', type: 'array', v: true }), hanzi) ?? undefined;
+  return zhPlaceName(pinyin(hanzi, { toneType: 'none', type: 'array', v: true }), hanzi, it.name.split(/[(（]/)[0]) ?? undefined;
 }
 
 /** 비교용: 띄어쓰기·가운뎃점·괄호 빼기 */
-const flat = (s: string) => s.replace(/\(.*?\)/g, '').replace(/[\s·・\-]/g, '');
+export const flat = (s: string) => s.replace(/\(.*?\)/g, '').replace(/[\s·・\-]/g, '');
 let failedChunks = 0;
 const UA = { 'user-agent': 'borapin-coverage/1.0 (https://borapin.web.app; travel guide data check)' };
 const WV = 'https://en.wikivoyage.org/w/api.php';
@@ -123,7 +113,7 @@ async function main() {
   const sums: (CitySum & { pages: number; rescued: number; kowiki: number })[] = [];
   const all: Row[] = [];
   const md: string[] = [];
-  const agree = { both: 0, same: 0, diff: [] as string[] };
+  const agree = { both: 0, same: 0, near: 0, diff: [] as string[] };
   const ruleSamples: string[] = [];
   for (const [ko, page, lang] of CITIES) {
     console.log(`\n# ${ko} (${page})`);
@@ -155,7 +145,10 @@ async function main() {
       const koName = known || rule;
       if (known && rule) {
         agree.both++;
-        if (flat(known) === flat(rule)) agree.same++; else agree.diff.push(`${ko}: ${it.name} → 규칙 '${rule}' / 기존 '${known}'`);
+        const a = flat(known), b = flat(rule);
+        if (a === b) agree.same++;
+        else if (a.includes(b) || b.includes(a)) { agree.near++; agree.diff.push(`(포함) ${ko}: ${it.name} → 규칙 '${rule}' / 기존 '${known}'`); }
+        else agree.diff.push(`${ko}: ${it.name} → 규칙 '${rule}' / 기존 '${known}'`);
       }
       if (!known && rule && ruleSamples.length < 400) ruleSamples.push(`${ko}: ${it.name}${h ? ` [${h.el.tags.name}]` : ''} → ${rule}`);
       if (w?.kowiki) kowiki++;
@@ -181,7 +174,7 @@ async function main() {
     `측정: ${new Date().toISOString().slice(0, 10)} · 도시 ${sums.length}곳 · 목록 ${T.total}개 · 지도 조회 실패 덩이 ${failedChunks}개`,
     '',
     `한글 이름 출처: OSM ${fromN('osm')} · 위키데이터 ${fromN('wikidata')} · 표기 규칙 ${fromN('rule')}`,
-    `표기 규칙 검증: 기존 한글 이름이 있는 ${agree.both}곳 중 ${agree.same}곳(${pct(agree.same, agree.both)}) 글자까지 같음`,
+    `표기 규칙 검증: 기존 한글 이름이 있는 ${agree.both}곳 중 글자까지 같음 ${agree.same}곳(${pct(agree.same, agree.both)}), 한쪽이 다른 쪽을 포함 ${agree.near}곳 → 합쳐 ${pct(agree.same + agree.near, agree.both)}`,
     '',
     '| 도시 | 목록 (볼·먹·할·살) | 좌표 | OSM 확인 | 한글 이름 | 한국어 위키 | 영업시간 | 바로 쓸 곳 |',
     '|---|---|---|---|---|---|---|---|',
@@ -197,4 +190,4 @@ async function main() {
   console.log('\n' + head.join('\n'));
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+if (process.argv[1]?.endsWith('wv-coverage.ts')) main().catch(e => { console.error(e); process.exit(1); });

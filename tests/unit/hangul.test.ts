@@ -62,3 +62,26 @@ test('일본 장소 이름: 영어 낱말이 남으면 만들지 않는다', () 
   assert.equal(jaPlaceName('Museum of Northern Peoples'), null);
   assert.equal(jaPlaceName('Dream Mall'), null);
 });
+
+test('영어 낱말을 로마자로 잘못 읽지 않는다 (훈령식 ti·tu·hu는 받지 않음)', () => {
+  assert.equal(jaPlaceName('Kobe Maritime Museum'), null);
+  assert.equal(jaPlaceName('Dome'), null);
+});
+
+test('이름에 이미 절·신사·정원 뜻이 있으면 꼬리말을 겹쳐 쓰지 않는다', () => {
+  assert.equal(jaPlaceName('Banshō-ji Temple'), '반쇼지');
+  assert.equal(jaPlaceName('Yoshikien Garden'), '요시키엔');
+  assert.equal(jaPlaceName('Heian Jingu Shrine'), '헤이안 진구');
+});
+
+test('중국어: 위키보이저 이름이 그 한자의 소리와 닮을 때만 짓는다', () => {
+  assert.equal(zhPlaceName(['liu', 'he', 'ye', 'shi'], '六合夜市', 'Liouhe Night Market'), '류허 야시장');
+  assert.equal(zhPlaceName(['yun', 'xiao', 'lu'], '云霄路', 'Yunxiao Road'), '윈샤오루');
+  assert.equal(zhPlaceName(['mao', 'yan', 'de', 'qiao'], '冒煙的喬', 'Smokey Joes'), null);
+  assert.equal(zhPlaceName(['meng', 'shi', 'dai', 'gou', 'wu', 'zhong', 'xin'], '夢時代購物中心', 'Dream Mall'), null);
+});
+
+test('중국어: 고유한 부분이 다섯 글자를 넘으면(기관 이름) 짓지 않는다', () => {
+  const h = '上海城市规划展示馆';
+  assert.equal(zhPlaceName(['shang', 'hai', 'cheng', 'shi', 'gui', 'hua', 'zhan', 'shi', 'guan'], h, 'Shanghai Chengshi Guihua Zhanshiguan'), null);
+});

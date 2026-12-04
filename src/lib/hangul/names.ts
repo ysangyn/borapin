@@ -28,6 +28,12 @@ const JA_SUFFIX: [string, string, boolean][] = ([
   ['cathedral', '대성당', false], ['valley', '계곡', false], ['gorge', '협곡', false], ['cave', '동굴', false], ['mall', '몰', false],
 ] as [string, string, boolean][]).sort((a, b) => b[0].split(' ').length - a[0].split(' ').length);
 const JA_PREFIX: Record<string, [string, boolean]> = { mount: ['산', true], mt: ['산', true], lake: ['호', true] };
+// 로마자로도 읽히는 영어 낱말
+const EN_STOP = new Set(['dome', 'home', 'name', 'game', 'made', 'same', 'mine', 'nine', 'rose', 'note', 'tone', 'one', 'bone', 'kite', 'side', 'wide', 'hide', 'ride', 'nose', 'bake', 'make', 'take', 'wake', 'tape', 'hope', 'rope', 'pose', 'base', 'case', 'gate', 'date', 'kebab', 'pizza', 'bar', 'inn', 'zen']);
+// 이름이 이미 그 뜻을 담고 있으면 꼬리말을 붙이지 않는다 (반쇼지 + 절 ✗)
+const ALREADY: Record<string, RegExp> = {
+  '절': /(ji|dera|in|kannon|do)$/, '신사': /(jinja|jingu|gu|taisha|tenmangu)$/, '정원': /en$/, '온천': /(onsen|yu)$/,
+};
 
 function words(s: string): string[] {
   return s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z'\- ]/g, ' ').trim().split(/\s+/).filter(Boolean);
@@ -46,6 +52,8 @@ export function jaPlaceName(name: string): string | null {
       if (ws.length > n && ws.slice(-n).join(' ') === en) { tail = ko; attach = att; ws = ws.slice(0, -n); break; }
     }
   }
+  if (!ws.length || ws.some(w => EN_STOP.has(w))) return null;
+  if (tail && ALREADY[tail]?.test(ws[ws.length - 1])) tail = '';
   const head = jaToHangul(ws.join(' '));
   if (!head) return null;
   return tail ? (attach ? head + tail : `${head} ${tail}`) : head;
@@ -62,15 +70,44 @@ const ZH_SUFFIX: [string[], string][] = ([
 ] as [string[], string][]).sort((a, b) => b[0][0].length - a[0][0].length);
 
 const HAN = /^[㐀-鿿]+$/;
+const ZH_HEAD_MAX = 5;
+const EN_GENERIC = new Set(['night', 'market', 'road', 'rd', 'street', 'st', 'old', 'park', 'temple', 'museum', 'lake', 'mountain', 'mt', 'island', 'beach', 'bridge', 'station', 'pier', 'tower', 'garden', 'gardens', 'hall', 'the', 'of', 'and', 'lu', 'jie']);
 
-/** sylls: 한자 한 글자마다 병음 하나 (pinyin-pro 결과) */
-export function zhPlaceName(sylls: string[], hanzi: string): string | null {
+export function editDistance(a: string, b: string): number {
+  const d = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = d[0]; d[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const t = d[j];
+      d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = t;
+    }
+  }
+  return d[b.length];
+}
+
+/** 위키보이저 영어 이름이 병음(웨이드식·대만식 철자 포함)과 닮았나 */
+function soundsLike(latin: string, pinyinHead: string): boolean {
+  const lat = latin.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]/g, ' ')
+    .split(/\s+/).filter(w => w && !EN_GENERIC.has(w)).join('')
+    .replace(/hs/g, 'x').replace(/ts/g, 'z').replace(/tz/g, 'z').replace(/chu/g, 'zhu').replace(/iou/g, 'iu');
+  if (!lat) return false;
+  return editDistance(lat, pinyinHead) / Math.max(lat.length, pinyinHead.length) <= 0.35;
+}
+
+/**
+ * sylls: 한자 한 글자마다 병음 하나 (pinyin-pro 결과).
+ * latin: 위키보이저 영어 이름. 주면 그 이름이 한자 소리와 닮을 때만 짓는다 (상표·번역 이름 거르기).
+ */
+export function zhPlaceName(sylls: string[], hanzi: string, latin?: string): string | null {
   if (!HAN.test(hanzi) || sylls.length !== hanzi.length) return null;
   let cut = sylls.length, tail = '';
   for (const [forms, ko] of ZH_SUFFIX) {
     const f = forms.find(x => hanzi.endsWith(x));
     if (f && f.length < hanzi.length) { cut = hanzi.length - f.length; tail = ko; break; }
   }
+  if (cut > ZH_HEAD_MAX) return null;
+  if (latin != null && !soundsLike(latin, sylls.slice(0, cut).join('').replace(/v/g, 'u'))) return null;
   const head = pinyinToHangul(sylls.slice(0, cut));
   if (!head) return null;
   return tail ? `${head} ${tail}` : head;
