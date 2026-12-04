@@ -1,0 +1,42 @@
+name: 볼 곳 자료 만들기
+
+# sights-build 브랜치에 올리면: 세계 도시의 '볼 곳'(위키보이저 → OSM 확인 → 한글 이름)을 넷으로 나눠 만들고 ci-report/sights-N에 올린다.
+# 앱 자료(src/data/sights.json)는 사람이 결과를 보고 합쳐 넣는다.
+on:
+  push:
+    branches: [sights-build]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 만들기
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: 4
+        run: npx tsx scripts/sights-build.ts 2>&1 | tee sights-output-${{ matrix.shard }}.txt
+      - name: 결과 올리기
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: scripts/push-report.sh sights-${{ matrix.shard }} sights-${{ matrix.shard }}.json sights-output-${{ matrix.shard }}.txt

@@ -58,3 +58,14 @@ it('넓은 곳(길·영역)은 1km 안이면 같은 곳', () => {
   const shop: OsmEl = { ...park, id: 'n3', area: false };
   assert.equal(findMatch({ name: 'Higashiyama Zoo', kind: 'see', lat: 35.1620, lng: 136.9780 }, [shop]), null);
 });
+
+it('OSM 꼬리표로 갈래 이름', async () => {
+  const { catOf } = await import('../../scripts/wv-match');
+  assert.equal(catOf({ tourism: 'museum' }), '박물관');
+  assert.equal(catOf({ amenity: 'place_of_worship', religion: 'buddhist' }), '절');
+  assert.equal(catOf({ amenity: 'place_of_worship', religion: 'shinto' }), '신사');
+  assert.equal(catOf({ historic: 'castle' }), '성');
+  assert.equal(catOf({ leisure: 'park' }), '공원');
+  assert.equal(catOf({ natural: 'peak' }), '산');
+  assert.equal(catOf({ shop: 'bakery' }), undefined);
+});

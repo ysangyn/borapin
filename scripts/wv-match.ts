@@ -123,3 +123,22 @@ export function summarize(city: string, rows: Row[]): CitySum {
 export function pct(n: number, d: number): string {
   return d ? `${Math.round((n / d) * 100)}%` : '-';
 }
+
+const RELIGION: Record<string, string> = { buddhist: '절', shinto: '신사', christian: '교회', muslim: '모스크', taoist: '도교 사원', hindu: '힌두 사원', jewish: '회당' };
+const TAG_CAT: [string, string, string][] = [
+  ['tourism', 'museum', '박물관'], ['tourism', 'gallery', '미술관'], ['tourism', 'zoo', '동물원'], ['tourism', 'aquarium', '수족관'],
+  ['tourism', 'theme_park', '놀이공원'], ['tourism', 'viewpoint', '전망'], ['historic', 'castle', '성'], ['historic', 'palace', '궁'],
+  ['historic', 'fort', '요새'], ['historic', 'monument', '기념물'], ['historic', 'memorial', '기념물'], ['historic', 'ruins', '유적'],
+  ['historic', 'archaeological_site', '유적'], ['leisure', 'park', '공원'], ['leisure', 'garden', '정원'], ['leisure', 'nature_reserve', '자연'],
+  ['natural', 'peak', '산'], ['natural', 'beach', '해변'], ['natural', 'cave_entrance', '동굴'], ['waterway', 'waterfall', '폭포'],
+  ['natural', 'water', '호수'], ['amenity', 'marketplace', '시장'], ['amenity', 'theatre', '극장'], ['man_made', 'tower', '탑'],
+  ['man_made', 'bridge', '다리'], ['building', 'cathedral', '성당'], ['building', 'temple', '절'], ['building', 'shrine', '신사'],
+  ['amenity', 'onsen', '온천'], ['tourism', 'attraction', '명소'], ['historic', '*', '옛터'],
+];
+
+/** OSM 꼬리표 → 우리말 갈래 (볼 곳 카드에 이름 옆으로). 모르면 undefined */
+export function catOf(tags: Record<string, string>): string | undefined {
+  if (tags.amenity === 'place_of_worship') return RELIGION[tags.religion ?? ''] ?? '종교 시설';
+  for (const [k, v, ko] of TAG_CAT) if (tags[k] && (v === '*' || tags[k] === v)) return ko;
+  return undefined;
+}

@@ -11,7 +11,7 @@ import { parseListings, type FindItem } from '../worker/src/findParse';
 import { jaPlaceName, zhPlaceName } from '../src/lib/hangul/names';
 import { findMatch, keysOf, pct, summarize, type CitySum, type OsmEl, type Row } from './wv-match';
 
-type Lang = 'ja' | 'zh';
+export type Lang = 'ja' | 'zh';
 const CITIES: [string, string, Lang][] = [
   ['나고야', 'Nagoya', 'ja'], ['고베', 'Kobe', 'ja'], ['나라', 'Nara', 'ja'], ['히로시마', 'Hiroshima', 'ja'], ['벳푸', 'Beppu', 'ja'],
   ['하코다테', 'Hakodate', 'ja'], ['가오슝', 'Kaohsiung', 'zh'], ['타이중', 'Taichung', 'zh'], ['상하이', 'Shanghai', 'zh'], ['칭다오', 'Qingdao', 'zh'],
@@ -27,7 +27,7 @@ export function ruleName(lang: Lang, it: { name: string }, tags?: Record<string,
 
 /** 비교용: 띄어쓰기·가운뎃점·괄호 빼기 */
 export const flat = (s: string) => s.replace(/\(.*?\)/g, '').replace(/[\s·・\-]/g, '');
-let failedChunks = 0;
+export let failedChunks = 0;
 const UA = { 'user-agent': 'borapin-coverage/1.0 (https://borapin.web.app; travel guide data check)' };
 const WV = 'https://en.wikivoyage.org/w/api.php';
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
@@ -55,7 +55,7 @@ async function subpages(title: string): Promise<string[]> {
   return (j?.query?.allpages ?? []).map((p: any) => p.title);
 }
 
-async function listings(page: string): Promise<{ items: FindItem[]; pages: string[] }> {
+export async function listings(page: string): Promise<{ items: FindItem[]; pages: string[] }> {
   const main = await wikitext(page);
   if (!main) return { items: [], pages: [] };
   const pages = [main.title];
@@ -73,7 +73,7 @@ async function listings(page: string): Promise<{ items: FindItem[]; pages: strin
   return { items: items.filter(it => !seen.has(it.name.toLowerCase()) && !!seen.add(it.name.toLowerCase())), pages };
 }
 
-async function overpass(points: { lat: number; lng: number }[]): Promise<OsmEl[]> {
+export async function overpass(points: { lat: number; lng: number }[]): Promise<OsmEl[]> {
   const out = new Map<string, OsmEl>();
   for (let i = 0; i < points.length; i += 25) {
     const chunk = points.slice(i, i + 25);
@@ -95,7 +95,7 @@ async function overpass(points: { lat: number; lng: number }[]): Promise<OsmEl[]
 }
 
 interface WdInfo { ko?: string; kowiki?: boolean; lat?: number; lng?: number }
-async function wikidata(ids: string[]): Promise<Map<string, WdInfo>> {
+export async function wikidata(ids: string[]): Promise<Map<string, WdInfo>> {
   const out = new Map<string, WdInfo>();
   const uniq = [...new Set(ids)];
   for (let i = 0; i < uniq.length; i += 50) {
