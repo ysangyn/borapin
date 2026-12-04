@@ -5,6 +5,7 @@
  * SHARD=i SHARDS=n 으로 나눠 돌리고, 결과 sights-i.json을 손으로 합쳐 src/data/sights.json에 넣는다.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import * as wv from './wv-coverage';
 import { listings, overpass, ruleName, wikidata, type Lang } from './wv-coverage';
 import { catOf, findMatch } from './wv-match';
 
@@ -15,7 +16,7 @@ const LANG: Record<string, Lang> = { JPN: 'ja', CHN: 'zh', TWN: 'zh' };
 const HANGUL = /[가-힣]/;
 const MAX = 40;
 
-async function city(w: WorldCity): Promise<{ src: string; items: Sight[] } | null> {
+async function city(w: WorldCity): Promise<{ src: string; items: Sight[]; failed: number } | null> {
   const { items, pages } = await listings(w.en);
   const see = items.filter(it => it.kind === 'see');
   if (!see.length) return null;
@@ -24,7 +25,8 @@ async function city(w: WorldCity): Promise<{ src: string; items: Sight[] } | nul
     const x = it.wikidata ? wd.get(it.wikidata) : undefined;
     if (it.lat == null && x?.lat != null) { it.lat = x.lat; it.lng = x.lng; }
   }
-  const els = await overpass(see.filter(it => it.lat != null).map(it => ({ lat: it.lat!, lng: it.lng! })));
+  const els = await overpass(see.filter(it => it.lat != null).map(it => ({ lat: it.lat!, lng: it.lng! })), 8000);
+  const failed = wv.failedHere;
   const hits = see.map(it => findMatch(it, els));
   const wd2 = await wikidata(hits.flatMap(h => (h?.el.tags.wikidata && !wd.has(h.el.tags.wikidata) ? [h.el.tags.wikidata] : [])));
   const out: Sight[] = [];
@@ -41,7 +43,7 @@ async function city(w: WorldCity): Promise<{ src: string; items: Sight[] } | nul
     const c = catOf(h.el.tags);
     out.push({ n: ko, e: it.name.split(/[(（]/)[0].trim(), la: +h.el.lat.toFixed(5), lo: +h.el.lng.toFixed(5), ...(c ? { c } : {}), ...(it.area ? { a: it.area } : {}) });
   });
-  return out.length ? { src: pages[0], items: out.slice(0, MAX) } : null;
+  return { src: pages[0], items: out.slice(0, MAX), failed };
 }
 
 async function main() {
@@ -49,15 +51,25 @@ async function main() {
   const world = JSON.parse(readFileSync('src/data/world.json', 'utf8')) as { cities: WorldCity[] };
   const mine = world.cities.filter((_, i) => i % shards === shard);
   const cities: Record<string, { src: string; items: Sight[] }> = {};
-  for (const w of mine) {
+  const save = () => writeFileSync(`sights-${shard}.json`, JSON.stringify({ at: new Date().toISOString().slice(0, 7), cities }));
+  const retry: WorldCity[] = [];
+  const run = async (w: WorldCity, again: boolean) => {
     const t = Date.now();
     try {
       const r = await city(w);
-      if (r) cities[`${w.c}:${w.city}`] = r;
-      console.log(`${w.city} (${w.en}): ${r?.items.length ?? 0}곳 · ${Math.round((Date.now() - t) / 1000)}초`);
+      const k = `${w.c}:${w.city}`;
+      if (r && r.items.length && r.items.length >= (cities[k]?.items.length ?? 0)) cities[k] = { src: r.src, items: r.items };
+      if (r?.failed && !again) retry.push(w);
+      console.log(`${again ? '(다시) ' : ''}${w.city} (${w.en}): ${r?.items.length ?? 0}곳${r?.failed ? ` · 지도 실패 ${r.failed}` : ''} · ${Math.round((Date.now() - t) / 1000)}초`);
     } catch (e) { console.log(`${w.city}: 오류 ${String(e).slice(0, 120)}`); }
     // 중간에 끊겨도 받은 만큼은 남게 매번 쓴다
-    writeFileSync(`sights-${shard}.json`, JSON.stringify({ at: new Date().toISOString().slice(0, 7), cities }));
+    save();
+  };
+  for (const w of mine) await run(w, false);
+  if (retry.length) {
+    console.log(`\n지도 실패한 ${retry.length}곳을 2분 쉬고 다시`);
+    await new Promise(r => setTimeout(r, 120000));
+    for (const w of retry) await run(w, true);
   }
   const n = Object.values(cities).reduce((a, c) => a + c.items.length, 0);
   console.log(`\n도시 ${mine.length}곳 중 ${Object.keys(cities).length}곳, 볼 곳 ${n}개`);

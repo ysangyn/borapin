@@ -7,6 +7,11 @@ on:
     branches: [sights-build]
   workflow_dispatch:
 
+# 새로 올리면 돌던 것은 멈춘다 (지도 서버에 겹쳐 묻지 않게)
+concurrency:
+  group: sights-build
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -17,10 +22,10 @@ defaults:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 175
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 2
       matrix:
         shard: [0, 1, 2, 3]
     steps:

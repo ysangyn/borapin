@@ -73,7 +73,10 @@ export async function listings(page: string): Promise<{ items: FindItem[]; pages
   return { items: items.filter(it => !seen.has(it.name.toLowerCase()) && !!seen.add(it.name.toLowerCase())), pages };
 }
 
-export async function overpass(points: { lat: number; lng: number }[]): Promise<OsmEl[]> {
+/** 이번 호출에서 못 받은 덩이 수 (overpass 부를 때마다 0으로) */
+export let failedHere = 0;
+export async function overpass(points: { lat: number; lng: number }[], pause = 4000): Promise<OsmEl[]> {
+  failedHere = 0;
   const out = new Map<string, OsmEl>();
   for (let i = 0; i < points.length; i += 25) {
     const chunk = points.slice(i, i + 25);
@@ -83,13 +86,13 @@ export async function overpass(points: { lat: number; lng: number }[]): Promise<
       got = await json(ep, { method: 'POST', body: new URLSearchParams({ data: q }), headers: { 'content-type': 'application/x-www-form-urlencoded' } });
       if (got) break;
     }
-    if (!got) failedChunks++;
+    if (!got) { failedChunks++; failedHere++; }
     for (const e of got?.elements ?? []) {
       const lat = e.lat ?? e.center?.lat, lng = e.lon ?? e.center?.lon;
       if (lat == null || !e.tags) continue;
       out.set(`${e.type[0]}${e.id}`, { id: `${e.type[0]}${e.id}`, lat, lng, tags: e.tags, area: e.type !== 'node' });
     }
-    await sleep(4000);
+    await sleep(pause);
   }
   return [...out.values()];
 }
