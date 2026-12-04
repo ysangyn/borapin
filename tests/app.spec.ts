@@ -1291,6 +1291,23 @@ test.describe.serial('보라핀 1단계', () => {
     await expect(page.getByTestId('city-guide')).toBeVisible();
   });
 
+  test("가이드 없는 도시에 자동 '볼 곳' 칸: 한글 이름·갈래, ＋로 가고 싶은 곳에 담기 (12-04)", async ({ page }) => {
+    await signIn(page, OWNER);
+    await page.goto(`/region/country:JPN:${encodeURIComponent('나고야')}`);
+    const box = page.getByTestId('city-sights');
+    await expect(box).toBeVisible();
+    await expect(box).toContainText('나고야 성');
+    await expect(box).toContainText('위키보이지');
+    await shot(page, '35-city-sights');
+    await box.getByRole('button', { name: '나고야 성 가고 싶은 곳에 담기' }).click();
+    await expect(page.getByRole('status')).toContainText('가고 싶은 곳에 담았어요');
+    await expect(box.getByRole('button', { name: '나고야 성 가고 싶은 곳에 담았어요' })).toBeDisabled();
+    // 손으로 쓴 가이드가 있는 도시는 그 가이드만
+    await page.goto('/region/country:TWN:%ED%83%80%EC%9D%B4%EB%B2%A0%EC%9D%B4');
+    await expect(page.getByTestId('city-guide')).toBeVisible();
+    await expect(page.getByTestId('city-sights')).toHaveCount(0);
+  });
+
   test("+ 창: 역 이름도 찾고, '대회역'처럼 한 끗 틀리면 '혹시 이 역인가요?'로 대화역 → 둘레 맛집·볼거리 창 (사용자 의견 11-25)", async ({ page }) => {
     await signIn(page, OWNER);
     // 역 목록은 뒷단(오픈스트리트맵)에서 받아 폰에 둔다 — 시험에선 폰에 둔 것처럼 넣어 둔다

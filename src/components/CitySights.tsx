@@ -66,7 +66,7 @@ export default function CitySights({ place, trip: given, onOpenPlan }: { place: 
       </div>
       <div className="chips">
         {items.map((s) => (
-          <GuidePick key={s.n} name={s.n} alt={s.e} label={s.c} pos={{ lat: s.la, lng: s.lo }} place={place} kind="see"
+          <GuidePick key={s.n} name={s.n} alt={s.e} label={s.c} pos={{ lat: s.la, lng: s.lo }} place={place} kind="see" {...(trip ? {} : { into: 'wish' as const })}
             added={inPlan(s)} onAdd={user ? () => void add(s) : undefined} onRemove={remove ? () => remove(s) : undefined} />
         ))}
       </div>
