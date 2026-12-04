@@ -4,7 +4,7 @@
  * 앱 시험(tests/unit/worker-find.test.ts)이 이 파일만 읽는다 (Workers 전용 API 없음).
  */
 export type FindKind = 'see' | 'do' | 'eat' | 'buy';
-export interface FindItem { name: string; lat?: number; lng?: number; line?: string; area?: string; kind: FindKind; url?: string }
+export interface FindItem { name: string; lat?: number; lng?: number; line?: string; area?: string; kind: FindKind; url?: string; wikidata?: string }
 
 const KIND_OF: Record<string, FindKind> = { see: 'see', do: 'do', eat: 'eat', drink: 'eat', buy: 'buy' };
 
@@ -87,7 +87,8 @@ export function parseListings(wikitext: string, want?: FindKind): FindItem[] {
     const lat = Number(params.lat), lng = Number(params.long ?? params.lon ?? params.lng);
     const line = noPrice(firstSentence(plain(params.content ?? params.description ?? '')));
     const url = /^https?:\/\//.test(params.url ?? '') ? params.url : undefined;
-    out.push({ name, kind, ...(Number.isFinite(lat) && Number.isFinite(lng) && lat && lng ? { lat, lng } : {}), ...(line ? { line } : {}), ...(area ? { area } : {}), ...(url ? { url } : {}) });
+    const wikidata = /^Q\d+$/.test(params.wikidata ?? '') ? params.wikidata : undefined;
+    out.push({ name, kind, ...(Number.isFinite(lat) && Number.isFinite(lng) && lat && lng ? { lat, lng } : {}), ...(line ? { line } : {}), ...(area ? { area } : {}), ...(url ? { url } : {}), ...(wikidata ? { wikidata } : {}) });
   }
   return out;
 }

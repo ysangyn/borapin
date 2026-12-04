@@ -1,0 +1,33 @@
+name: 자동 가이드 채움 측정
+
+# wv-probe 브랜치에 올리면: 위키보이저 목록이 OSM에서 확인되는 비율을 재서 ci-report/wv에 올린다. 앱 자료는 바꾸지 않는다.
+on:
+  push:
+    branches: [wv-probe]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 재기
+        run: npx tsx scripts/wv-coverage.ts 2>&1 | tee wv-output.txt
+      - name: 결과 올리기
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: scripts/push-report.sh wv wv-coverage.md wv-coverage.json wv-output.txt

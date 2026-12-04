@@ -1,0 +1,49 @@
+import { test as it } from 'node:test';
+import assert from 'node:assert/strict';
+import { findMatch, keysOf, osmKeys, sameName, summarize, type OsmEl, type Row } from '../../scripts/wv-match';
+import { parseListings } from '../../worker/src/findParse';
+
+it('괄호 속 현지 글자와 로마자를 나눠 뽑는다', () => {
+  const k = keysOf(['Nagoya Castle (名古屋城 Nagoya-jō)']);
+  assert.ok(k.cjk.includes('名古屋城'));
+  assert.ok(k.latin.includes('nagoya castle'));
+  assert.ok(k.latin.includes('nagoya jo'));
+});
+
+it('현지 글자가 같으면 같은 곳', () => {
+  assert.equal(sameName(keysOf(['Nagoya Castle (名古屋城)']), osmKeys({ name: '名古屋城' })), true);
+});
+
+it('영어 이름이 거의 같으면 같은 곳', () => {
+  assert.equal(sameName(keysOf(['Liuhe Night Market']), osmKeys({ name: '六合觀光夜市', 'name:en': 'Liuhe Tourist Night Market' })), true);
+});
+
+it('흔한 낱말 하나만 겹치면 다른 곳', () => {
+  assert.equal(sameName(keysOf(['Hiroshima Castle']), osmKeys({ name: '広島駅', 'name:en': 'Hiroshima Station' })), false);
+});
+
+it('300m 밖이면 이름이 같아도 버린다', () => {
+  const el: OsmEl = { id: 'n1', lat: 35.1856, lng: 136.8992, tags: { name: '名古屋城' } };
+  assert.ok(findMatch({ name: '名古屋城', kind: 'see', lat: 35.1856, lng: 136.8993 }, [el]));
+  assert.equal(findMatch({ name: '名古屋城', kind: 'see', lat: 35.20, lng: 136.8993 }, [el]), null);
+});
+
+it('위키데이터 번호가 같으면 이름이 달라도 같은 곳', () => {
+  const el: OsmEl = { id: 'w1', lat: 34.3955, lng: 132.4535, tags: { name: '原爆ドーム', wikidata: 'Q188715' } };
+  assert.equal(findMatch({ name: 'A-Bomb Dome', kind: 'see', lat: 34.3955, lng: 132.4536, wikidata: 'Q188715' }, [el])?.el.id, 'w1');
+});
+
+it('위키보이저 목록에서 위키데이터 번호를 남긴다', () => {
+  const items = parseListings('== See ==\n* {{see | name=Nara Park | lat=34.685 | long=135.843 | wikidata=Q1191087 | content=Deer.}}');
+  assert.equal(items[0].wikidata, 'Q1191087');
+});
+
+it('바로 쓸 수 있는 곳 = OSM 확인 + 한글 이름', () => {
+  const rows: Row[] = [
+    { city: 'X', kind: 'see', name: 'a', coords: true, matched: true, wikidata: true, koName: '가', hours: false },
+    { city: 'X', kind: 'eat', name: 'b', coords: true, matched: true, wikidata: false, hours: true },
+    { city: 'X', kind: 'eat', name: 'c', coords: false, matched: false, wikidata: false, hours: false },
+  ];
+  const s = summarize('X', rows);
+  assert.deepEqual({ ...s, city: undefined, wikidata: undefined }, { city: undefined, wikidata: undefined, total: 3, coords: 2, matched: 2, ko: 1, hours: 1, ready: 1, byKind: { see: 1, eat: 2 } });
+});
