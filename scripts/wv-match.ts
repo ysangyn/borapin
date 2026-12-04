@@ -4,7 +4,8 @@
  */
 import type { FindItem } from '../worker/src/findParse';
 
-export interface OsmEl { id: string; lat: number; lng: number; tags: Record<string, string> }
+/** area: 길·영역(way·relation)이라 좌표가 가운데점일 때 */
+export interface OsmEl { id: string; lat: number; lng: number; tags: Record<string, string>; area?: boolean }
 export interface Keys { latin: string[]; cjk: string[] }
 
 const CJK = /[぀-ヿ㐀-鿿가-힯]/;
@@ -53,6 +54,10 @@ export function sameName(a: Keys, b: Keys): boolean {
   }
   for (const x of a.latin) for (const y of b.latin) {
     if (x === y) return true;
+    const cx = x.replace(/ /g, ''), cy = y.replace(/ /g, '');
+    if (cx === cy) return true;
+    const [cs, cl] = cx.length <= cy.length ? [cx, cy] : [cy, cx];
+    if (cs.length >= 6 && cl.includes(cs)) return true;
     const [s, l] = x.length <= y.length ? [x, y] : [y, x];
     if (s.length >= 5 && (` ${l} `).includes(` ${s} `)) return true;
     const tx = tokens(x), ty = tokens(y);
@@ -71,6 +76,7 @@ export function meters(aLat: number, aLng: number, bLat: number, bLng: number): 
 }
 
 export const NEAR_M = 300;
+export const NEAR_AREA_M = 1000;
 
 /** 좌표 둘레(300m)에서 이름이 맞는 가장 가까운 OSM 요소 */
 export function findMatch(item: FindItem, els: OsmEl[]): { el: OsmEl; m: number } | null {
@@ -79,7 +85,7 @@ export function findMatch(item: FindItem, els: OsmEl[]): { el: OsmEl; m: number 
   let best: { el: OsmEl; m: number } | null = null;
   for (const el of els) {
     const m = meters(item.lat, item.lng, el.lat, el.lng);
-    if (m > NEAR_M) continue;
+    if (m > (el.area ? NEAR_AREA_M : NEAR_M)) continue;
     if (item.wikidata && el.tags.wikidata === item.wikidata) return { el, m };
     if (!sameName(k, osmKeys(el.tags))) continue;
     if (!best || m < best.m) best = { el, m };
@@ -91,6 +97,8 @@ export interface Row {
   city: string; kind: FindItem['kind']; name: string;
   coords: boolean; matched: boolean; dist?: number;
   wikidata: boolean; koName?: string; hours: boolean; osmName?: string;
+  /** 한글 이름이 어디서 왔나: OSM name:ko, 위키데이터, 표기 규칙 */
+  koFrom?: 'osm' | 'wikidata' | 'rule'; ruleName?: string;
 }
 
 export interface CitySum {
