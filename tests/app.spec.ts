@@ -1296,12 +1296,15 @@ test.describe.serial('보라핀 1단계', () => {
     await page.goto(`/region/country:JPN:${encodeURIComponent('나고야')}`);
     const box = page.getByTestId('city-sights');
     await expect(box).toBeVisible();
-    await expect(box).toContainText('나고야 성');
+    await expect(box).toContainText('아쓰타 신궁');
     await expect(box).toContainText('위키보이지');
+    // 대표 볼거리에 이미 있는 나고야성은 여기서 다시 안 나온다 (12-05)
+    await expect(box).not.toContainText('나고야 성');
+    await box.scrollIntoViewIfNeeded();
     await shot(page, '35-city-sights');
-    await box.getByRole('button', { name: '나고야 성 가고 싶은 곳에 담기' }).click();
+    await box.getByRole('button', { name: '아쓰타 신궁 가고 싶은 곳에 담기' }).click();
     await expect(page.getByRole('status')).toContainText('가고 싶은 곳에 담았어요');
-    await expect(box.getByRole('button', { name: '나고야 성 가고 싶은 곳에 담았어요' })).toBeDisabled();
+    await expect(box.getByRole('button', { name: '아쓰타 신궁 가고 싶은 곳에 담았어요' })).toBeDisabled();
     // 손으로 쓴 가이드가 있는 도시는 그 가이드만
     await page.goto('/region/country:TWN:%ED%83%80%EC%9D%B4%EB%B2%A0%EC%9D%B4');
     await expect(page.getByTestId('city-guide')).toBeVisible();

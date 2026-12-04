@@ -45,7 +45,7 @@ async function json(url: string, init?: RequestInit): Promise<any> {
   return null;
 }
 
-async function wikitext(page: string): Promise<{ title: string; text: string } | null> {
+export async function wikitext(page: string): Promise<{ title: string; text: string } | null> {
   const j = await json(`${WV}?action=parse&format=json&prop=wikitext&redirects=1&page=${encodeURIComponent(page)}`);
   return j?.parse ? { title: j.parse.title, text: j.parse.wikitext['*'] } : null;
 }

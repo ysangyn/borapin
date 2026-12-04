@@ -142,3 +142,31 @@ export function catOf(tags: Record<string, string>): string | undefined {
   for (const [k, v, ko] of TAG_CAT) if (tags[k] && (v === '*' || tags[k] === v)) return ko;
   return undefined;
 }
+
+const REGION_SECTIONS = /^(cities|towns|other destinations|districts|regions)$/i;
+
+/** 위키보이저 지역 문서의 도시·가 볼 곳 링크 (문서 제목). 파일·분류 링크는 뺀다 */
+export function regionLinks(text: string): string[] {
+  const out: string[] = [];
+  let on = false;
+  for (const line of text.split('\n')) {
+    const h = line.match(/^=+\s*(.+?)\s*=+\s*$/);
+    if (h) { on = REGION_SECTIONS.test(h[1]); continue; }
+    if (!on || !/^\s*\*/.test(line)) continue;
+    // 줄마다 첫 링크만 (설명 속 링크는 다른 곳일 때가 많다)
+    const m = line.match(/\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]/);
+    if (!m) continue;
+    const t = m[1].trim();
+    if (/^(file|image|category|wikipedia|w|commons):/i.test(t) || out.includes(t)) continue;
+    out.push(t);
+  }
+  return out;
+}
+
+/** 볼 곳에 담을지: See는 모두, Do는 지도에서 장소 갈래가 잡힐 때, Buy는 시장일 때만 */
+export function keepKind(kind: string, cat: string | undefined): boolean {
+  if (kind === 'see') return true;
+  if (kind === 'do') return !!cat;
+  if (kind === 'buy') return cat === '시장';
+  return false;
+}

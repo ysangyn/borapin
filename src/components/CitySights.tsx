@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { useAuth } from '../lib/auth';
 import { useTrips, useWishes } from '../lib/data';
 import { guideFor } from '../lib/guides';
-import { useSights, type Sight } from '../lib/sights';
+import { useSights, withoutKnown, type Sight } from '../lib/sights';
+import { cityFor, useWorld } from '../lib/world';
 import { addPlan, deletePlan, restorePlan, usePlan } from '../lib/tripExtras';
 import { hasWishItem, wishItem } from '../lib/wishActions';
 import { plannedTripFor } from '../lib/wishes';
@@ -21,7 +22,10 @@ const FIRST = 12;
 export default function CitySights({ place, trip: given, onOpenPlan }: { place: Place; trip?: Trip | null; onOpenPlan?: () => void }) {
   const auth = useAuth();
   const user = auth.status === 'ready' ? auth.user : null;
-  const { at, city } = useSights(place);
+  const { at, city: raw } = useSights(place);
+  const world = useWorld();
+  // 대표 볼거리(FirstTime)에 이미 나온 이름은 빼고 (12-05)
+  const city = raw ? { ...raw, items: withoutKnown(raw.items, cityFor(world, place)?.see ?? []) } : null;
   const { trips } = useTrips();
   const { wishes } = useWishes();
   const trip = given ?? plannedTripFor(trips, place) ?? null;
@@ -29,7 +33,7 @@ export default function CitySights({ place, trip: given, onOpenPlan }: { place: 
   const toast = useToast();
   const [all, setAll] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
-  if (!city || guideFor(place)) return null;
+  if (!city || !city.items.length || guideFor(place)) return null;
 
   const inPlan = (s: Sight) => (trip ? !!plan?.some((p) => p.name === s.n) : hasWishItem(wishes ?? [], place, s.n, 'spot'));
   const add = async (s: Sight) => {

@@ -6,8 +6,9 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import * as wv from './wv-coverage';
-import { listings, overpass, ruleName, wikidata, type Lang } from './wv-coverage';
-import { catOf, findMatch } from './wv-match';
+import { listings, overpass, ruleName, wikidata, wikitext, type Lang } from './wv-coverage';
+import { catOf, findMatch, keepKind, regionLinks } from './wv-match';
+import type { FindItem } from '../worker/src/findParse';
 
 interface WorldCity { c: string; city: string; en: string }
 export interface Sight { n: string; e: string; la: number; lo: number; c?: string; a?: string }
@@ -18,7 +19,19 @@ const MAX = 40;
 
 async function city(w: WorldCity): Promise<{ src: string; items: Sight[]; failed: number } | null> {
   const { items, pages } = await listings(w.en);
-  const see = items.filter(it => it.kind === 'see');
+  const KIND_ORDER: Record<string, number> = { see: 0, do: 1, buy: 2 };
+  let see: FindItem[] = items.filter(it => it.kind in KIND_ORDER);
+  // 지역 문서(발리·하와이 등)는 그 안의 도시·가 볼 곳 문서까지 따라간다
+  if (see.filter(it => it.kind === 'see').length < 12) {
+    const main = await wikitext(w.en);
+    for (const link of regionLinks(main?.text ?? '').slice(0, 6)) {
+      const sub = await listings(link);
+      see = see.concat(sub.items.filter(it => it.kind in KIND_ORDER).map(it => ({ ...it, area: it.area || link })));
+      if (sub.pages.length) pages.push(...sub.pages);
+      if (see.filter(it => it.kind === 'see').length >= 40) break;
+    }
+  }
+  see = see.sort((a, b) => KIND_ORDER[a.kind] - KIND_ORDER[b.kind]);
   if (!see.length) return null;
   const wd = await wikidata(see.flatMap(it => (it.wikidata ? [it.wikidata] : [])));
   for (const it of see) {
@@ -38,9 +51,9 @@ async function city(w: WorldCity): Promise<{ src: string; items: Sight[]; failed
     const known = h.el.tags['name:ko'] || (wid ? (wd.get(wid) ?? wd2.get(wid))?.ko : undefined);
     const lang = LANG[w.c];
     const ko = known || (lang ? ruleName(lang, it, h.el.tags) : undefined);
-    if (!ko || !HANGUL.test(ko) || seen.has(ko)) return;
-    seen.add(ko);
     const c = catOf(h.el.tags);
+    if (!ko || !HANGUL.test(ko) || seen.has(ko) || !keepKind(it.kind, c)) return;
+    seen.add(ko);
     out.push({ n: ko, e: it.name.split(/[(（]/)[0].trim(), la: +h.el.lat.toFixed(5), lo: +h.el.lng.toFixed(5), ...(c ? { c } : {}), ...(it.area ? { a: it.area } : {}) });
   });
   return { src: pages[0], items: out.slice(0, MAX), failed };
@@ -49,7 +62,9 @@ async function city(w: WorldCity): Promise<{ src: string; items: Sight[]; failed
 async function main() {
   const shard = Number(process.env.SHARD ?? 0), shards = Number(process.env.SHARDS ?? 1);
   const world = JSON.parse(readFileSync('src/data/world.json', 'utf8')) as { cities: WorldCity[] };
-  const mine = world.cities.filter((_, i) => i % shards === shard);
+  // SIGHTS_ONLY=1이면 scripts/sights-only.json에 적은 도시만 (빠졌거나 적게 나온 곳 다시 받기)
+  const only = process.env.SIGHTS_ONLY ? new Set(JSON.parse(readFileSync('scripts/sights-only.json', 'utf8')) as string[]) : null;
+  const mine = world.cities.filter(c => !only || only.has(`${c.c}:${c.city}`)).filter((_, i) => i % shards === shard);
   const cities: Record<string, { src: string; items: Sight[] }> = {};
   const save = () => writeFileSync(`sights-${shard}.json`, JSON.stringify({ at: new Date().toISOString().slice(0, 7), cities }));
   const retry: WorldCity[] = [];

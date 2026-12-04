@@ -35,3 +35,11 @@ export function useSights(p: Place | null | undefined) {
   }, [k]);
   return { at: d?.at ?? '', city: sightsFor(d, p) };
 }
+
+const flat = (s: string) => s.replace(/[\s·・()（）-]/g, '');
+
+/** 위에 이미 보여 준 이름(대표 볼거리 등)은 빼기. 띄어쓰기·가운뎃점은 무시하고 견준다 */
+export function withoutKnown(items: Sight[], known: string[]): Sight[] {
+  const k = new Set(known.map(flat));
+  return items.filter((s) => !k.has(flat(s.n)));
+}

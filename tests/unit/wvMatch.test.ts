@@ -69,3 +69,28 @@ it('OSM 꼬리표로 갈래 이름', async () => {
   assert.equal(catOf({ natural: 'peak' }), '산');
   assert.equal(catOf({ shop: 'bakery' }), undefined);
 });
+
+it('지역 문서에서 도시 링크 뽑기 (Cities·Other destinations·Districts)', async () => {
+  const { regionLinks } = await import('../../scripts/wv-match');
+  const text = `Intro [[Indonesia]].
+==Cities==
+* [[Denpasar]] — capital
+* [[Ubud|Ubud town]] — arts
+* {{marker|type=city|name=[[Kuta (Bali)|Kuta]]|lat=-8.7|long=115.1}} — beach
+==Other destinations==
+* [[Nusa Penida]]
+* [[File:x.jpg]] [[Category:Bali]]
+==Get in==
+* [[Jakarta]]`;
+  assert.deepEqual(regionLinks(text), ['Denpasar', 'Ubud', 'Kuta (Bali)', 'Nusa Penida']);
+});
+
+it('볼 곳에 담을 갈래: See 전부, Do·Buy는 지도에서 장소로 확인될 때만', async () => {
+  const { keepKind } = await import('../../scripts/wv-match');
+  assert.equal(keepKind('see', undefined), true);
+  assert.equal(keepKind('do', '해변'), true);
+  assert.equal(keepKind('do', undefined), false);
+  assert.equal(keepKind('buy', '시장'), true);
+  assert.equal(keepKind('buy', '박물관'), false);
+  assert.equal(keepKind('eat', '시장'), false);
+});

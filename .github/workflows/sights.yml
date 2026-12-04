@@ -39,6 +39,7 @@ jobs:
         env:
           SHARD: ${{ matrix.shard }}
           SHARDS: 4
+          SIGHTS_ONLY: '1'
         run: npx tsx scripts/sights-build.ts 2>&1 | tee sights-output-${{ matrix.shard }}.txt
       - name: 결과 올리기
         if: always()
