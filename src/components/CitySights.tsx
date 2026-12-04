@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useAuth } from '../lib/auth';
 import { useTrips, useWishes } from '../lib/data';
 import { guideFor } from '../lib/guides';
-import { useSights, withoutKnown, type Sight } from '../lib/sights';
+import { catLabel, useSights, withoutKnown, type Sight } from '../lib/sights';
 import { cityFor, useWorld } from '../lib/world';
 import { addPlan, deletePlan, restorePlan, usePlan } from '../lib/tripExtras';
 import { hasWishItem, wishItem } from '../lib/wishActions';
@@ -65,12 +65,11 @@ export default function CitySights({ place, trip: given, onOpenPlan }: { place: 
   return (
     <section className="card white city-sights" data-testid="city-sights">
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <b style={{ fontSize: 16 }}>볼 곳</b>
-        <span className="tiny muted">{city.items.length}곳</span>
+        <b style={{ fontSize: 16 }}>볼 곳 <span className="tiny muted" style={{ fontWeight: 400 }}>{city.items.length}곳</span></b>
       </div>
       <div className="chips">
         {items.map((s) => (
-          <GuidePick key={s.n} name={s.n} alt={s.e} label={s.c} pos={{ lat: s.la, lng: s.lo }} place={place} kind="see" {...(trip ? {} : { into: 'wish' as const })}
+          <GuidePick key={s.n} name={s.n} alt={s.e} label={catLabel(s.n, s.c)} pos={{ lat: s.la, lng: s.lo }} place={place} kind="see" {...(trip ? {} : { into: 'wish' as const })}
             added={inPlan(s)} onAdd={user ? () => void add(s) : undefined} onRemove={remove ? () => remove(s) : undefined} />
         ))}
       </div>

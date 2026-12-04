@@ -43,3 +43,13 @@ export function withoutKnown(items: Sight[], known: string[]): Sight[] {
   const k = new Set(known.map(flat));
   return items.filter((s) => !k.has(flat(s.n)));
 }
+
+// 이름 끝이 이것이면 그 갈래 글씨는 군더더기
+const SAME_END: Record<string, RegExp> = { '박물관': /관$/, '미술관': /관$/, '공원': /원$/, '정원': /원$/, '신사': /(신사|신궁|궁)$/, '수족관': /관$/, '동물원': /원$/ };
+
+/** 이름 옆 작은 갈래 글씨: 이름에 이미 그 뜻이 있으면 숨긴다 ('시로토리 정원 정원' ✗) */
+export function catLabel(name: string, cat: string | undefined): string | undefined {
+  if (!cat) return undefined;
+  if (name.includes(cat) || SAME_END[cat]?.test(name)) return undefined;
+  return cat;
+}
