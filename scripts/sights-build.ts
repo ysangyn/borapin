@@ -14,7 +14,8 @@ interface WorldCity { c: string; city: string; en: string }
 export interface Sight { n: string; e: string; la: number; lo: number; c?: string; a?: string }
 
 const LANG: Record<string, Lang> = {
-  JPN: 'ja', CHN: 'zh', TWN: 'zh', VNM: 'vi', ITA: 'it', VAT: 'it', IDN: 'ms', MYS: 'ms', BRN: 'ms',
+  // 말레이·인도네시아어(ms)는 장소 이름에 영어·중국어·보통 낱말이 많이 섞여 빼 둠 (12-05 훑어본 결과)
+  JPN: 'ja', CHN: 'zh', TWN: 'zh', VNM: 'vi', ITA: 'it', VAT: 'it',
   ESP: 'es', MEX: 'es', ARG: 'es', CHL: 'es', PER: 'es', COL: 'es', CUB: 'es', URY: 'es', BOL: 'es', ECU: 'es',
 };
 const HANGUL = /[가-힣]/;

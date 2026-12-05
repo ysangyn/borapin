@@ -94,3 +94,12 @@ test('현지 이름 → 한글: 훑어보다 나온 엉터리 막기 (12-05)', (
   assert.equal(localPlaceName('ms', 'Taman Tasik Titiwangsa'), '티티왕사 호수 공원');
   assert.equal(localPlaceName('vi', 'Nhà cổ Đức An'), '득안 고택');
 });
+
+test('현지 이름 → 한글: 두 번째 훑기 (12-05)', () => {
+  assert.equal(localPlaceName('it', 'S. Giovanni in Bragora'), null); // 가운데 in이 남으면 짓지 않음
+  assert.equal(localPlaceName('it', 'S. Zaccaria'), '산 차카리아');
+  assert.equal(localPlaceName('it', 'Roman Houses'), null);
+  assert.equal(localPlaceName('it', 'San Michele Cemetery'), null);
+  assert.equal(localPlaceName('it', 'Venice Lido Planetarium'), null);
+  assert.equal(localPlaceName('vi', 'Hội quán Phúc Kiến'), '푹끼엔 회관');
+});

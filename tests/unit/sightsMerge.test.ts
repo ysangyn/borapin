@@ -38,3 +38,16 @@ test('합치기 갈아 끼우기: replace로 준 파일은 그 도시를 통째�
   assert.deepEqual(m.cities['ESP:그라나다'].items.map((i) => i.n), ['알람브라']);
   assert.equal(m.cities['JPN:나고야'].items.length, 1);
 });
+
+test('이름 다듬기: 한 글자 "크·스" 조각이 든 이름은 버린다', () => {
+  assert.equal(cleanName('크 크 탐보마차이 성당'), null);
+  assert.equal(cleanName('스 조반니 인 브라고라'), null);
+  assert.equal(cleanName('트레비 분수'), '트레비 분수');
+  assert.equal(cleanName('USS 미주리'), 'USS 미주리');
+});
+
+test('합치기: 손 목록(deny)에 적은 이름은 뺀다', () => {
+  const a = { at: '2026-12', cities: { 'ITA:로마': { src: 'Rome', items: [{ n: '로만 오우세스', e: 'Roman Houses', la: 1, lo: 2 }, { n: '핀초', e: 'Pincio', la: 1, lo: 2 }] } } };
+  const m = mergeSights([a], [], { 'ITA:로마': ['로만 오우세스'] });
+  assert.deepEqual(m.cities['ITA:로마'].items.map((i) => i.n), ['핀초']);
+});

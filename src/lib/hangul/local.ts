@@ -17,7 +17,7 @@ const GENERIC: Record<LocalLang, Record<string, string>> = {
     'nhà thờ lớn': '대성당', 'nhà thờ': '성당', 'cầu': '다리', 'núi': '산', 'bãi biển': '해변', 'bãi': '해변', 'công viên': '공원',
     'phố cổ': '옛 거리', 'phố đi bộ': '보행자 거리', 'phố': '거리', 'đường': '거리', 'lăng': '능', 'hoàng thành': '황성', 'thành': '성',
     'dinh': '궁', 'cung': '궁', 'thác': '폭포', 'đảo': '섬', 'hòn': '섬', 'vịnh': '만', 'hang': '동굴', 'động': '동굴', 'suối': '개울',
-    'nhà hát': '극장', 'nhà cổ': '고택', 'tháp': '탑', 'cửa': '문', 'đồi': '언덕', 'làng': '마을',
+    'nhà hát': '극장', 'nhà cổ': '고택', 'hội quán': '회관', 'tháp': '탑', 'cửa': '문', 'đồi': '언덕', 'làng': '마을',
   },
   es: {
     museo: '박물관', iglesia: '성당', catedral: '대성당', basilica: '대성당', plaza: '광장', parque: '공원', palacio: '궁전', castillo: '성',
@@ -41,7 +41,7 @@ const GENERIC: Record<LocalLang, Record<string, string>> = {
 const CONNECT: Record<LocalLang, Set<string>> = {
   vi: new Set(),
   es: new Set(['de', 'del', 'la', 'el', 'los', 'las']),
-  it: new Set(['di', 'del', 'della', 'dello', 'dei', 'degli', 'delle', 'la', 'il', 'lo', 'l', 'd']),
+  it: new Set(['di', 'del', 'della', 'dello', 'dei', 'degli', 'delle', 'la', 'il', 'lo', 'l', 'd', 'in', 'al', 'all', 'alla', 'sul', 'sulla']),
   ms: new Set(['di']),
 };
 // 고유한 부분에 이게 있으면 뜻을 옮겨야 하는 이름이라 짓지 않는다
@@ -51,7 +51,7 @@ const COMMON: Record<LocalLang, string[]> = {
   it: ['nazionale', 'storia', 'naturale', 'archeologica', 'civica', 'universita', 'istituto', 'arte', 'arti', 'moderna', 'contemporanea', 'archeologico', 'civico', 'centro', 'scienza', 'scienze', 'museo', 'reale'],
   ms: ['negara', 'nasional', 'sejarah', 'seni', 'kebangsaan', 'diraja', 'pusat', 'warisan', 'peringatan', 'pelbagai', 'barangan', 'institut', 'institusi', 'penyelidikan', 'perhutanan', 'teknologi', 'sains', 'universiti', 'perbadanan', 'kementerian', 'rusa'],
 };
-const EN = new Set(['ring', 'bull', 'institute', 'research', 'forest', 'deer', 'the', 'of', 'and', 'twin', 'towers', 'tower', 'museum', 'cafe', 'bar', 'hotel', 'park', 'beach', 'street', 'square', 'center', 'centre', 'mall', 'shopping', 'market', 'temple', 'church', 'bridge', 'garden', 'gardens', 'house', 'hall', 'world', 'city', 'new', 'old', 'island', 'lake', 'hill', 'view', 'bay', 'point', 'river', 'falls', 'gallery', 'national', 'memorial', 'monument', 'palace', 'castle', 'station', 'rock', 'hard']);
+const EN = new Set(['houses', 'cemetery', 'planetarium', 'venice', 'protestant', 'roman', 'caves', 'building', 'institution', 'racecourse', 'little', 'india', 'buddhist', 'oriental', 'foundation', 'complex', 'ring', 'bull', 'institute', 'research', 'forest', 'deer', 'the', 'of', 'and', 'twin', 'towers', 'tower', 'museum', 'cafe', 'bar', 'hotel', 'park', 'beach', 'street', 'square', 'center', 'centre', 'mall', 'shopping', 'market', 'temple', 'church', 'bridge', 'garden', 'gardens', 'house', 'hall', 'world', 'city', 'new', 'old', 'island', 'lake', 'hill', 'view', 'bay', 'point', 'river', 'falls', 'gallery', 'national', 'memorial', 'monument', 'palace', 'castle', 'station', 'rock', 'hard']);
 const EN_LOOK = /(th|sh|wh|ck|ee|oo|ow|ea)/;
 // 카탈루냐어·바스크어 (스페인에 있어도 스페인어 규칙으로 읽으면 틀린다)
 const CAT_EUS = /(tx|ix|ç|l·l|^carrer$|^parc$|^museu$|^sa$|^ses$|^platja$|^placa$|^palau$|^castell$|^esglesia$|^mercat$|^mendi|^kalea$|tz)/;
@@ -72,7 +72,9 @@ export function localPlaceName(lang: LocalLang, name: string): string | null {
   if (!raw || !SCRIPT[lang].test(raw)) return null;
   // 두 말로 쓴 이름 (Churburg - Castel Coira, A / B)
   if (/\s[-–—]\s|\//.test(raw)) return null;
-  let ws = raw.replace(/[’']/g, ' ').replace(/-/g, ' ').split(/\s+/).filter(Boolean);
+  // 이탈리아어·스페인어 'S. Zaccaria' = San Zaccaria
+  const exp = lang === 'it' || lang === 'es' ? raw.replace(/(^|\s)S\.\s*/g, '$1San ').replace(/(^|\s)Sta\.\s*/g, '$1Santa ') : raw;
+  let ws = exp.replace(/[’']/g, ' ').replace(/-/g, ' ').replace(/\./g, ' ').split(/\s+/).filter(Boolean);
   if (ws.some((w) => w.length === 1)) return null;
   const low = () => ws.map((w) => norm(lang, w));
   // 앞 꼬리말 (긴 것부터)
