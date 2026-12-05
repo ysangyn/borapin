@@ -52,7 +52,7 @@ async function city(w: WorldCity): Promise<{ src: string; items: Sight[]; failed
     if (!h) return;
     const wid = it.wikidata ?? h.el.tags.wikidata;
     const known = h.el.tags['name:ko'] || (wid ? (wd.get(wid) ?? wd2.get(wid))?.ko : undefined);
-    const lang = LANG[w.c];
+    const lang = NO_RULE.has(`${w.c}:${w.city}`) ? undefined : LANG[w.c];
     const ko = known || (lang ? ruleName(lang, it, h.el.tags) : undefined);
     const c = catOf(h.el.tags);
     if (!ko || !HANGUL.test(ko) || seen.has(ko) || !keepKind(it.kind, c)) return;

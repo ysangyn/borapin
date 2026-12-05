@@ -72,3 +72,25 @@ test('현지 이름 → 한글: 확신 없으면 짓지 않는다', () => {
   // 그 말 글자가 아닌 것
   assert.equal(localPlaceName('vi', 'วัดพระแก้ว'), null);
 });
+
+test('현지 이름 → 한글: 훑어보다 나온 엉터리 막기 (12-05)', () => {
+  // 카탈루냐어·바스크어
+  assert.equal(localPlaceName('es', 'Carrer Petritxol'), null);
+  assert.equal(localPlaceName('es', 'Museu sa Bassa Blanca'), null);
+  assert.equal(localPlaceName('es', 'Parc Diagonal Mar'), null);
+  // 보통 낱말 (고고학·교통·여러 물건·기념·연구소)
+  assert.equal(localPlaceName('es', 'Museo Arqueológico de Sevilla'), null);
+  assert.equal(localPlaceName('es', 'Museo de Servicio Transportes Electricos'), null);
+  assert.equal(localPlaceName('ms', 'Pasar Pelbagai Barangan Gadong'), null);
+  assert.equal(localPlaceName('ms', 'Tugu Peringatan Bom Bali'), null);
+  assert.equal(localPlaceName('ms', 'Institut Penyelidikan Perhutanan Malaysia'), null);
+  // 붙임표로 이은 이름도 낱말 수를 센다
+  assert.equal(localPlaceName('es', 'Casa-Museo Federico García Lorca'), null);
+  // 두 말로 쓴 이름, 따옴표로 끊긴 한 글자
+  assert.equal(localPlaceName('it', 'Churburg - Castel Coira'), null);
+  assert.equal(localPlaceName('it', 'Hofburg / Palazzo Vescovile'), null);
+  assert.equal(localPlaceName('es', "Q'enqo"), null);
+  // 그래도 되는 것
+  assert.equal(localPlaceName('ms', 'Taman Tasik Titiwangsa'), '티티왕사 호수 공원');
+  assert.equal(localPlaceName('vi', 'Nhà cổ Đức An'), '득안 고택');
+});

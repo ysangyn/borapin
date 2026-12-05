@@ -17,7 +17,8 @@ export function cleanName(raw: string): string | null {
   return HANGUL.test(s) ? s : null;
 }
 
-export function mergeSights(parts: SightsData[]): SightsData {
+/** replace: 다시 받은 결과. 여기 있는 도시는 개수와 상관없이 이것으로 바꾼다 */
+export function mergeSights(parts: SightsData[], replace: SightsData[] = []): SightsData {
   const cities: SightsData['cities'] = {};
   let at = '';
   for (const p of parts) {
@@ -34,13 +35,22 @@ export function mergeSights(parts: SightsData[]): SightsData {
       if (items.length > (cities[k]?.items.length ?? 0)) cities[k] = { src: v.src, items };
     }
   }
+  for (const p of replace) {
+    if (p.at > at) at = p.at;
+    for (const [k, v] of Object.entries(mergeSights([p]).cities)) cities[k] = v;
+  }
   const sorted = Object.fromEntries(Object.entries(cities).sort(([a], [b]) => a.localeCompare(b)));
   return { at, cities: sorted };
 }
 
 if (process.argv[1]?.endsWith('sights-merge.ts')) {
-  const [out, ...files] = process.argv.slice(2);
-  const m = mergeSights(files.map((f) => JSON.parse(readFileSync(f, 'utf8')) as SightsData));
+  // npx tsx scripts/sights-merge.ts out.json a.json b.json --replace c.json d.json
+  const [out, ...rest] = process.argv.slice(2);
+  const cut = rest.indexOf('--replace');
+  const files = cut < 0 ? rest : rest.slice(0, cut);
+  const repl = cut < 0 ? [] : rest.slice(cut + 1);
+  const read = (f: string) => JSON.parse(readFileSync(f, 'utf8')) as SightsData;
+  const m = mergeSights(files.map(read), repl.map(read));
   writeFileSync(out, JSON.stringify(m) + '\n');
   const n = Object.values(m.cities).reduce((a, c) => a + c.items.length, 0);
   console.log(`도시 ${Object.keys(m.cities).length}곳, 볼 곳 ${n}개 → ${out}`);
