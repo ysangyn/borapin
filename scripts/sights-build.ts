@@ -18,6 +18,8 @@ const LANG: Record<string, Lang> = {
   ESP: 'es', MEX: 'es', ARG: 'es', CHL: 'es', PER: 'es', COL: 'es', CUB: 'es', URY: 'es', BOL: 'es', ECU: 'es',
 };
 const HANGUL = /[가-힣]/;
+// 나라 말과 다른 말을 쓰는 곳: 표기 규칙을 쓰지 않는다 (카탈루냐어·바스크어·독일어)
+const NO_RULE = new Set(['ESP:바르셀로나', 'ESP:마요르카', 'ESP:산세바스티안', 'ITA:돌로미티']);
 const MAX = 40;
 
 async function city(w: WorldCity): Promise<{ src: string; items: Sight[]; failed: number } | null> {
