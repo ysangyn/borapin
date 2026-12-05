@@ -13,7 +13,10 @@ import type { FindItem } from '../worker/src/findParse';
 interface WorldCity { c: string; city: string; en: string }
 export interface Sight { n: string; e: string; la: number; lo: number; c?: string; a?: string }
 
-const LANG: Record<string, Lang> = { JPN: 'ja', CHN: 'zh', TWN: 'zh' };
+const LANG: Record<string, Lang> = {
+  JPN: 'ja', CHN: 'zh', TWN: 'zh', VNM: 'vi', ITA: 'it', VAT: 'it', IDN: 'ms', MYS: 'ms', BRN: 'ms',
+  ESP: 'es', MEX: 'es', ARG: 'es', CHL: 'es', PER: 'es', COL: 'es', CUB: 'es', URY: 'es', BOL: 'es', ECU: 'es',
+};
 const HANGUL = /[가-힣]/;
 const MAX = 40;
 

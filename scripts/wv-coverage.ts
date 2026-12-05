@@ -9,9 +9,10 @@ import { writeFileSync } from 'node:fs';
 import { pinyin } from 'pinyin-pro';
 import { parseListings, type FindItem } from '../worker/src/findParse';
 import { jaPlaceName, zhPlaceName } from '../src/lib/hangul/names';
+import { localPlaceName, type LocalLang } from '../src/lib/hangul/local';
 import { findMatch, keysOf, pct, summarize, type CitySum, type OsmEl, type Row } from './wv-match';
 
-export type Lang = 'ja' | 'zh';
+export type Lang = 'ja' | 'zh' | LocalLang;
 const CITIES: [string, string, Lang][] = [
   ['나고야', 'Nagoya', 'ja'], ['고베', 'Kobe', 'ja'], ['나라', 'Nara', 'ja'], ['히로시마', 'Hiroshima', 'ja'], ['벳푸', 'Beppu', 'ja'],
   ['하코다테', 'Hakodate', 'ja'], ['가오슝', 'Kaohsiung', 'zh'], ['타이중', 'Taichung', 'zh'], ['상하이', 'Shanghai', 'zh'], ['칭다오', 'Qingdao', 'zh'],
@@ -20,6 +21,15 @@ const CITIES: [string, string, Lang][] = [
 /** 표기 규칙으로 한글 이름 짓기 (못 지으면 undefined). 틀린 이름보다 없는 이름이 낫다 */
 export function ruleName(lang: Lang, it: { name: string }, tags?: Record<string, string>): string | undefined {
   if (lang === 'ja') return jaPlaceName(it.name) ?? undefined;
+  if (lang !== 'zh') {
+    // 현지 이름(OSM name) 먼저, 없으면 위키보이저 이름이 현지어일 때
+    for (const n of [tags?.name, it.name.split(/[(（]/)[0].trim()]) {
+      if (!n) continue;
+      const h = localPlaceName(lang, n);
+      if (h) return h;
+    }
+    return undefined;
+  }
   const hanzi = [tags?.name, tags?.['name:zh-Hant'], tags?.['name:zh'], ...keysOf([it.name]).cjk].find(h => h && /^[\u3400-\u9fff]+$/.test(h));
   if (!hanzi) return undefined;
   return zhPlaceName(pinyin(hanzi, { toneType: 'none', type: 'array', v: true }), hanzi, it.name.split(/[(（]/)[0]) ?? undefined;
