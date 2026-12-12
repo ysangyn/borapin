@@ -1,7 +1,14 @@
 관광빅데이터: 로컬 파일에 내용이 없어 실제 주소의 지난 자료를 받아 둡니다 — https://borapin.web.app/data/trend.json (시·군 160곳)
 지난 자료를 두었어요 → src/data/trend.json, public/data/trend.json
-방문자(all) 예시 [] fetch failed
-방문자 전체 한 번에 방식은 안 돼요: fetch failed
-방문자(area) 예시 [] fetch failed
-방문자 광역별 방식은 안 돼요: fetch failed
-방문자 자료를 받지 못해 지난 자료 그대로
+방문자(all) 예시 [{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"2","daywkDivNm":"화요일","touDivCd":"1","touDivNm":"현지인(a)","touNum":"169690.5","baseYmd":"20261027"},{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"2","daywkDivNm":"화요일","touDivCd":"2","touDivNm":"외지인(b)","touNum":"397204.5","baseYmd":"20261027"}] 
+방문자 받는 방식: 전체 한 번에(쪽으로)
+자료가 있는 마지막 날 2026-11-12 (어제보다 29일 전) → 최근 2026-10-16~2026-11-12, 작년 2025-10-17~2025-11-13
+방문자 원본 예시 [{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"5","daywkDivNm":"금요일","touDivCd":"1","touDivNm":"현지인(a)","touNum":"179599.0","baseYmd":"20261016"},{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"5","daywkDivNm":"금요일","touDivCd":"2","touDivNm":"외지인(b)","touNum":"470522.5","baseYmd":"20261016"}]
+방문자: 최근 22596줄 → 시·군 160곳, 작년 22176줄 → 160곳 · 호출 53번
+연관 관광지 기준 달 202611
+연관 관광지 원본 예시 [{"baseYm":"202611","tAtsCd":"0d0ef414138405cc56d8c8e0625b9c28","tAtsNm":"K현대미술관","areaCd":"11","areaNm":"서울특별시","signguCd":"11680","signguNm":"강남구","rlteTatsCd":"8a6f8fea74a42dc1c1a0fcf7d658662a","rlteTatsNm":"츠지한/압구정점 [일식]","rlteRegnCd":"11","rlteRegnNm":"서울특별시","rlteSignguCd":"11680","rlteSignguNm":"강남구","rlteCtgryLclsNm":"음식","rlteCtgryMclsNm":"음식","rlteCtgrySclsNm":"외국식","rlteRank":"1"},{"baseYm":"202611","tAtsCd":"0d0ef414138405cc56d8c8e0625b9c28","tAtsNm":"K현대미술관","areaCd":"11","areaNm":"서울특별시","signguCd":"11680","signguNm":"강남구","rlteTatsCd":"185483bb230048dbf6522a596dcd60c3","rlteTatsNm":"일공학원","rlteRegnCd":"11","rlteRegnNm":"서울특별시","rlteSignguCd":"11680","rlteSignguNm":"강남구","rlteCtgryLclsNm":"관광지","rlteCtgryMclsNm":"체험관광","rlteCtgrySclsNm":"체험관광기타","rlteRank":"2"}]
+붐빔 원본 예시 [{"baseYmd":"20261212","areaCd":"11","areaNm":"서울특별시","signguCd":"11680","signguNm":"강남구","tAtsNm":"K현대미술관","cnctrRate":"99.32"},{"baseYmd":"20261213","areaCd":"11","areaNm":"서울특별시","signguCd":"11680","signguNm":"강남구","tAtsNm":"K현대미술관","cnctrRate":"68.95"}]
+관광빅데이터: 시·군 160곳 (작년 비교 160곳 · 연관 137곳 · 붐빔 137곳) · 호출 567번 · 71초
+요즘 뜨는 곳: 속초시 8%, 강릉시 7%, 양양군 7%, 평택시 5%, 평창군 4%, 안양시 2%, 오산시 2%, 시흥시 1%
+한적한 곳: 울릉군 3494, 영양군 4747, 장수군 6610, 양구군 8563, 화천군 11570, 청양군 12424, 의령군 13002, 계룡시 13378
+저장 → src/data/trend.json, public/data/trend.json
