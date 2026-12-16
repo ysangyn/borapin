@@ -12,28 +12,29 @@ Getting User settings...
 🔓 To see token permissions visit https://dash.cloudflare.com/profile/api-tokens
 KV id: b261294de63e4cc9986690421c61ef29
 
- ⛅️ wrangler 4.151.1 (update available 4.173.1)
+ ⛅️ wrangler 4.151.1 (update available 4.174.0)
 ───────────────────────────────────────────────
 
 Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
 Total Upload: 73.88 KiB / gzip: 21.66 KiB
 Your Worker has access to the following bindings:
-Binding                                                                 Resource                  
-env.QUOTA (b261294de63e4cc9986690421c61ef29)                            KV Namespace              
-env.AI                                                                  AI                        
-env.PER_USER (20 requests/60s)                                          Rate Limit                
-env.FIREBASE_PROJECTS ("borapin,borapin-test")                          Environment Variable      
-env.MODEL ("@cf/meta/llama-3.3-70b-instruct-fp8-f...")                  Environment Variable      
-env.DAILY_LIMIT ("80")                                                  Environment Variable      
+Binding                                                                 Resource                      
+env.QUOTA (b261294de63e4cc9986690421c61ef29)                            KV Namespace                  
+env.VIEWS (borapin_city_views)                                          Analytics Engine Dataset      
+env.AI                                                                  AI                            
+env.PER_USER (20 requests/60s)                                          Rate Limit                    
+env.FIREBASE_PROJECTS ("borapin,borapin-test")                          Environment Variable          
+env.MODEL ("@cf/meta/llama-3.3-70b-instruct-fp8-f...")                  Environment Variable          
+env.DAILY_LIMIT ("80")                                                  Environment Variable          
 
-Uploaded borapin-ask (1.71 sec)
-Deployed borapin-ask triggers (0.38 sec)
+Uploaded borapin-ask (2.05 sec)
+Deployed borapin-ask triggers (0.57 sec)
   https://borapin-ask.ysangyn.workers.dev
-Current Version ID: 833876c6-2fc1-4d83-a060-bace30dd383c
+Current Version ID: 4d44e99f-5f26-420c-bfc5-f36f0f33fc8e
 관광공사 키: 넣음
 카카오 키: 넣음
 유튜브 키: 넣음
-상가정보: "resultCode" : "00" "resultMsg" : "NORMAL SERVICE" HTTP 200 
+상가정보: HTTP 000 
 유튜브: 영상 2개 받음
 {"ok":true,"model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast"}== 지난 30일 많이 열어 본 곳 (0곳) ==
 
