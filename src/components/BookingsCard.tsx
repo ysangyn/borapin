@@ -7,7 +7,8 @@ import type { Booking, BookingKind, Trip } from '../lib/types';
 
 const KINDS: BookingKind[] = ['flight', 'stay', 'train', 'bus', 'car', 'ticket', 'etc'];
 const ICON: Record<BookingKind, string> = { flight: '✈️', stay: '🏨', train: '🚄', bus: '🚌', car: '🚗', ticket: '🎟️', etc: '📌' };
-const blank = (kind: BookingKind = 'flight', date: string | null = null): Booking => ({ id: '', kind, title: '', date, time: null, code: '', memo: '', end: null, addr: '' });
+const blank = (kind: BookingKind = 'flight', date: string | null = null): Booking => ({ id: '', kind, title: '', date, time: null, code: '', memo: '', end: null, endTime: null, addr: '' });
+const MOVING = new Set<BookingKind>(['flight', 'train', 'bus']);
 
 /**
  * 준비 탭 '예약': 비행기 편명·숙소 체크인·기차·표의 날짜·시각·예약번호를 한곳에 (메일함을 뒤지지 않게).
@@ -22,12 +23,17 @@ export default function BookingsCard({ trip }: { trip: Trip }) {
   const [show, setShow] = useState<Booking | null>(null);
   const save = async (next: Booking[], msg: string) => {
     setSaving(true);
-    try { await patchTrip(trip.id, { bookings: next }); toast(msg); setEdit(null); } catch { toast('저장하지 못했어요. 다시 해 주세요'); }
+    // 숙소를 아직 안 정했으면 첫 숙소 예약을 동선 출발점(trip.stay)으로 — 자리는 계획하기 '어디서 자요?'에서 찾는다
+    const firstStay = sortBookings(next).find((b) => b.kind === 'stay');
+    const stay = !trip.stay && firstStay ? { stay: { name: firstStay.title.slice(0, 80) } } : {};
+    try { await patchTrip(trip.id, { bookings: next, ...stay }); toast(msg); setEdit(null); } catch { toast('저장하지 못했어요. 다시 해 주세요'); }
     setSaving(false);
   };
   const submit = () => {
     if (!edit || !edit.title.trim()) return;
-    const b: Booking = { ...edit, title: edit.title.trim().slice(0, 80), code: edit.code.trim().slice(0, 40), memo: edit.memo.trim().slice(0, 200), addr: (edit.addr ?? '').trim().slice(0, 200), end: edit.end && edit.date && edit.end >= edit.date ? edit.end : null };
+    // 도착 시각만 적고 도착 날짜를 비우면 떠난 날과 같은 날로
+    const end = edit.end ?? (MOVING.has(edit.kind) && edit.endTime ? edit.date : null);
+    const b: Booking = { ...edit, title: edit.title.trim().slice(0, 80), code: edit.code.trim().slice(0, 40), memo: edit.memo.trim().slice(0, 200), addr: (edit.addr ?? '').trim().slice(0, 200), end: end && edit.date && end >= edit.date ? end : null, endTime: edit.endTime || null };
     if (b.id) void save((trip.bookings ?? []).map((x) => (x.id === b.id ? b : x)), '예약을 고쳤어요');
     else void save([...(trip.bookings ?? []), { ...b, id: Math.random().toString(36).slice(2, 10) }], '예약을 넣었어요');
   };
@@ -60,10 +66,15 @@ export default function BookingsCard({ trip }: { trip: Trip }) {
             <input className="input" type="date" aria-label={edit.kind === 'stay' ? '체크인 날짜' : '날짜'} value={edit.date ?? ''} onChange={(e) => setEdit({ ...edit, date: e.target.value || null })} style={{ flex: 1.3 }} />
             <input className="input" type="time" aria-label={edit.kind === 'stay' ? '체크인 시각' : '시각'} value={edit.time ?? ''} onChange={(e) => setEdit({ ...edit, time: e.target.value || null })} style={{ flex: 1 }} />
           </div>
-          {(edit.kind === 'stay' || edit.kind === 'car') && (
-            <label className="small muted" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>{edit.kind === 'stay' ? '나오는 날' : '돌려주는 날'}
-              <input className="input" type="date" aria-label={edit.kind === 'stay' ? '체크아웃 날짜' : '돌려주는 날짜'} value={edit.end ?? ''} min={edit.date ?? undefined} onChange={(e) => setEdit({ ...edit, end: e.target.value || null })} style={{ flex: 1 }} />
-            </label>
+          {(MOVING.has(edit.kind) || edit.kind === 'stay' || edit.kind === 'car') && (
+            <div className="booking-end">
+              <span className="small muted">{MOVING.has(edit.kind) ? '도착' : edit.kind === 'stay' ? '나오는 날' : '돌려주는 날'}</span>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <input className="input" type="date" aria-label={MOVING.has(edit.kind) ? '도착 날짜' : edit.kind === 'stay' ? '체크아웃 날짜' : '돌려주는 날짜'} value={edit.end ?? ''} min={edit.date ?? undefined} onChange={(e) => setEdit({ ...edit, end: e.target.value || null })} style={{ flex: 1.3 }} />
+                {edit.kind !== 'car' && <input className="input" type="time" aria-label={MOVING.has(edit.kind) ? '도착 시각' : '체크아웃 시각'} value={edit.endTime ?? ''} onChange={(e) => setEdit({ ...edit, endTime: e.target.value || null })} style={{ flex: 1 }} data-testid="booking-end-time" />}
+              </div>
+              {MOVING.has(edit.kind) && <span className="tiny muted">도착 시각을 적으면 첫날 일정이 그 뒤부터 잡혀요 (현지 시각)</span>}
+            </div>
           )}
           {edit.kind !== 'flight' && <textarea className="input" rows={2} aria-label="주소" placeholder="주소 — 현지 글자 그대로 붙여 넣으면 택시에서 크게 보여 줄 수 있어요 (선택)" value={edit.addr ?? ''} onChange={(e) => setEdit({ ...edit, addr: e.target.value })} maxLength={200} data-testid="booking-addr-input" />}
           <input className="input" aria-label="예약번호" placeholder="예약번호 (선택)" value={edit.code} onChange={(e) => setEdit({ ...edit, code: e.target.value })} maxLength={40} />

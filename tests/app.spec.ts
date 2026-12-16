@@ -1432,6 +1432,16 @@ test.describe.serial('보라핀 1단계', () => {
     await expect(page.getByTestId('addr-show')).toContainText('台北市中山區南京西路1號');
     await shot(page, '33d-addr-show');
     await page.getByTestId('addr-show').getByRole('button', { name: '닫기' }).click();
+
+    // 비행기: 도착 시각을 적으면 한 줄에 '→ 10:40 도착' (12-17: 첫날 일정이 그 뒤부터 잡힘)
+    await page.getByTestId('booking-add').click();
+    await page.getByRole('button', { name: '비행기' }).click();
+    await page.getByLabel('예약 이름').fill('CI161 인천→타오위안');
+    await page.getByLabel('시각', { exact: true }).fill('09:00');
+    await page.getByLabel('도착 시각').fill('10:40');
+    await page.getByTestId('booking-save').click();
+    await expect(page.getByTestId('booking').filter({ hasText: 'CI161' })).toContainText('→ 10:40 도착');
+    await shot(page, '33e-booking-arrive');
   });
 
   test('어디든 찾아보기: 홈에서 서산을 찾으면 큰 지도에서 서산 창이 열리고, 지도에서 교토를 찾으면 세계로 (사용자 의견 11-21)', async ({ page }) => {

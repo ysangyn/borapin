@@ -27,6 +27,11 @@ export function bookingLine(b: Booking, now = new Date()): string {
   const day = !b.date ? '' : b.date === ymd ? '오늘' : b.date === tomorrow ? '내일' : `${+b.date.slice(5, 7)}월 ${+b.date.slice(8, 10)}일`;
   const t = b.time ? b.time.replace(/^0(\d):/, '$1:') : '';
   const verb = VERB[b.kind];
-  const end = b.end ? `~${+b.end.slice(5, 7)}월 ${+b.end.slice(8, 10)}일` : '';
+  const et = b.endTime ? b.endTime.replace(/^0(\d):/, '$1:') : '';
+  const moving = b.kind === 'flight' || b.kind === 'train' || b.kind === 'bus';
+  const endDay = b.end ? `${+b.end.slice(5, 7)}월 ${+b.end.slice(8, 10)}일` : '';
+  const end = moving
+    ? (et ? `→ ${b.end && b.end !== b.date ? `${endDay} ` : ''}${et} 도착` : '')
+    : (b.end ? `~${endDay}${et ? ` ${et}` : ''}` : '');
   return [[day, t, b.title, verb, end].filter(Boolean).join(' '), b.code ? `예약번호 ${b.code}` : ''].filter(Boolean).join(' · ');
 }

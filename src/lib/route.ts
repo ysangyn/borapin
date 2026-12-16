@@ -30,33 +30,38 @@ function orderDay<T extends { lat: number; lng: number }>(pts: T[], start?: { la
   return best;
 }
 
-export function arrange(stops: Stop[], days: string[], stay?: { lat: number; lng: number } | null): Arranged[] {
+/** weights: 날마다 다닐 수 있는 몫(0~1, lib/tripFrame). 0인 날엔 넣지 않고, 작은 날엔 덜 넣는다. 없으면 모두 1 */
+export function arrange(stops: Stop[], days: string[], stay?: { lat: number; lng: number } | null, weights?: number[]): Arranged[] {
   if (!days.length) return stops.map((s, i) => ({ id: s.id, day: s.day ?? '', order: i + 1 }));
   const pinned = stops.filter((s) => s.time && s.day && days.includes(s.day));
   const free = stops.filter((s) => !pinned.includes(s));
   const pos = free.filter(hasPos), noPos = free.filter((s) => !hasPos(s));
   // 묶기: 가장 먼 둘을 씨앗으로 탐욕 묶기 (하루 수 균형 ±1)
   const groups: (Stop & { lat: number; lng: number })[][] = days.map(() => []);
+  const w = days.map((_, i) => (weights ? Math.max(0, weights[i] ?? 1) : 1));
+  const open = w.map((x, i) => (x > 0 ? i : -1)).filter((i) => i >= 0);
+  const live = open.length ? open : days.map((_, i) => i);
+  const sumW = live.reduce((s, i) => s + (w[i] || 1), 0);
+  const caps = days.map((_, i) => (live.includes(i) ? Math.max(1, Math.ceil((pos.length * (w[i] || 1)) / sumW)) : 0));
   if (pos.length) {
-    const cap = Math.ceil(pos.length / days.length);
     // 씨앗: 첫 날은 숙소(또는 첫 곳)에서 가장 가까운 곳, 다음 날들은 앞 씨앗들에서 가장 먼 곳
     const seeds: (Stop & { lat: number; lng: number })[] = [];
     const ref = stay ?? pos[0];
     seeds.push([...pos].sort((a, b) => km(ref, a) - km(ref, b))[0]);
-    while (seeds.length < Math.min(days.length, pos.length)) {
+    while (seeds.length < Math.min(live.length, pos.length)) {
       const far = pos.filter((p) => !seeds.includes(p)).sort((a, b) => Math.min(...seeds.map((s) => km(s, b))) - Math.min(...seeds.map((s) => km(s, a))))[0];
       seeds.push(far);
     }
-    seeds.forEach((s, i) => groups[i].push(s));
+    seeds.forEach((s, k) => groups[live[k]].push(s));
     for (const p of pos.filter((x) => !seeds.includes(x)).sort((a, b) => km(ref, a) - km(ref, b))) {
-      const order = groups.map((g, i) => ({ i, d: g.length ? Math.min(...g.map((q) => km(q, p))) : Infinity })).sort((a, b) => a.d - b.d);
-      const pick = order.find((o) => groups[o.i].length < cap) ?? order[0];
+      const order = live.map((i) => ({ i, d: groups[i].length ? Math.min(...groups[i].map((q) => km(q, p))) : Infinity })).sort((a, b) => a.d - b.d);
+      const pick = order.find((o) => groups[o.i].length < caps[o.i]) ?? order[0];
       groups[pick.i].push(p);
     }
   }
   const out: Arranged[] = [];
   days.forEach((day, i) => {
-    const seq: Stop[] = [...orderDay(groups[i], stay), ...(i === days.length - 1 ? noPos : [])];
+    const seq: Stop[] = [...orderDay(groups[i], stay), ...(i === live[live.length - 1] ? noPos : [])];
     // 못 박은 곳(시간 있음)은 시간 순으로 섞어 넣는다
     const pins = pinned.filter((p) => p.day === day).sort((a, b) => (a.time ?? '').localeCompare(b.time ?? ''));
     const merged = [...seq];

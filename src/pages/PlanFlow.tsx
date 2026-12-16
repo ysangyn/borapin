@@ -15,6 +15,7 @@ import { monthsLabel, seasonFor, useSeasons } from '../lib/seasons';
 import { pickables, PICK_LABEL, PLAN_STEPS, type Pick, type PickKind } from '../lib/planPick';
 import { KIND_LABEL } from '../lib/placeRecs';
 import { arrange, dayDistance } from '../lib/route';
+import { frameLine, tripFrame } from '../lib/tripFrame';
 import WayPicker from '../components/WayPicker';
 import { useHome } from '../lib/home';
 import { aboutTime, directWays, useRoutes, wayName } from '../lib/transit';
@@ -316,10 +317,13 @@ function RouteStep({ trip, onNext }: { trip: Trip; onNext: () => void }) {
   const days = daysOf(trip.when);
   const stay = trip.stay?.lat != null && trip.stay?.lng != null ? { lat: trip.stay.lat, lng: trip.stay.lng } : null;
   const items = useMemo(() => (plan ?? []).filter((p) => (p.by?.length ?? 0) > 0 || p.day), [plan]);
+  // 예약(도착·출발·체크인)으로 날마다 다닐 수 있는 때 — 첫날·마지막 날은 덜 넣는다
+  const frames = useMemo(() => tripFrame(days, trip.bookings ?? [], trip.places[0]?.t === 'country'), [days.join(), trip.bookings]);
+  const weights = frames.map((f) => f.weight);
   const [draft, setDraft] = useState<Record<string, { day: string; order: number }> | null>(null);
   useEffect(() => {
     if (draft || !plan) return;
-    const r = arrange(items.map((p) => ({ id: p.id, lat: p.lat, lng: p.lng, day: p.day, time: p.time })), days, stay);
+    const r = arrange(items.map((p) => ({ id: p.id, lat: p.lat, lng: p.lng, day: p.day, time: p.time })), days, stay, weights);
     setDraft(Object.fromEntries(r.map((x) => [x.id, { day: x.day, order: x.order }])));
   }, [plan]);
   // 동선 화면에서 '일정에 넣기'로 새로 들어온 것(가는 길 등)은 그 날짜·순서 맨 앞으로
@@ -329,7 +333,7 @@ function RouteStep({ trip, onNext }: { trip: Trip; onNext: () => void }) {
     if (add.length) setDraft((dr) => ({ ...dr!, ...Object.fromEntries(add.map((p) => [p.id, { day: p.day ?? days[0], order: 0 }])) }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items]);
-  const reArrange = () => { const r = arrange(items.map((p) => ({ id: p.id, lat: p.lat, lng: p.lng })), days, stay); setDraft(Object.fromEntries(r.map((x) => [x.id, { day: x.day, order: x.order }]))); toast('다시 정리했어요'); };
+  const reArrange = () => { const r = arrange(items.map((p) => ({ id: p.id, lat: p.lat, lng: p.lng })), days, stay, weights); setDraft(Object.fromEntries(r.map((x) => [x.id, { day: x.day, order: x.order }]))); toast('다시 정리했어요'); };
   const dayItems = (d: string) => items.filter((p) => draft?.[p.id]?.day === d).sort((a, b) => (draft![a.id].order) - (draft![b.id].order));
   const moveIn = (id: string, k: number) => setDraft((dr) => {
     if (!dr) return dr;
@@ -358,6 +362,7 @@ function RouteStep({ trip, onNext }: { trip: Trip; onNext: () => void }) {
         return (
           <div key={d} className="card white flow-day" data-testid="flow-day">
             <b className="jua"><i style={{ background: DAY_COLORS[k % DAY_COLORS.length] }} />{k + 1}일째 · {md(d)} {dow(d)}</b>
+            {frameLine(frames[k]) && <span className="flow-frame" data-testid="flow-frame">{frameLine(frames[k])}</span>}
             {list.map((p, n) => (
               <div key={p.id} className="flow-it">
                 <span className="n" style={{ background: DAY_COLORS[k % DAY_COLORS.length] }}>{n + 1}</span>
@@ -369,7 +374,7 @@ function RouteStep({ trip, onNext }: { trip: Trip; onNext: () => void }) {
                 </span>
               </div>
             ))}
-            {!list.length && <span className="tiny muted">이날은 비어 있어요 · 쉬는 날도 좋아요</span>}
+            {!list.length && <span className="tiny muted">{frames[k]?.weight === 0 ? '이날은 오가는 날이라 비워 뒀어요' : '이날은 비어 있어요 · 쉬는 날도 좋아요'}</span>}
             {far && <span className="flow-warn">이날은 이동이 좀 많아요 · 하나 빼면 여유로워요</span>}
           </div>
         );

@@ -2,6 +2,7 @@ import { wayClash } from '../lib/way';
 import { Fragment, useState } from 'react';
 import { josa } from 'es-hangul';
 import { Icon, useToast } from './ui';
+import { frameLine, tripFrame } from '../lib/tripFrame';
 import { addPlan, dayLabel, deletePlan, restorePlan, tripDays, updatePlan, usePlan } from '../lib/tripExtras';
 import { recsAt } from '../lib/placeRecs';
 import SpotDetail, { type SpotTarget } from './SpotDetail';
@@ -49,6 +50,7 @@ export default function PlanTab({ trip, recs }: { trip: Trip; recs: PlaceRec[] }
     }
   };
 
+  const frames = tripFrame(days, trip.bookings ?? [], trip.places[0]?.t === 'country');
   const groups: { key: string; title: string; list: PlanItem[] }[] = [];
   if (items) {
     for (const d of days) {
@@ -155,7 +157,7 @@ export default function PlanTab({ trip, recs }: { trip: Trip; recs: PlaceRec[] }
       {arrange && <div className="tiny muted">↑ ↓ 로 차례를 바꿔요. 그날 맨 위·맨 아래에서 누르면 앞날·다음 날로 넘어가요.</div>}
       {groups.map((g, gi) => (
         <section key={g.key}>
-          <div className="year-head">{g.title}</div>
+          <div className="year-head">{g.title}{(() => { const f = frames[days.indexOf(g.key)]; const t = f ? frameLine(f) : ''; return t ? <span className="plan-frame" data-testid="plan-frame">{t}</span> : null; })()}</div>
           <div className="list">
             {g.list.map((it, idx) => {
               const isOpen = open === it.id;

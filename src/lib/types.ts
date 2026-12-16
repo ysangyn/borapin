@@ -273,8 +273,10 @@ export interface Booking {
   /** 예약번호 */
   code: string;
   memo: string;
-  /** 숙소 나오는 날 등 끝나는 날 'YYYY-MM-DD' (선택) */
+  /** 끝나는 날 'YYYY-MM-DD' (선택): 숙소는 나오는 날, 비행기·기차·버스는 도착하는 날 */
   end?: string | null;
+  /** 끝나는 시각 'HH:MM' (선택): 숙소는 체크아웃, 비행기·기차·버스는 도착 시각 — 첫날·마지막 날 일정에 쓴다 (lib/tripFrame.ts) */
+  endTime?: string | null;
   /** 주소: 현지 글자 그대로 (택시 기사님께 크게 보여 주기, 선택) */
   addr?: string;
 }
