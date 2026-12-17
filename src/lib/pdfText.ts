@@ -25,7 +25,7 @@ export async function pdfToText(file: Blob, maxPages = 4): Promise<string> {
     }
     return parts.join('\n');
   } finally {
+    // data는 pdf.js 일꾼에게 넘어가(transfer) 여기선 빈 버퍼가 된다 — 지울 것이 남지 않는다
     await doc.destroy();
-    data.fill(0);
   }
 }
