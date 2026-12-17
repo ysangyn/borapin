@@ -279,6 +279,9 @@ export interface Booking {
   endTime?: string | null;
   /** 주소: 현지 글자 그대로 (택시 기사님께 크게 보여 주기, 선택) */
   addr?: string;
+  /** 숙소 자리 (이름으로 찾아 고른 경우) — 동선 출발점 */
+  lat?: number | null;
+  lng?: number | null;
 }
 
 export interface WayPick {

@@ -25,6 +25,7 @@ import { overpassQuery, parseOsmNear, parseStations, STATIONS_QUERY } from './os
 import { parseStores, storeUrl } from './storeMatch';
 import { parseVideos, videoQuery, videosUrl } from './youtube';
 import { allowedUrl, coordsFromUrl, kakaoPlaceId, naverPlaceId, parseKakaoHtml, parseNaverHtml, type PlaceInfo } from './placeInfo';
+import { hotelUrl, parseHotels } from './hotelParse';
 import { checkPayload, MEMBER_TTL_MS, memberDocUrl, memberFromStatus, profileDocUrl, RateCounter, spaceMemberUrl, spaceOfProfile, TtlCache, type TokenPayload } from './guard';
 
 export interface Env {
@@ -319,7 +320,8 @@ async function handle(req: Request, env: Env): Promise<Response> {
     const isClimate = req.method === 'GET' && url.pathname === '/climate';
     const isSeen = req.method === 'POST' && url.pathname === '/seen';
     const isHolidays = req.method === 'GET' && url.pathname === '/holidays';
-    if (!isNews && !isPlace && !isGeo && !isNearby && !isSpot && !isFind && !isShops && !isAbout && !isStores && !isVideos && !isStations && !isWeather && !isClimate && !isHolidays && !isSeen && (req.method !== 'POST' || !['/plan', '/answer'].includes(url.pathname))) return json({ error: 'not found' }, 404);
+    const isHotel = req.method === 'GET' && url.pathname === '/hotel';
+    if (!isNews && !isPlace && !isGeo && !isNearby && !isSpot && !isFind && !isShops && !isAbout && !isStores && !isVideos && !isStations && !isWeather && !isClimate && !isHolidays && !isSeen && !isHotel && (req.method !== 'POST' || !['/plan', '/answer'].includes(url.pathname))) return json({ error: 'not found' }, 404);
 
     const auth = req.headers.get('authorization') ?? '';
     const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
@@ -359,6 +361,25 @@ async function handle(req: Request, env: Env): Promise<Response> {
       const res = json(out);
       res.headers.set('cache-control', `public, max-age=${j[0] ? 30 * 86400 : 600}`);
       await cache.put(key, res.clone());
+      return res;
+    }
+    // 숙소 이름 → 후보 다섯 (자리·현지 글자 주소). OpenStreetMap Nominatim, 30일 캐시 — 이름만 받고 사람 정보는 보내지 않는다
+    if (isHotel) {
+      const rl = await env.PER_USER.limit({ key: who.uid });
+      if (!rl.success) return json({ error: 'too many requests' }, 429);
+      const q = (url.searchParams.get('q') ?? '').trim().slice(0, 80);
+      const ccRaw = (url.searchParams.get('cc') ?? '').toLowerCase();
+      if (!q || !/^[a-z]{2}$/.test(ccRaw)) return json({ error: 'bad request' }, 400);
+      const nearM = /^(-?\d{1,2}(?:\.\d{1,4})?),(-?\d{1,3}(?:\.\d{1,4})?)$/.exec(url.searchParams.get('near') ?? '');
+      const near = nearM ? { lat: Number(nearM[1]), lng: Number(nearM[2]) } : null;
+      const key = new Request(`https://cache.borapin/hotel?q=${encodeURIComponent(q.toLowerCase())}&cc=${ccRaw}&near=${nearM ? nearM[0] : ''}`);
+      const hit = await caches.default.match(key);
+      if (hit) return new Response(hit.body, { headers: { ...Object.fromEntries(hit.headers), ...CORS } });
+      const r = await fetch(hotelUrl(q, ccRaw, near), { headers: { 'user-agent': 'borapin/1.0 (+https://borapin.web.app)' } }).catch(() => null);
+      const list = r && r.ok ? parseHotels(await r.json().catch(() => []), ccRaw) : [];
+      const res = json({ hotels: list });
+      res.headers.set('cache-control', `public, max-age=${list.length ? 30 * 86400 : 600}`);
+      if (r?.ok) await caches.default.put(key, res.clone());
       return res;
     }
     // 도시 열람 한 번 (앱이 하루에 한 번만 보낸다). 사람은 남기지 않고 곳 이름만 — 많이 찾는 도시부터 가이드를 채우려고

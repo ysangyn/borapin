@@ -47,3 +47,17 @@ export function geoNearOf(p: Place): { cc: string; lat?: number; lng?: number } 
   const pos = p.city ? cityPos(`${p.id}:${p.city}`) : null;
   return pos ? { cc: c.iso2, lat: pos[0], lng: pos[1] } : { cc: c.iso2 };
 }
+
+/** 숙소 이름 → 후보 (뒷단 /hotel, OpenStreetMap). 자리와 현지 글자 주소. 실패하면 [] */
+export interface HotelHit { name: string; local: string; addr: string; lat: number; lng: number; lodging: boolean }
+export async function lookupHotels(q: string, near: { cc: string; lat?: number; lng?: number }): Promise<HotelHit[]> {
+  const user = auth.currentUser;
+  if (!aiAvailable() || !user || !q.trim() || near.cc.toLowerCase() === 'kr') return [];
+  try {
+    const token = await user.getIdToken();
+    const nearQ = near.lat != null && near.lng != null ? `&near=${near.lat.toFixed(3)},${near.lng.toFixed(3)}` : '';
+    const r = await fetch(`${ASK_URL}/hotel?q=${encodeURIComponent(q.trim())}&cc=${near.cc.toLowerCase()}${nearQ}`, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(9000) });
+    if (!r.ok) return [];
+    return ((await r.json()) as { hotels?: HotelHit[] }).hotels ?? [];
+  } catch { return []; }
+}

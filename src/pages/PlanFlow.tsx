@@ -16,6 +16,7 @@ import { pickables, PICK_LABEL, PLAN_STEPS, type Pick, type PickKind } from '../
 import { KIND_LABEL } from '../lib/placeRecs';
 import { arrange, dayDistance } from '../lib/route';
 import { frameLine, tripFrame } from '../lib/tripFrame';
+import HotelPicker from '../components/HotelPicker';
 import WayPicker from '../components/WayPicker';
 import { useHome } from '../lib/home';
 import { aboutTime, directWays, useRoutes, wayName } from '../lib/transit';
@@ -154,6 +155,7 @@ function StayStep({ trip, onNext }: { trip: Trip; onNext: () => void }) {
   const place = trip.places[0];
   const [text, setText] = useState(trip.stay?.name ?? '');
   const [busy, setBusy] = useState(false);
+  const [picking, setPicking] = useState(false);
   const toast = useToast();
   const info = useTravelInfo();
   const [tour, setTour] = useState<TourData | null>(null);
@@ -185,11 +187,13 @@ function StayStep({ trip, onNext }: { trip: Trip; onNext: () => void }) {
       if (!l?.name) return toast('링크에서 숙소를 못 읽었어요 · 이름을 적어 주세요');
       return save({ name: l.name, lat: l.lat, lng: l.lng, url: t });
     }
+    // 해외는 이름으로 후보를 먼저 보여 준다 (자리가 있어야 동선이 숙소에서 시작)
+    if (place.t === 'country' && !picking) return setPicking(true);
     return save({ name: t });
   };
   return (
     <div className="flow-body">
-      <input className="input" value={text} onChange={(e) => setText(e.target.value)} placeholder="숙소 이름이나 지도 링크 붙여넣기" aria-label="숙소" maxLength={300} />
+      <input className="input" value={text} onChange={(e) => { setText(e.target.value); setPicking(false); }} placeholder="숙소 이름이나 지도 링크 붙여넣기" aria-label="숙소" maxLength={300} />
       <span className="tiny muted" style={{ marginTop: -4 }}>네이버·카카오 지도에서 '공유 → 링크 복사'한 걸 붙이면 자리까지 들어와요</span>
       {hoods.length > 0 && <>
         <b className="small" style={{ marginTop: 4 }}>{placeLabel(place)}에서 묵기 좋은 곳</b>
@@ -197,7 +201,9 @@ function StayStep({ trip, onNext }: { trip: Trip; onNext: () => void }) {
           {hoods.map((h) => <button key={h.name} type="button" className="card white flow-hood" disabled={busy} onClick={() => void save(h)} data-testid="flow-hood"><b>{h.name}</b><span className="tiny muted">{h.line}</span></button>)}
         </div>
       </>}
-      {(text.trim() || busy) && <button className="btn block" disabled={busy} onClick={() => void submit()} data-testid="flow-stay-save">{busy ? '찾는 중…' : '여기서 자요'}</button>}
+      {picking && !/^https?:\/\//i.test(text.trim()) ? (
+        <HotelPicker auto place={place} query={text} onPick={(h) => void save({ name: text.trim() || h.name, lat: h.lat, lng: h.lng })} onSkip={() => void save({ name: text.trim() })} skipLabel="자리 없이 이름만" />
+      ) : (text.trim() || busy) && <button className="btn block" disabled={busy} onClick={() => void submit()} data-testid="flow-stay-save">{busy ? '찾는 중…' : '여기서 자요'}</button>}
     </div>
   );
 }

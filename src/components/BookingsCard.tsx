@@ -3,6 +3,7 @@ import { Icon, useToast } from './ui';
 import { patchTrip } from '../lib/data';
 import { BOOKING_HINT, BOOKING_LABEL, bookingLine, sortBookings } from '../lib/booking';
 import { tripDays } from '../lib/tripExtras';
+import HotelPicker from './HotelPicker';
 import type { Booking, BookingKind, Trip } from '../lib/types';
 
 const KINDS: BookingKind[] = ['flight', 'stay', 'train', 'bus', 'car', 'ticket', 'etc'];
@@ -25,7 +26,10 @@ export default function BookingsCard({ trip }: { trip: Trip }) {
     setSaving(true);
     // 숙소를 아직 안 정했으면 첫 숙소 예약을 동선 출발점(trip.stay)으로 — 자리는 계획하기 '어디서 자요?'에서 찾는다
     const firstStay = sortBookings(next).find((b) => b.kind === 'stay');
-    const stay = !trip.stay && firstStay ? { stay: { name: firstStay.title.slice(0, 80) } } : {};
+    const pos = firstStay?.lat != null && firstStay?.lng != null ? { lat: firstStay.lat, lng: firstStay.lng } : {};
+    // 숙소를 아직 안 정했거나, 같은 이름인데 자리가 없으면 자리까지
+    const need = firstStay && (!trip.stay || (trip.stay.name === firstStay.title && trip.stay.lat == null && 'lat' in pos));
+    const stay = need ? { stay: { name: firstStay!.title.slice(0, 80), ...pos } } : {};
     try { await patchTrip(trip.id, { bookings: next, ...stay }); toast(msg); setEdit(null); } catch { toast('저장하지 못했어요. 다시 해 주세요'); }
     setSaving(false);
   };
@@ -62,6 +66,10 @@ export default function BookingsCard({ trip }: { trip: Trip }) {
         <div className="booking-form" data-testid="booking-form">
           <div className="chips">{KINDS.map((k) => <button key={k} type="button" className={'chip' + (edit.kind === k ? ' on' : '')} aria-pressed={edit.kind === k} onClick={() => setEdit({ ...edit, kind: k })}>{BOOKING_LABEL[k]}</button>)}</div>
           <input className="input" aria-label="예약 이름" placeholder={BOOKING_HINT[edit.kind]} value={edit.title} onChange={(e) => setEdit({ ...edit, title: e.target.value })} maxLength={80} />
+          {edit.kind === 'stay' && trip.places[0] && (
+            <HotelPicker key={edit.title} place={trip.places[0]} query={edit.title}
+              onPick={(h) => { setEdit({ ...edit, title: edit.title.trim() || h.name, addr: h.addr, lat: h.lat, lng: h.lng }); toast('자리와 주소를 넣었어요'); }} />
+          )}
           <div style={{ display: 'flex', gap: 8 }}>
             <input className="input" type="date" aria-label={edit.kind === 'stay' ? '체크인 날짜' : '날짜'} value={edit.date ?? ''} onChange={(e) => setEdit({ ...edit, date: e.target.value || null })} style={{ flex: 1.3 }} />
             <input className="input" type="time" aria-label={edit.kind === 'stay' ? '체크인 시각' : '시각'} value={edit.time ?? ''} onChange={(e) => setEdit({ ...edit, time: e.target.value || null })} style={{ flex: 1 }} />
