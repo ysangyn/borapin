@@ -1442,6 +1442,19 @@ test.describe.serial('보라핀 1단계', () => {
     await page.getByTestId('booking-save').click();
     await expect(page.getByTestId('booking').filter({ hasText: 'CI161' })).toContainText('→ 10:40 도착');
     await shot(page, '33e-booking-arrive');
+
+    // 떠나기 전 준비 (12-17): 대만은 온라인 입국신고서가 먼저, 공식 주소로, 언제부터 쓸 수 있는지
+    const prep = page.getByTestId('country-prep');
+    await expect(prep).toContainText('대만 떠나기 전 준비');
+    await expect(prep.getByTestId('cprep-entry')).toContainText('온라인 입국신고서 (TWAC)');
+    await expect(prep.getByTestId('cprep-window')).toContainText('부터 작성할 수 있어요');
+    await expect(prep.getByRole('link', { name: /작성하러 가기/ })).toHaveAttribute('href', 'https://twac.immigration.gov.tw/');
+    await expect(prep).toContainText('6개월 이상');
+    await expect(prep.getByTestId('cprep-ban')).toContainText('전자담배');
+    await prep.getByText('급할 때').click();
+    await expect(prep.getByTestId('cprep-sos').getByRole('link', { name: /경찰 110/ })).toHaveAttribute('href', 'tel:110');
+    await prep.scrollIntoViewIfNeeded();
+    await shot(page, '33f-country-prep');
   });
 
   test('어디든 찾아보기: 홈에서 서산을 찾으면 큰 지도에서 서산 창이 열리고, 지도에서 교토를 찾으면 세계로 (사용자 의견 11-21)', async ({ page }) => {

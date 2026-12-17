@@ -5,6 +5,7 @@ import { daysOf } from '../lib/planCal';
 import { Link } from 'react-router-dom';
 import PackingCard from './PackingCard';
 import BookingsCard from './BookingsCard';
+import CountryPrep from './CountryPrep';
 import CityInfo from './CityInfo';
 import { Icon } from './ui';
 import { monthsLabel, seasonFor, useSeasons } from '../lib/seasons';
@@ -33,6 +34,7 @@ export default function PrepTab({ trip, trips }: { trip: Trip; trips: Trip[] }) 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="prep-tab">
       <BookingsCard trip={trip} />
+      {[...new Set(places.filter((p) => p.t === 'country').map((p) => p.id))].map((id) => <CountryPrep key={id} trip={trip} countryId={id} />)}
       <PackingCard trip={trip} trips={trips} />
 
       <section className="card white prep-card" data-testid="prep-way">

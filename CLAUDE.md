@@ -42,4 +42,5 @@
 - `src/data/world.json` 세계 도시 125곳 속성(좋은 달·물가·비행시간·꼬리표·걷기·동행·통화·말·콘센트·시차·입국 메모·먹을 것·볼 것). 원본은 작업 공간 `scratchpad/world/rows.py`가 아니라 이 JSON이 기준. 고칠 땐 `tests/unit/world.test.ts`가 지킴.
 - `src/data/phrases.json` 현지어 여행 표현 10개 말 × 30문장(우리말·현지 글·한글 발음). `tests/unit/phrases.test.ts`.
 - `src/data/questions.json` 오늘의 한 질문 60개(`{place}` 자리). `tests/unit/askOfDay.test.ts`.
+- `src/data/prep.json` 나라별 '떠나기 전 준비'(입국 서류·여권 기간·반입 금지·돈·교통·앱·급할 때). 공식 자료와 대조한 것만, 모든 나라 같은 틀(`src/lib/prep.ts` prepProblems). 채우는 법·차례는 `docs/PREP-QUEUE.md`. `tests/unit/prep.test.ts`.
 - 입국 조건·물가는 바뀌니 화면엔 '기준 달'과 '떠나기 전 확인'을 같이 보여 준다. 가격 숫자는 넣지 않는다.
