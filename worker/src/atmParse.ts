@@ -90,9 +90,9 @@ export function parseAtms(j: unknown, lat: number, lng: number): AtmItem[] {
     });
   }
   all.sort((a, b) => a.dist - b.dist);
-  const out: AtmItem[] = [];
+  const out: typeof all = [];
   for (const a of all) {
-    if (out.some((b) => b.id === a.id || (a.key && (b as AtmItem & { key: string }).key === a.key && meters(a.lat, a.lng, b.lat, b.lng) < 25))) continue;
+    if (out.some((b) => b.id === a.id || (a.key && b.key === a.key && meters(a.lat, a.lng, b.lat, b.lng) < 25))) continue;
     out.push(a);
   }
   return out.map(({ key: _k, ...a }) => a);
