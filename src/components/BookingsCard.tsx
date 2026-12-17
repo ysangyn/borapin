@@ -57,8 +57,8 @@ export default function BookingsCard({ trip }: { trip: Trip }) {
       <div className="row-between" style={{ alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
         <div className="hub-label" style={{ margin: 0 }}>예약</div>
         {!edit && (
-          <span style={{ display: 'flex', gap: 12, marginLeft: 'auto' }}>
-            <BookingPdf refDay={days[0] ?? new Date().toISOString().slice(0, 10)} existing={trip.bookings ?? []} room={Math.max(0, 30 - (trip.bookings ?? []).length)} onAdd={addMany} onEdit={(b) => setEdit(b)} />
+          <span style={{ display: 'contents' }}>
+            <BookingPdf refDay={days[0] ?? new Date().toISOString().slice(0, 10)} days={days} existing={trip.bookings ?? []} room={Math.max(0, 30 - (trip.bookings ?? []).length)} onAdd={addMany} onEdit={(b) => setEdit(b)} />
             <button type="button" className="link-btn" onClick={() => setEdit(blank(trip.places.some((p) => p.t === 'country') ? 'flight' : 'stay', days[0] ?? null))} data-testid="booking-add">+ 넣기</button>
           </span>
         )}

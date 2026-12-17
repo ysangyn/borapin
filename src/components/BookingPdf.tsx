@@ -9,8 +9,10 @@ import type { Booking } from '../lib/types';
  * 파일은 올리지도 저장하지도 않는다. 읽은 값은 보여 주고, 사람이 고른 것만 넣는다.
  * 비행기는 고른 편을 한 번에 넣고, 숙소는 넣기 칸에 채워 자리 찾기(HotelPicker)까지 거치게 한다.
  */
-export default function BookingPdf({ refDay, existing, room, onAdd, onEdit }: {
+export default function BookingPdf({ refDay, days, existing, room, onAdd, onEdit }: {
   refDay: string;
+  /** 여행 날들 — PDF 날짜가 여행과 다르면 알려 준다 (다른 여행의 표를 고른 경우) */
+  days: string[];
   existing: Booking[];
   room: number;
   onAdd: (list: Booking[]) => Promise<void>;
@@ -22,6 +24,7 @@ export default function BookingPdf({ refDay, existing, room, onAdd, onEdit }: {
   const [found, setFound] = useState<{ kind: ReadKind; items: Booking[] } | null>(null);
   const [pick, setPick] = useState<Set<number>>(new Set());
 
+  const off = (b: Booking) => days.length > 0 && !!b.date && (b.date < days[0] || b.date > days[days.length - 1]);
   const have = (b: Booking) => existing.some((x) => x.kind === b.kind && x.date === b.date && x.title.split(' ')[0] === b.title.split(' ')[0]);
 
   const read = async (file: File | undefined) => {
@@ -55,10 +58,10 @@ export default function BookingPdf({ refDay, existing, room, onAdd, onEdit }: {
 
   return (
     <>
-      <button type="button" className="link-btn" disabled={busy} onClick={() => input.current?.click()} data-testid="booking-pdf">{busy ? '읽는 중…' : 'PDF에서 읽기'}</button>
+      <button type="button" className="link-btn" style={{ marginLeft: 'auto' }} disabled={busy} onClick={() => input.current?.click()} data-testid="booking-pdf">{busy ? '읽는 중…' : 'PDF에서 읽기'}</button>
       <input ref={input} type="file" accept="application/pdf,.pdf" hidden onChange={(e) => void read(e.target.files?.[0])} data-testid="booking-pdf-input" />
       {found && (
-        <div className="booking-pdf" data-testid="booking-pdf-result" style={{ flexBasis: '100%' }}>
+        <div className="booking-pdf" data-testid="booking-pdf-result" style={{ flexBasis: '100%', order: 10 }}>
           {found.kind === 'empty' && <p className="small">글자가 없는 PDF예요 (사진으로 만든 PDF). 직접 넣어 주세요.</p>}
           {found.kind === 'none' && <p className="small">예약 내용을 찾지 못했어요. 직접 넣어 주세요.</p>}
           {found.kind === 'flight' && (
@@ -70,6 +73,7 @@ export default function BookingPdf({ refDay, existing, room, onAdd, onEdit }: {
                   <span>
                     <b>{b.title}</b>
                     <span className="tiny muted">{have(b) ? '이미 있어요' : bookingLine({ ...b, title: '' }).trim()}</span>
+                    {off(b) && <span className="tiny" style={{ color: 'var(--danger)' }} data-testid="booking-pdf-off">여행 날짜와 달라요</span>}
                   </span>
                   <button type="button" className="link-btn" onClick={() => { onEdit(b); setFound(null); }}>고쳐서 넣기</button>
                 </label>
