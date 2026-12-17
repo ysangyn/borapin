@@ -2192,6 +2192,6 @@ button.pub-photo { cursor: zoom-in; }
 .cprep-h { font-size: 14px; }
 .cprep-more { border-top: 1px solid var(--line); padding-top: 10px; }
 .cprep-more summary { font-weight: 600; font-size: 14px; cursor: pointer; }
-.cprep-more[open] { display: flex; flex-direction: column; gap: 6px; }
-.cprep-more[open] summary { margin-bottom: 2px; }
+.cprep-more > span, .cprep-more > a, .cprep-more > .cprep-nums { display: block; margin-top: 8px; }
+.cprep-more > .cprep-nums { display: flex; }
 .cprep-nums { display: flex; gap: 8px; flex-wrap: wrap; }
