@@ -3,7 +3,7 @@
  *  1) 채움: 세계 도시(world.json)의 나라 중 몇 곳을 채웠나, 차례 문서(docs/PREP-QUEUE.md) 순서로 다음 차례
  *  2) 틀 검사: 빠진 칸·링크·가격 숫자 (단위 시험과 같은 검사)
  *  3) 묵은 자료: 기준 달이 6개월 넘은 나라
- *  4) --links: 공식 링크가 살아 있는지 (매주)
+ *  4) --links: 공식 링크가 살아 있는지 (매주) — 항공사 수하물 안내(airlines.json)도 같이
  */
 import fs from 'node:fs';
 import { prepCoverage, prepProblems, type PrepData } from '../src/lib/prep';
@@ -30,6 +30,14 @@ if (process.argv.includes('--links')) {
         if (r.status >= 400) { bad++; out.push(`  ! ${id} ${r.status} ${u}`); }
       } catch (e) { bad++; out.push(`  ! ${id} 못 열음 ${u} (${(e as Error).message.slice(0, 60)})`); }
     }
+  }
+  const air = JSON.parse(fs.readFileSync('src/data/airlines.json', 'utf8')) as { list: Record<string, { name: string; bag?: string }> };
+  for (const [code, a] of Object.entries(air.list)) {
+    if (!a.bag) continue;
+    try {
+      const r = await fetch(a.bag, { redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 (borapin link check)' }, signal: AbortSignal.timeout(20000) });
+      if (r.status >= 400) { bad++; out.push(`  ! 수하물 ${code} ${r.status} ${a.bag}`); }
+    } catch (e) { bad++; out.push(`  ! 수하물 ${code} 못 열음 ${a.bag} (${(e as Error).message.slice(0, 60)})`); }
   }
   out.push(bad ? `열리지 않는 링크 ${bad}개 — 사람이 열어 확인` : '링크 모두 열림');
 }

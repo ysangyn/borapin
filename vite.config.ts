@@ -2,6 +2,9 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { execSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
 import pkg from './package.json' with { type: 'json' };
 
 // 이 빌드의 커밋 번호 (CI는 GITHUB_SHA, 내 컴퓨터는 git, 둘 다 없으면 dev)
@@ -13,6 +16,7 @@ const COMMIT = (() => {
     return 'dev';
   }
 })();
+const require = createRequire(import.meta.url);
 const BUILT_AT = new Date().toISOString();
 
 /** 배포 확인용: index.html에 버전 표시, /version.json 만들기 */
@@ -36,10 +40,22 @@ const dropWoff = () => ({
   },
 });
 
+/** PDF 읽기용 pdf.js 글자표(CJK cmap)를 /pdfjs/cmaps/에 둔다 — 한글·중국어·일본어 PDF가 쓸 때만 받는다(미리 받기에서 뺌) */
+function pdfCmaps(): Plugin {
+  return {
+    name: 'borapin-pdf-cmaps',
+    generateBundle() {
+      const dir = path.join(path.dirname(require.resolve('pdfjs-dist/package.json')), 'cmaps');
+      for (const f of fs.readdirSync(dir)) if (f.endsWith('.bcmap')) this.emitFile({ type: 'asset', fileName: `pdfjs/cmaps/${f}`, source: fs.readFileSync(path.join(dir, f)) });
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [dropWoff(), 
     react(),
     versionStamp(),
+    pdfCmaps(),
     // 앱처럼 설치·오프라인: 화면과 지도 경계는 기기에 저장, 사진은 한 번 본 것만 저장
     VitePWA({
       // 새 버전은 UpdateWatcher가 받는다 (쓰던 내용이 있으면 저장할 때까지 기다림)
@@ -50,7 +66,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,mjs,css,html,svg,png}', 'art/bora-rest.webp'],
         // 설치용 큰 아이콘은 설치할 때 브라우저가 따로 받는다
         // 처음 열 때 화면과 받기 경쟁하지 않게: 가끔 쓰는 큰 조각(엑셀·사진 넘기기)과 지도 경계(화면이 이미 받음)는 쓸 때 저장
-        globIgnores: ['icons/bora-512.png', 'icons/bora-maskable-512.png', 'assets/write-excel-file-*.js', 'assets/tour-*.js', 'assets/trend-*.js', 'assets/photoswipe*.js', 'assets/photoswipe*.css'],
+        globIgnores: ['icons/bora-512.png', 'icons/bora-maskable-512.png', 'assets/write-excel-file-*.js', 'assets/tour-*.js', 'assets/trend-*.js', 'assets/photoswipe*.js', 'assets/photoswipe*.css', 'assets/pdf*.js', 'assets/pdf*.mjs', 'pdfjs/**'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/__/, /^\/psalm/],

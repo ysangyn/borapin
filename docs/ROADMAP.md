@@ -90,6 +90,8 @@
 - 12-17 3단계 끝: 나라별 '떠나기 전 준비' 틀 `src/data/prep.json` + `src/lib/prep.ts`(prepProblems 틀 검사·entryWindow·passportCheck·prepCoverage) + 준비 탭 `CountryPrep`. 대만 채움(이민서·영사국·주한 대표부·우리 외교부와 대조: TWAC 도착 7일 전부터·여권 입국일 기준 6개월·고기/전자담배 반입 금지·110/119·대표부 전화). 차례·채우는 법 `docs/PREP-QUEUE.md`, 점검 `scripts/prep-check.ts`(CI 1단계: 빈 칸이면 멈춤, 매주: 링크). 채운 나라 1/64.
 - 12-17 4단계 끝: 내 여행 서류. 여권 만료일·마일리지는 `users/{uid}/private/travel`(나만 읽고 씀, 정한 칸만 — 규칙 시험 있음), 여권번호는 서버에 안 올리고 기기에만(localStorage `bp.passportNo.{uid}`). `src/lib/travelDoc.ts`(tripPassport·expiryNotice) + `travelDocStore.ts` + 우리 공간 `TravelDocSetting` + 준비 카드·개요의 `PassportLine`(나라 기준은 prep.json, 모르면 6개월로 '확인해 보세요'). 처리방침에 한 줄.
   - 안 한 것: 휴대폰 알림(푸시)·홈 카드 알림. 여권번호를 예약증 읽기·신고서에 자동으로 넣는 일은 하지 않는다.
+- 12-17 5단계 끝: 예약 'PDF에서 읽기'. pdf.js(legacy 판)를 고를 때만 불러 폰 안에서 글만 뽑고 파일·글은 버림(`src/lib/pdfText.ts`, 한중일 글자표 `/pdfjs/cmaps/`는 빌드 때 복사·미리 받기 제외). 뽑기는 순수 함수 `src/lib/bookingText.ts`(편명·공항·날짜·시각·예약번호 / 숙소 이름·주소·체크인·체크아웃·예약번호, 이름·항공권 번호·여권번호·전화·카드는 읽지 않음 — 시험 있음). 비행기는 찾은 편을 고르고 넣기, 숙소는 넣기 칸에 채워 자리 찾기까지. 글자 없는(스캔) PDF는 직접 넣기로. 수하물: `src/data/airlines.json`(항공사 60·공항 이름) — 공식 주소 확인한 6곳(KE·OZ·7C·CI·BR·JL)은 바로, 나머지는 '항공사 수하물 규정' 검색. 매주 링크 검사에 포함. 시험 tests/unit/bookingText·bookingPdf(진짜 pdf.js로 시험용 PDF), app.spec 33h.
+  - 남은 것: 공식 수하물 주소 더 채우기(LJ·TW·BX·JX·IT 등 — 공식 페이지에서 확인 뒤), 실제 항공사·예약 사이트 PDF로 뽑기 규칙 보강(사용자가 받은 PDF가 안 읽히면 그 모양을 시험에 더함 — 개인정보는 지운 글로).
 - 다음 순서(사용자 동의, 대만 여행 12/23 전 1~4): 1 예약 칸 보강·첫날/마지막 날 반영 → 2 호텔 이름으로 위치·주소(OSM) → 3 나라별 '떠나기 전 준비' 틀 + 채움 시험 + 대만 → 4 여권(만료일 계정·나라별 유효기간 표·경고 카드, 여권번호는 폰에만)·마일리지 → 5 항공·숙소 PDF 읽기(폰 안, 원본 저장 안 함) → 6 공통 정보(트래블카드·로밍·은행 인터넷 환전) → 7 근처 ATM → 8 다른 나라 채우기.
 
 ## 남은 일 (2026-10-26 정리 — 설계서 docs/SPEC-2026-11.md)

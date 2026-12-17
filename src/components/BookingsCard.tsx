@@ -4,6 +4,8 @@ import { patchTrip } from '../lib/data';
 import { BOOKING_HINT, BOOKING_LABEL, bookingLine, sortBookings } from '../lib/booking';
 import { tripDays } from '../lib/tripExtras';
 import HotelPicker from './HotelPicker';
+import BookingPdf from './BookingPdf';
+import { baggageLink } from '../lib/bookingText';
 import type { Booking, BookingKind, Trip } from '../lib/types';
 
 const KINDS: BookingKind[] = ['flight', 'stay', 'train', 'bus', 'car', 'ticket', 'etc'];
@@ -41,17 +43,28 @@ export default function BookingsCard({ trip }: { trip: Trip }) {
     if (b.id) void save((trip.bookings ?? []).map((x) => (x.id === b.id ? b : x)), '예약을 고쳤어요');
     else void save([...(trip.bookings ?? []), { ...b, id: Math.random().toString(36).slice(2, 10) }], '예약을 넣었어요');
   };
+  const newId = () => Math.random().toString(36).slice(2, 10);
+  const addMany = (got: Booking[]) => {
+    const room = Math.max(0, 30 - (trip.bookings ?? []).length);
+    const add = got.slice(0, room).map((b) => ({ ...b, id: newId() }));
+    return save([...(trip.bookings ?? []), ...add], `예약 ${add.length}개를 넣었어요`);
+  };
   const remove = (b: Booking) => { if (window.confirm(`'${b.title}' 예약을 지울까요?`)) void save((trip.bookings ?? []).filter((x) => x.id !== b.id), '예약을 지웠어요'); };
   const copy = (code: string) => { void navigator.clipboard?.writeText(code).then(() => toast('예약번호를 복사했어요'), () => undefined); };
 
   return (
     <section className="card white prep-card" data-testid="bookings">
-      <div className="row-between" style={{ alignItems: 'center' }}>
+      <div className="row-between" style={{ alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
         <div className="hub-label" style={{ margin: 0 }}>예약</div>
-        {!edit && <button type="button" className="link-btn" onClick={() => setEdit(blank(trip.places.some((p) => p.t === 'country') ? 'flight' : 'stay', days[0] ?? null))} data-testid="booking-add">+ 넣기</button>}
+        {!edit && (
+          <span style={{ display: 'flex', gap: 12, marginLeft: 'auto' }}>
+            <BookingPdf refDay={days[0] ?? new Date().toISOString().slice(0, 10)} existing={trip.bookings ?? []} room={Math.max(0, 30 - (trip.bookings ?? []).length)} onAdd={addMany} onEdit={(b) => setEdit(b)} />
+            <button type="button" className="link-btn" onClick={() => setEdit(blank(trip.places.some((p) => p.t === 'country') ? 'flight' : 'stay', days[0] ?? null))} data-testid="booking-add">+ 넣기</button>
+          </span>
+        )}
       </div>
-      {!list.length && !edit && <span className="small muted">비행기 편명, 숙소 체크인, 기차표 예약번호를 적어 두면 여행 날 홈에서 바로 보여요.</span>}
-      {list.map((b) => (
+      {!list.length && !edit && <span className="small muted">비행기 편명, 숙소 체크인, 기차표 예약번호를 적어 두면 여행 날 홈에서 바로 보여요. 전자항공권·숙소 예약증 PDF가 있으면 'PDF에서 읽기'로 채울 수 있어요.</span>}
+      {list.map((b) => { const bag = b.kind === 'flight' ? baggageLink(b.title) : null; return (
         <div key={b.id} className="booking-row" data-testid="booking">
           <span className="booking-ico" aria-hidden="true">{ICON[b.kind]}</span>
           <button type="button" className="booking-main" onClick={() => setEdit(b)} aria-label={`${b.title} 고치기`}>
@@ -59,9 +72,10 @@ export default function BookingsCard({ trip }: { trip: Trip }) {
             <span className="tiny muted">{bookingLine({ ...b, title: '', code: '' }).trim() || BOOKING_LABEL[b.kind]}{b.memo ? ` · ${b.memo}` : ''}</span>
           </button>
           {b.addr && <button type="button" className="chip booking-code" onClick={() => setShow(b)} aria-label={`${b.title} 주소 크게 보기`} data-testid="booking-addr">주소</button>}
+          {bag && <a className="chip booking-code" href={bag.url} target="_blank" rel="noreferrer" aria-label={`${bag.name} 수하물 규정${bag.official ? '' : ' 찾기'}`} data-testid="booking-bag">수하물</a>}
           {b.code && <button type="button" className="chip booking-code" onClick={() => copy(b.code)} aria-label={`예약번호 ${b.code} 복사`}>{b.code}</button>}
         </div>
-      ))}
+      ); })}
       {edit && (
         <div className="booking-form" data-testid="booking-form">
           <div className="chips">{KINDS.map((k) => <button key={k} type="button" className={'chip' + (edit.kind === k ? ' on' : '')} aria-pressed={edit.kind === k} onClick={() => setEdit({ ...edit, kind: k })}>{BOOKING_LABEL[k]}</button>)}</div>

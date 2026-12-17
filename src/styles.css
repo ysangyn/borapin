@@ -1568,6 +1568,12 @@ button.chip::before, .btn.sm::before, .icon-btn::before, .seg button::before, bu
 .booking-main b { font-weight: 600; overflow-wrap: anywhere; }
 .booking-code { flex: none; font-variant-numeric: tabular-nums; }
 .booking-form { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
+a.booking-code { text-decoration: none; color: var(--ink); }
+.booking-pdf { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; margin-top: 4px; border: 1px solid var(--edge); border-radius: 14px; background: var(--mist2); }
+.booking-pdf p { margin: 0; }
+.booking-pdf-row { display: flex; align-items: center; gap: 10px; }
+.booking-pdf-row > span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.booking-pdf-row input { width: 20px; height: 20px; flex: none; accent-color: var(--violet); }
 
 /* ---------- 거리 지도 (내 지도) ---------- */
 .street-map { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--edge); background: var(--mist); }

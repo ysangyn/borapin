@@ -1443,6 +1443,31 @@ test.describe.serial('보라핀 1단계', () => {
     await expect(page.getByTestId('booking').filter({ hasText: 'CI161' })).toContainText('→ 10:40 도착');
     await shot(page, '33e-booking-arrive');
 
+    // PDF에서 읽기 (12-17): 전자항공권 → 찾은 편을 보여 주고 고른 것만 넣는다. 이름·항공권 번호는 안 읽음
+    await page.getByTestId('booking-pdf-input').setInputFiles('tests/fixtures/e-ticket-sample.pdf');
+    const pdfRes = page.getByTestId('booking-pdf-result');
+    await expect(pdfRes).toContainText('2편을 찾았어요');
+    await expect(pdfRes).toContainText('CI160 타오위안→인천');
+    await expect(pdfRes).not.toContainText('HONG');
+    await shot(page, '33h-booking-pdf');
+    await pdfRes.getByTestId('booking-pdf-add').click();
+    await expect(page.getByRole('status')).toContainText('넣었어요');
+    const back = page.getByTestId('booking').filter({ hasText: 'CI160' });
+    await expect(back).toContainText('11:50');
+    await expect(back).toContainText('QK7P2M');
+    // 수하물 규정: 항공사 공식 안내로
+    await expect(back.getByTestId('booking-bag')).toHaveAttribute('href', /china-airlines\.com/);
+    // 숙소 예약증 → 넣기 칸이 채워져 열린다 (자리 찾기까지 거친 뒤 사람이 넣음)
+    await page.getByTestId('booking-pdf-input').setInputFiles('tests/fixtures/hotel-sample.pdf');
+    await expect(page.getByLabel('예약 이름')).toHaveValue('Sample Garden Hotel Zhongshan');
+    await expect(page.getByLabel('체크인 시각')).toHaveValue('15:00');
+    await expect(page.getByLabel('체크아웃 시각')).toHaveValue('11:00');
+    await page.getByTestId('booking-form').getByRole('button', { name: '그만두기' }).click();
+    // 사진으로 만든 PDF는 글자가 없다고 알려 준다
+    await page.getByTestId('booking-pdf-input').setInputFiles('tests/fixtures/scan-sample.pdf');
+    await expect(page.getByTestId('booking-pdf-result')).toContainText('글자가 없는 PDF');
+    await page.getByTestId('booking-pdf-result').getByRole('button', { name: '그만두기' }).click();
+
     // 떠나기 전 준비 (12-17): 대만은 온라인 입국신고서가 먼저, 공식 주소로, 언제부터 쓸 수 있는지
     const prep = page.getByTestId('country-prep');
     await expect(prep).toContainText('대만 떠나기 전 준비');
