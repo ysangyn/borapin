@@ -1455,6 +1455,30 @@ test.describe.serial('보라핀 1단계', () => {
     await expect(prep.getByTestId('cprep-sos').getByRole('link', { name: /경찰 110/ })).toHaveAttribute('href', 'tel:110');
     await prep.scrollIntoViewIfNeeded();
     await shot(page, '33f-country-prep');
+
+    // 내 여행 서류 (12-17): 여권 만료일을 적으면 이 여행에 충분한지 알려 준다. 여권번호는 이 기기에만
+    await expect(prep.getByTestId('passport-add')).toBeVisible();
+    const tripUrl = page.url();
+    await prep.getByTestId('passport-add').click();
+    await page.getByTestId('travel-doc-edit').click();
+    // 여행 첫날 석 달 뒤에 끝나는 여권 → 대만(입국일 기준 6개월)에는 모자람
+    const exp = new Date(`${inDay}T00:00:00`); exp.setMonth(exp.getMonth() + 3);
+    const expStr = `${exp.getFullYear()}-${String(exp.getMonth() + 1).padStart(2, '0')}-${String(exp.getDate()).padStart(2, '0')}`;
+    await page.getByLabel('여권 만료일').fill(expStr);
+    await page.getByLabel('항공사 1').fill('대한항공');
+    await page.getByLabel('회원번호 1').fill('1234 5678 9012');
+    await page.getByTestId('passno-input').fill('m123a4567');
+    await page.getByTestId('travel-doc-save').click();
+    await expect(page.getByRole('status')).toContainText('여행 서류를 적었어요');
+    await expect(page.getByTestId('passno-copy')).toContainText('M12••••••');
+    // 여권번호는 이 기기에만: 브라우저 저장소에는 있고, 서버로 간 내 서류 문서에는 없다
+    expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('bp.passportNo.')).map((k) => localStorage.getItem(k)))).toEqual(['M123A4567']);
+    await shot(page, '33g-travel-doc');
+    await page.goto(tripUrl);
+    await page.getByTestId('trip-tabs').getByRole('tab', { name: '준비' }).click();
+    await expect(page.getByTestId('country-prep').getByTestId('passport-line')).toContainText('까지는 남아 있어야 해요');
+    await page.getByTestId('trip-tabs').getByRole('tab', { name: '개요' }).click();
+    await expect(page.getByTestId('trip-brief').getByTestId('passport-line')).toBeVisible();
   });
 
   test('어디든 찾아보기: 홈에서 서산을 찾으면 큰 지도에서 서산 창이 열리고, 지도에서 교토를 찾으면 세계로 (사용자 의견 11-21)', async ({ page }) => {

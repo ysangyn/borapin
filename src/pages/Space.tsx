@@ -21,6 +21,7 @@ import type { Relation } from '../lib/types';
 import { createInvite, deleteInvite, inviteUrl, useOpenInvites } from '../lib/invites';
 import { shareAnyhow } from '../lib/kakao';
 import HomeSetting from '../components/HomeSetting';
+import TravelDocSetting from '../components/TravelDocSetting';
 import { TourPrefSetting } from '../components/TourPick';
 import { MapPrefSetting } from '../components/MapChoice';
 import { tripsExport } from '../lib/tripsExport';
@@ -44,7 +45,7 @@ export default function Space() {
   const invites = useOpenInvites(auth.status === 'ready' && auth.isAdmin && SPACE_ID === 'main');
   const stats = useMemo(() => (trips ? computeStats(trips) : null), [trips]);
   // '우리 집을 정하면…'에서 오면 그 칸으로
-  useEffect(() => { if (location.hash === '#home') setTimeout(() => document.getElementById('home')?.scrollIntoView({ block: 'center' }), 300); }, []);
+  useEffect(() => { if (location.hash === '#home' || location.hash === '#travel-doc') setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'center' }), 300); }, []);
 
   if (auth.status !== 'ready') return null;
   const { user, access, isAdmin } = auth;
@@ -251,6 +252,8 @@ export default function Space() {
         <FlagBox />
 
         <HomeSetting />
+
+        <TravelDocSetting />
 
         <ThemeSetting />
         <MapPrefSetting />

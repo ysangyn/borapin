@@ -1,6 +1,7 @@
 import { COUNTRY_BY_ID } from '../lib/geo';
 import { CONSULAR_CALL, entryWindow, prepFor } from '../lib/prep';
 import { tripDays } from '../lib/dates';
+import PassportLine from './PassportLine';
 import type { Trip } from '../lib/types';
 
 const today = () => { const k = new Date(Date.now() + 9 * 3600_000); return k.toISOString().slice(0, 10); };
@@ -36,6 +37,7 @@ export default function CountryPrep({ trip, countryId }: { trip: Trip; countryId
       <div className="cprep-sec">
         <b className="cprep-h">여권</b>
         <span className="small">{c.passport.line}</span>
+        <PassportLine trip={trip} />
         <a className="tiny" href={c.passport.url} target="_blank" rel="noreferrer">{c.passport.label}</a>
       </div>
 

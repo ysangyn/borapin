@@ -642,6 +642,23 @@ service cloud.firestore {
       allow delete: if signedIn() && request.auth.uid == uid;
     }
 
+    // 내 여행 서류 (users/{uid}/private/travel): 여권 만료일과 마일리지 번호. 나만 읽고 쓴다 —
+    // 같은 공간 사람도, 마을 주인도 못 읽는다. 목록으로도 못 읽는다.
+    // 여권번호·주민번호 같은 칸은 받지 않는다 (정한 칸만: passExp·miles). 여권번호는 서버에 두지 않고 그 사람 기기에만 둔다.
+    match /users/{uid}/private/{docId} {
+      allow get: if signedIn() && request.auth.uid == uid && docId == 'travel';
+      allow list: if false;
+      allow create, update: if signedIn() && request.auth.uid == uid && docId == 'travel'
+        && (isMember() || isUser())
+        && request.resource.data.keys().hasOnly(['passExp', 'miles', 'updatedAt', 'v'])
+        && request.resource.data.keys().hasAll(['passExp', 'miles', 'v'])
+        && (request.resource.data.passExp == null
+            || (request.resource.data.passExp is string && request.resource.data.passExp.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')))
+        && request.resource.data.miles is list && request.resource.data.miles.size() <= 10
+        && request.resource.data.v == 1;
+      allow delete: if signedIn() && request.auth.uid == uid && docId == 'travel';
+    }
+
     function validSpace(d) {
       return d.name is string
         && d.name.size() <= 60

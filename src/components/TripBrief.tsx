@@ -15,6 +15,7 @@ import FxCalc from './FxCalc';
 import NewsStrip from './NewsStrip';
 import CityGuideView from './CityGuideView';
 import CitySights from './CitySights';
+import PassportLine from './PassportLine';
 import GuidePick from './GuidePick';
 import { useClimate, useHolidays, usePlacePos } from '../lib/climate';
 import { holidaysIn, packHints, sunTimes } from '../lib/rules';
@@ -93,6 +94,7 @@ export default function TripBrief({ trip, onOpenPlan }: { trip: Trip; onOpenPlan
     <>
     <section className="card white trip-brief" data-testid="trip-brief">
       <h2 className="h2" style={{ fontSize: 17 }}>떠나기 전 한눈에</h2>
+      <PassportLine trip={trip} onlyWarn />
 
       {hasWx && (
         <div className="brief-block" data-testid="brief-weather">

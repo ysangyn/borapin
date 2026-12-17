@@ -184,6 +184,32 @@ describe('함께 쓰는 사람 (보라)', () => {
     await assertFails(getDoc(doc(db, 'spaces/other/trips/t1')));
     await assertFails(setDoc(doc(db, 'spaces/other'), { name: '남의 공간' }));
   });
+  test('내 여행 서류(users/{uid}/private/travel): 나만 읽고 쓴다. 정한 칸만 받고 여권번호 칸은 받지 않는다 (12-17)', async () => {
+    const mine = doc(as.bora(), 'users/bora/private/travel');
+    const ok = { passExp: '2031-05-20', miles: [{ air: '대한항공', no: '1234 5678' }], v: 1 };
+    await assertSucceeds(setDoc(mine, ok));
+    await assertSucceeds(getDoc(mine));
+    await assertSucceeds(setDoc(mine, { passExp: null, miles: [], v: 1 }));
+    // 남은 못 읽고 못 쓴다 — 같은 공간 사람도, 마을 주인도
+    await assertFails(getDoc(doc(as.owner(), 'users/bora/private/travel')));
+    await assertFails(setDoc(doc(as.owner(), 'users/bora/private/travel'), ok));
+    await assertFails(getDoc(doc(as.stranger(), 'users/bora/private/travel')));
+    await assertFails(getDoc(doc(as.anon(), 'users/bora/private/travel')));
+    await assertFails(getDocs(collection(as.bora(), 'users/bora/private')));
+    // 여권번호 같은 다른 칸은 받지 않는다
+    await assertFails(setDoc(mine, { ...ok, passNo: 'M12345678' }));
+    await assertFails(setDoc(mine, { ...ok, passport: 'M12345678' }));
+    // 모양이 틀리면 안 된다
+    await assertFails(setDoc(mine, { ...ok, passExp: 'M12345678' }));
+    await assertFails(setDoc(mine, { ...ok, passExp: '2031년 5월' }));
+    await assertFails(setDoc(mine, { ...ok, miles: 'KE 1234' }));
+    await assertFails(setDoc(mine, { ...ok, miles: Array.from({ length: 11 }, (_, i) => ({ air: 'a', no: String(i) })) }));
+    await assertFails(setDoc(mine, { passExp: null, v: 1 }));
+    // 다른 이름의 문서는 못 만든다, 초대받지 않은 계정은 자기 것도 못 만든다
+    await assertFails(setDoc(doc(as.bora(), 'users/bora/private/other'), ok));
+    await assertFails(setDoc(doc(as.stranger(), 'users/stranger/private/travel'), ok));
+    await assertSucceeds(deleteDoc(mine));
+  });
   test('규칙에 없는 곳에는 쓰지 못한다', async () => {
     await assertFails(setDoc(doc(as.bora(), 'users/bora'), { a: 1 }));
   });

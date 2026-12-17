@@ -88,6 +88,8 @@
 - 12-17 1단계 끝: 예약에 도착 시각·체크아웃 시각(`Booking.endTime`), `src/lib/tripFrame.ts`(첫날은 도착+여유부터·마지막 날은 출발−여유까지·체크인/아웃 줄·날마다 무게), `route.arrange(…, weights)`로 오가는 날엔 덜 넣음, 동선 화면·일정 탭 날짜 머리에 한 줄, 첫 숙소 예약 → trip.stay 이름. 시험 tests/unit/tripFrame.test.ts.
 - 12-17 2단계 끝: 숙소 이름 → 후보 다섯(뒷단 `/hotel`, OSM Nominatim, `worker/src/hotelParse.ts` +시험) → 자리·현지 글자 주소(대만·중국·홍콩은 큰 곳부터+號, 일본은 큰 곳부터). `HotelPicker`를 예약 숙소 칸·계획하기 '어디서 자요?'(해외)에. 예약에 lat/lng → 동선 출발점(trip.stay) 자리. 국내는 안 씀(지도 링크).
 - 12-17 3단계 끝: 나라별 '떠나기 전 준비' 틀 `src/data/prep.json` + `src/lib/prep.ts`(prepProblems 틀 검사·entryWindow·passportCheck·prepCoverage) + 준비 탭 `CountryPrep`. 대만 채움(이민서·영사국·주한 대표부·우리 외교부와 대조: TWAC 도착 7일 전부터·여권 입국일 기준 6개월·고기/전자담배 반입 금지·110/119·대표부 전화). 차례·채우는 법 `docs/PREP-QUEUE.md`, 점검 `scripts/prep-check.ts`(CI 1단계: 빈 칸이면 멈춤, 매주: 링크). 채운 나라 1/64.
+- 12-17 4단계 끝: 내 여행 서류. 여권 만료일·마일리지는 `users/{uid}/private/travel`(나만 읽고 씀, 정한 칸만 — 규칙 시험 있음), 여권번호는 서버에 안 올리고 기기에만(localStorage `bp.passportNo.{uid}`). `src/lib/travelDoc.ts`(tripPassport·expiryNotice) + `travelDocStore.ts` + 우리 공간 `TravelDocSetting` + 준비 카드·개요의 `PassportLine`(나라 기준은 prep.json, 모르면 6개월로 '확인해 보세요'). 처리방침에 한 줄.
+  - 안 한 것: 휴대폰 알림(푸시)·홈 카드 알림. 여권번호를 예약증 읽기·신고서에 자동으로 넣는 일은 하지 않는다.
 - 다음 순서(사용자 동의, 대만 여행 12/23 전 1~4): 1 예약 칸 보강·첫날/마지막 날 반영 → 2 호텔 이름으로 위치·주소(OSM) → 3 나라별 '떠나기 전 준비' 틀 + 채움 시험 + 대만 → 4 여권(만료일 계정·나라별 유효기간 표·경고 카드, 여권번호는 폰에만)·마일리지 → 5 항공·숙소 PDF 읽기(폰 안, 원본 저장 안 함) → 6 공통 정보(트래블카드·로밍·은행 인터넷 환전) → 7 근처 ATM → 8 다른 나라 채우기.
 
 ## 남은 일 (2026-10-26 정리 — 설계서 docs/SPEC-2026-11.md)
