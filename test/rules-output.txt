@@ -1,0 +1,1755 @@
+
+> borapin@0.1.0 test:rules
+> firebase emulators:exec --only firestore --project demo-borapin-rules "node --import tsx --test tests/rules/*.test.ts"
+
+[36m[1mi  emulators:[22m[39m Starting emulators: firestore
+[36m[1mi  emulators:[22m[39m Detected demo project ID "demo-borapin-rules", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+[33m[1m⚠ [22m[39m It appears you are running in a CI environment. You can avoid downloading the Firestore Emulator repeatedly by caching the /home/runner/.cache/firebase/emulators directory.
+[36m[1mi  firestore:[22m[39m downloading cloud-firestore-emulator-v1.22.0.jar...
+
+[36m[1mi  firestore:[22m[39m Firestore Emulator logging to [1mfirestore-debug.log[22m
+[32m[1m✔  firestore:[22m[39m Firestore Emulator was started in standard edition.
+[32m[1m✔  firestore:[22m[39m Firestore Emulator UI websocket is running on 9150.
+[36m[1mi [22m[39m Running script: [1mnode --import tsx --test tests/rules/*.test.ts[22m
+TAP version 13
+# [2026-12-17T07:59:37.827Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219463ed error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L718, false for 'create' @ L860, false for 'update' @ L718, false for 'update' @ L860
+# Subtest: 로그인 안 한 사람
+    # Subtest: 여행을 읽지도 쓰지도 못한다
+    ok 1 - 여행을 읽지도 쓰지도 못한다
+      ---
+      duration_ms: 649.664323
+      type: 'test'
+      ...
+    # Subtest: 함께 쓰는 사람 목록을 볼 수 없다
+    ok 2 - 함께 쓰는 사람 목록을 볼 수 없다
+      ---
+      duration_ms: 99.948499
+      type: 'test'
+      ...
+# [2026-12-17T07:59:38.065Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219463f3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L229, false for 'create' @ L860, false for 'update' @ L231, false for 'update' @ L860
+# [2026-12-17T07:59:38.121Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219463f6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L240, false for 'create' @ L860, false for 'update' @ L242, false for 'update' @ L860
+    # Subtest: 공개 링크는 토큰을 알면 하나씩 읽고, 목록으로는 못 본다
+    ok 3 - 공개 링크는 토큰을 알면 하나씩 읽고, 목록으로는 못 본다
+      ---
+      duration_ms: 191.302048
+      type: 'test'
+      ...
+    # Subtest: 공개된 사진 파일만 읽고, 비공개 사진은 못 본다
+    ok 4 - 공개된 사진 파일만 읽고, 비공개 사진은 못 본다
+      ---
+      duration_ms: 138.659914
+      type: 'test'
+      ...
+    1..4
+ok 1 - 로그인 안 한 사람
+  ---
+  duration_ms: 3346.292613
+  type: 'suite'
+  ...
+# [2026-12-17T07:59:38.408Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219463fe error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L718:34 for 'create' @ L718, false for 'create' @ L860, evaluation error at L718:34 for 'update' @ L718, false for 'update' @ L860, false for 'create' @ L718, false for 'create' @ L860
+# [2026-12-17T07:59:38.437Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219463ff error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L718:34 for 'update' @ L718, false for 'update' @ L860, false for 'update' @ L718, false for 'update' @ L860
+# [2026-12-17T07:59:38.459Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946400 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L719:26 for 'delete' @ L719, false for 'delete' @ L860, false for 'delete' @ L719, false for 'delete' @ L860
+# Subtest: 초대 안 된 계정 (다른 사람)
+    # Subtest: 우리 여행을 읽거나 쓸 수 없다
+    ok 1 - 우리 여행을 읽거나 쓸 수 없다
+      ---
+      duration_ms: 199.710854
+      type: 'test'
+      ...
+# [2026-12-17T07:59:38.535Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946402 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L181:24 for 'update' @ L181, false for 'update' @ L860, Property via is undefined on object. for 'update' @ L181, false for 'update' @ L860
+    # Subtest: 자기를 함께 쓰는 사람에 넣을 수 없다
+    ok 2 - 자기를 함께 쓰는 사람에 넣을 수 없다
+      ---
+      duration_ms: 75.40034
+      type: 'test'
+      ...
+# [2026-12-17T07:59:38.638Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946406 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L217:24 for 'create' @ L217, false for 'create' @ L860, false for 'update' @ L222, false for 'update' @ L860, false for 'create' @ L217, false for 'create' @ L860
+    # Subtest: 비공개 사진·글·문제 신고에 닿지 못한다
+    ok 3 - 비공개 사진·글·문제 신고에 닿지 못한다
+      ---
+      duration_ms: 102.891987
+      type: 'test'
+      ...
+    1..3
+ok 2 - 초대 안 된 계정 (다른 사람)
+  ---
+  duration_ms: 378.456113
+  type: 'suite'
+  ...
+# [2026-12-17T07:59:38.726Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946409 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L718, false for 'create' @ L860, false for 'update' @ L718, false for 'update' @ L860
+# Subtest: 메일 인증을 안 한 초대 계정
+    # Subtest: 인증 전에는 초대된 메일이라도 못 들어온다
+    ok 1 - 인증 전에는 초대된 메일이라도 못 들어온다
+      ---
+      duration_ms: 88.14664
+      type: 'test'
+      ...
+    1..1
+ok 3 - 메일 인증을 안 한 초대 계정
+  ---
+  duration_ms: 88.376296
+  type: 'suite'
+  ...
+# Subtest: 함께 쓰는 사람 (보라)
+    # Subtest: 여행을 읽고 만들고 고치고 지운다
+    ok 1 - 여행을 읽고 만들고 고치고 지운다
+      ---
+      duration_ms: 128.639176
+      type: 'test'
+      ...
+# [2026-12-17T07:59:38.930Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194640e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L731, false for 'create' @ L860, false for 'update' @ L731, false for 'update' @ L860
+# [2026-12-17T07:59:38.939Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194640f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L731, false for 'create' @ L860, false for 'update' @ L731, false for 'update' @ L860
+# [2026-12-17T07:59:38.979Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946411 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L240, false for 'create' @ L860, false for 'update' @ L242, false for 'update' @ L860
+    # Subtest: 내 지도: 지역×주제 문서에 제목·소개·순위·공개 토큰, 공개 사본은 멤버만 쓰고 메모는 못 넣는다
+    ok 2 - 내 지도: 지역×주제 문서에 제목·소개·순위·공개 토큰, 공개 사본은 멤버만 쓰고 메모는 못 넣는다
+      ---
+      duration_ms: 131.974165
+      type: 'test'
+      ...
+# [2026-12-17T07:59:39.069Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946414 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L724, false for 'create' @ L860, false for 'update' @ L724, false for 'update' @ L860
+# [2026-12-17T07:59:39.078Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946415 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L724, false for 'create' @ L860, false for 'update' @ L724, false for 'update' @ L860
+# [2026-12-17T07:59:39.088Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946416 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L724, false for 'create' @ L860, false for 'update' @ L724, false for 'update' @ L860
+# [2026-12-17T07:59:39.097Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946417 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L724, false for 'create' @ L860, false for 'update' @ L724, false for 'update' @ L860
+# [2026-12-17T07:59:39.123Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946418 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L724, false for 'create' @ L860, false for 'update' @ L724, false for 'update' @ L860
+    # Subtest: 장소: 사진 주소는 https만, 좌표는 범위 안만
+    ok 3 - 장소: 사진 주소는 https만, 좌표는 범위 안만
+      ---
+      duration_ms: 135.785988
+      type: 'test'
+      ...
+# [2026-12-17T07:59:39.194Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194641a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L685:24 for 'create' @ L685, false for 'create' @ L860, evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'update' @ L679, false for 'update' @ L860
+# [2026-12-17T07:59:39.208Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194641b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L685:24 for 'create' @ L685, false for 'create' @ L860, evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'update' @ L679, false for 'update' @ L860
+# [2026-12-17T07:59:39.231Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194641c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L685:24 for 'create' @ L685, false for 'create' @ L860, evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'update' @ L679, false for 'update' @ L860
+    # Subtest: 우리 집: 국내 위경도와 정해진 칸만 저장된다
+    ok 4 - 우리 집: 국내 위경도와 정해진 칸만 저장된다
+      ---
+      duration_ms: 107.968793
+      type: 'test'
+      ...
+    # Subtest: 메일 대소문자가 달라도 같은 사람으로 본다
+    ok 5 - 메일 대소문자가 달라도 같은 사람으로 본다
+      ---
+      duration_ms: 52.014389
+      type: 'test'
+      ...
+# [2026-12-17T07:59:39.360Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946420 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L718, false for 'create' @ L860, false for 'update' @ L718, false for 'update' @ L860
+# [2026-12-17T07:59:39.369Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946421 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L718, false for 'create' @ L860, false for 'update' @ L718, false for 'update' @ L860
+# [2026-12-17T07:59:39.377Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946422 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L718, false for 'create' @ L860, false for 'update' @ L718, false for 'update' @ L860
+# [2026-12-17T07:59:39.387Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946423 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L718, false for 'create' @ L860, false for 'update' @ L718, false for 'update' @ L860
+# [2026-12-17T07:59:39.406Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946424 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L718, false for 'create' @ L860, false for 'update' @ L718, false for 'update' @ L860
+# [2026-12-17T07:59:39.418Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946425 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L718, false for 'create' @ L860, false for 'update' @ L718, false for 'update' @ L860
+    # Subtest: 규칙에 맞지 않는 여행은 저장되지 않는다
+    ok 6 - 규칙에 맞지 않는 여행은 저장되지 않는다
+      ---
+      duration_ms: 134.070611
+      type: 'test'
+      ...
+# [2026-12-17T07:59:39.471Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946427 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L718:34 for 'create' @ L718, false for 'create' @ L860, evaluation error at L718:34 for 'update' @ L718, false for 'update' @ L860, false for 'create' @ L718, false for 'create' @ L860
+# [2026-12-17T07:59:39.488Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946429 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L685:24 for 'create' @ L685, false for 'create' @ L860, evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'create' @ L685, false for 'create' @ L860
+    # Subtest: 우리 공간(main) 말고 다른 공간은 만들거나 읽지 못한다
+    ok 7 - 우리 공간(main) 말고 다른 공간은 만들거나 읽지 못한다
+      ---
+      duration_ms: 70.025538
+      type: 'test'
+      ...
+# [2026-12-17T07:59:39.617Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194642e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L651, false for 'create' @ L860, false for 'update' @ L651, false for 'update' @ L860
+# [2026-12-17T07:59:39.676Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194642b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L651, false for 'create' @ L860, false for 'update' @ L651, false for 'update' @ L860
+# [2026-12-17T07:59:39.684Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946432 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L651, false for 'create' @ L860, false for 'update' @ L651, false for 'update' @ L860
+# [2026-12-17T07:59:39.692Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946433 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L651, false for 'create' @ L860, false for 'update' @ L651, false for 'update' @ L860
+# [2026-12-17T07:59:39.701Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946434 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L651, false for 'create' @ L860, false for 'update' @ L651, false for 'update' @ L860
+# [2026-12-17T07:59:39.708Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946435 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L651, false for 'create' @ L860, false for 'update' @ L651, false for 'update' @ L860
+# [2026-12-17T07:59:39.717Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946436 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L651, false for 'create' @ L860, false for 'update' @ L651, false for 'update' @ L860
+# [2026-12-17T07:59:39.723Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946437 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L651, false for 'create' @ L860, false for 'update' @ L651, false for 'update' @ L860
+# [2026-12-17T07:59:39.741Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946438 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L651, false for 'create' @ L860, false for 'update' @ L651, false for 'update' @ L860
+# [2026-12-17T07:59:39.761Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946439 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L651:32 for 'create' @ L651, false for 'create' @ L860, evaluation error at L651:32 for 'update' @ L651, false for 'update' @ L860, false for 'create' @ L651, false for 'create' @ L860
+    # Subtest: 내 여행 서류(users/{uid}/private/travel): 나만 읽고 쓴다. 정한 칸만 받고 여권번호 칸은 받지 않는다 (12-17)
+    ok 8 - 내 여행 서류(users/{uid}/private/travel): 나만 읽고 쓴다. 정한 칸만 받고 여권번호 칸은 받지 않는다 (12-17)
+      ---
+      duration_ms: 277.163111
+      type: 'test'
+      ...
+# [2026-12-17T07:59:39.819Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194643c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L860, false for 'update' @ L860
+    # Subtest: 규칙에 없는 곳에는 쓰지 못한다
+    ok 9 - 규칙에 없는 곳에는 쓰지 못한다
+      ---
+      duration_ms: 53.923133
+      type: 'test'
+      ...
+# [2026-12-17T07:59:39.877Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194643f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L181:24 for 'update' @ L181, false for 'update' @ L860, false for 'update' @ L181, false for 'update' @ L860
+# [2026-12-17T07:59:39.897Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946440 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L213:23 for 'create' @ L213, false for 'create' @ L860, evaluation error at L213:23 for 'update' @ L213, false for 'update' @ L860, false for 'update' @ L213, false for 'update' @ L860
+    # Subtest: 관리자가 아니면 함께 쓰는 사람·앱 스위치를 바꾸지 못한다 (보기는 된다)
+    ok 10 - 관리자가 아니면 함께 쓰는 사람·앱 스위치를 바꾸지 못한다 (보기는 된다)
+      ---
+      duration_ms: 78.193638
+      type: 'test'
+      ...
+# [2026-12-17T07:59:39.988Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946442 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L181:24 for 'update' @ L181, false for 'update' @ L860, false for 'update' @ L181, false for 'update' @ L860
+# [2026-12-17T07:59:39.996Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946443 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L181:24 for 'update' @ L181, false for 'update' @ L860, false for 'update' @ L181, false for 'update' @ L860
+# [2026-12-17T07:59:40.005Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946444 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L181:24 for 'update' @ L181, false for 'update' @ L860, false for 'update' @ L181, false for 'update' @ L860
+    # Subtest: 멤버는 앱에서 쓸 자기 이름만 바꾼다 (남의 이름·허용 목록은 못 바꿈, 10자 넘으면 안 됨)
+    ok 11 - 멤버는 앱에서 쓸 자기 이름만 바꾼다 (남의 이름·허용 목록은 못 바꿈, 10자 넘으면 안 됨)
+      ---
+      duration_ms: 108.247756
+      type: 'test'
+      ...
+# [2026-12-17T07:59:40.067Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946446 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L772, false for 'create' @ L860, false for 'update' @ L773, false for 'update' @ L860
+# [2026-12-17T07:59:40.073Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946447 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L776:26 for 'delete' @ L776, false for 'delete' @ L860, false for 'delete' @ L776, false for 'delete' @ L860
+# [2026-12-17T07:59:40.078Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946448 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L773, false for 'update' @ L860
+# [2026-12-17T07:59:40.091Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946449 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L772, false for 'create' @ L860, false for 'update' @ L773, false for 'update' @ L860
+# [2026-12-17T07:59:40.110Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194644a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L772, false for 'create' @ L860, false for 'update' @ L773, false for 'update' @ L860
+    # Subtest: 글은 자기 이름으로만 쓰고, 자기 글만 지운다
+    ok 12 - 글은 자기 이름으로만 쓰고, 자기 글만 지운다
+      ---
+      duration_ms: 110.837221
+      type: 'test'
+      ...
+# [2026-12-17T07:59:40.232Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194644d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L724:34 for 'update' @ L724, false for 'update' @ L860, false for 'update' @ L724, false for 'update' @ L860
+    # Subtest: 장소 한 줄 평: 이름별 점 경로(reviews.이름)로 고쳐도 되고, 상대 칸은 그대로 남는다
+    ok 13 - 장소 한 줄 평: 이름별 점 경로(reviews.이름)로 고쳐도 되고, 상대 칸은 그대로 남는다
+      ---
+      duration_ms: 115.930665
+      type: 'test'
+      ...
+# [2026-12-17T07:59:40.289Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946450 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L844, false for 'create' @ L860, evaluation error at L849:26 for 'update' @ L849, false for 'update' @ L860, false for 'create' @ L844, false for 'create' @ L860
+# [2026-12-17T07:59:40.296Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946451 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L844, false for 'create' @ L860, evaluation error at L849:26 for 'update' @ L849, false for 'update' @ L860, false for 'create' @ L844, false for 'create' @ L860
+# [2026-12-17T07:59:40.316Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946452 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L849:26 for 'update' @ L849, false for 'update' @ L860, false for 'update' @ L849, false for 'update' @ L860
+# [2026-12-17T07:59:40.339Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946454 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L844:26 for 'create' @ L844, false for 'create' @ L860, evaluation error at L849:26 for 'update' @ L849, false for 'update' @ L860, false for 'create' @ L844, false for 'create' @ L860
+    # Subtest: 피드 하트: 자기 이름으로만 누르고 뗀다, 남의 하트는 못 건드린다
+    ok 14 - 피드 하트: 자기 이름으로만 누르고 뗀다, 남의 하트는 못 건드린다
+      ---
+      duration_ms: 106.603454
+      type: 'test'
+      ...
+# [2026-12-17T07:59:40.417Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946456 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L789, false for 'create' @ L860, false for 'update' @ L789, false for 'update' @ L860
+# [2026-12-17T07:59:40.443Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946458 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L789:31 for 'create' @ L789, false for 'create' @ L860, evaluation error at L789:31 for 'update' @ L789, false for 'update' @ L860, false for 'create' @ L789, false for 'create' @ L860
+    # Subtest: 영어 공부 진도: 자기 문서만 읽고 쓴다
+    ok 15 - 영어 공부 진도: 자기 문서만 읽고 쓴다
+      ---
+      duration_ms: 104.089599
+      type: 'test'
+      ...
+# [2026-12-17T07:59:40.493Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194645a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L826, false for 'create' @ L860, evaluation error at L832:26 for 'update' @ L832, false for 'update' @ L860, false for 'create' @ L826, false for 'create' @ L860
+# [2026-12-17T07:59:40.511Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194645b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L832:26 for 'update' @ L832, false for 'update' @ L860, false for 'update' @ L832, false for 'update' @ L860
+    # Subtest: 오늘의 한 질문: 답은 자기 uid 칸에만, 남의 답은 못 고친다
+    ok 16 - 오늘의 한 질문: 답은 자기 uid 칸에만, 남의 답은 못 고친다
+      ---
+      duration_ms: 86.040134
+      type: 'test'
+      ...
+# [2026-12-17T07:59:40.578Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194645f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L745, false for 'create' @ L860, evaluation error at L758:26 for 'update' @ L758, false for 'update' @ L860, false for 'create' @ L745, false for 'create' @ L860
+# [2026-12-17T07:59:40.585Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946460 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L745, false for 'create' @ L860, evaluation error at L758:26 for 'update' @ L758, false for 'update' @ L860, false for 'create' @ L745, false for 'create' @ L860
+# [2026-12-17T07:59:40.594Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946461 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L758:26 for 'update' @ L758, false for 'update' @ L860, false for 'update' @ L758, false for 'update' @ L860
+    # Subtest: 사진 파일은 올리고, 공개 여부만 바꿀 수 있다
+    ok 17 - 사진 파일은 올리고, 공개 여부만 바꿀 수 있다
+      ---
+      duration_ms: 64.820975
+      type: 'test'
+      ...
+# [2026-12-17T07:59:40.643Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946463 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L229, false for 'create' @ L860, false for 'update' @ L231, false for 'update' @ L860
+# [2026-12-17T07:59:40.649Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946464 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L229, false for 'create' @ L860, false for 'update' @ L231, false for 'update' @ L860
+    # Subtest: 공유 사본에는 메모·같이 간 사람을 넣을 수 없다
+    ok 18 - 공유 사본에는 메모·같이 간 사람을 넣을 수 없다
+      ---
+      duration_ms: 54.809364
+      type: 'test'
+      ...
+# [2026-12-17T07:59:40.711Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946466 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L217, false for 'create' @ L860, false for 'update' @ L222, false for 'update' @ L860
+    # Subtest: 문제 신고는 남기지만 남의 신고는 못 본다
+    ok 19 - 문제 신고는 남기지만 남의 신고는 못 본다
+      ---
+      duration_ms: 61.668791
+      type: 'test'
+      ...
+    1..19
+ok 4 - 함께 쓰는 사람 (보라)
+  ---
+  duration_ms: 1983.938111
+  type: 'suite'
+  ...
+# Subtest: 주인 (관리자)
+    # Subtest: 함께 쓰는 사람을 넣고 뺄 수 있다
+    ok 1 - 함께 쓰는 사람을 넣고 뺄 수 있다
+      ---
+      duration_ms: 52.624178
+      type: 'test'
+      ...
+# [2026-12-17T07:59:40.806Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194646b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L181:24 for 'update' @ L181, false for 'update' @ L860, false for 'update' @ L181, false for 'update' @ L860
+# [2026-12-17T07:59:40.811Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194646c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L181:24 for 'update' @ L181, false for 'update' @ L860, false for 'update' @ L181, false for 'update' @ L860
+# [2026-12-17T07:59:40.815Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194646d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L187, false for 'delete' @ L860
+    # Subtest: 주인 자신은 목록에서 빠질 수 없다
+    ok 2 - 주인 자신은 목록에서 빠질 수 없다
+      ---
+      duration_ms: 51.713684
+      type: 'test'
+      ...
+    # Subtest: 목록에서 뺀 사람은 바로 못 들어온다
+    ok 3 - 목록에서 뺀 사람은 바로 못 들어온다
+      ---
+      duration_ms: 66.060786
+      type: 'test'
+      ...
+# [2026-12-17T07:59:40.964Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946473 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L745:26 for 'create' @ L745, false for 'create' @ L860, evaluation error at L758:26 for 'update' @ L758, false for 'update' @ L860, false for 'create' @ L745, false for 'create' @ L860
+# [2026-12-17T07:59:40.982Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946474 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L745:26 for 'create' @ L745, false for 'create' @ L860, evaluation error at L758:26 for 'update' @ L758, false for 'update' @ L860, false for 'create' @ L745, false for 'create' @ L860
+    # Subtest: 사진 올리기를 멈추면 아무도 사진 파일을 새로 올리지 못한다
+    ok 4 - 사진 올리기를 멈추면 아무도 사진 파일을 새로 올리지 못한다
+      ---
+      duration_ms: 100.61763
+      type: 'test'
+      ...
+    # Subtest: 문제 신고를 보고 지운다
+    ok 5 - 문제 신고를 보고 지운다
+      ---
+      duration_ms: 87.676792
+      type: 'test'
+      ...
+    1..5
+ok 5 - 주인 (관리자)
+  ---
+  duration_ms: 359.008914
+  type: 'suite'
+  ...
+# [2026-12-17T07:59:41.135Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194647b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L194, false for 'create' @ L860, evaluation error at L202:24 for 'update' @ L202, false for 'update' @ L860, false for 'create' @ L194, false for 'create' @ L860
+# [2026-12-17T07:59:41.152Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194647c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L194:24 for 'create' @ L194, false for 'create' @ L860, evaluation error at L202:24 for 'update' @ L202, false for 'update' @ L860, false for 'create' @ L194, false for 'create' @ L860
+# [2026-12-17T07:59:41.169Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194647d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L194:24 for 'create' @ L194, false for 'create' @ L860, evaluation error at L202:24 for 'update' @ L202, false for 'update' @ L860, false for 'create' @ L194, false for 'create' @ L860
+# Subtest: 초대 링크
+    # Subtest: 관리자만 초대 코드를 만들고(7일 안), 보라는 못 만든다
+    ok 1 - 관리자만 초대 코드를 만들고(7일 안), 보라는 못 만든다
+      ---
+      duration_ms: 99.427494
+      type: 'test'
+      ...
+# [2026-12-17T07:59:41.248Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946481 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L181:24 for 'update' @ L181, false for 'update' @ L860, Property usedBy is undefined on object. for 'update' @ L181, false for 'update' @ L860
+# [2026-12-17T07:59:41.260Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946482 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L181:24 for 'update' @ L181, false for 'update' @ L860, false for 'update' @ L181, false for 'update' @ L860
+# [2026-12-17T07:59:41.268Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946483 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L181:24 for 'update' @ L181, false for 'update' @ L860, false for 'update' @ L181, false for 'update' @ L860
+# [2026-12-17T07:59:41.275Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946484 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L181:24 for 'update' @ L181, false for 'update' @ L860, false for 'update' @ L181, false for 'update' @ L860
+# [2026-12-17T07:59:41.342Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946489 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L202:24 for 'update' @ L202, false for 'update' @ L860, false for 'update' @ L202, false for 'update' @ L860
+    # Subtest: 링크로 온 사람: 코드에 자기 메일로 표시하고 → 자기 메일만 허용 목록에 넣는다 (한 번만)
+    ok 2 - 링크로 온 사람: 코드에 자기 메일로 표시하고 → 자기 메일만 허용 목록에 넣는다 (한 번만)
+      ---
+      duration_ms: 172.593588
+      type: 'test'
+      ...
+# [2026-12-17T07:59:41.396Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194648c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L202:24 for 'update' @ L202, false for 'update' @ L860, false for 'update' @ L202, false for 'update' @ L860
+# [2026-12-17T07:59:41.411Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194648d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L181:24 for 'update' @ L181, false for 'update' @ L860, false for 'update' @ L181, false for 'update' @ L860
+    # Subtest: 만료된 코드·없는 코드로는 못 들어온다
+    ok 3 - 만료된 코드·없는 코드로는 못 들어온다
+      ---
+      duration_ms: 68.569899
+      type: 'test'
+      ...
+    # Subtest: 관리자가 고칠 때 via 칸이 있어도 된다 (초대로 들어온 뒤에도 이름 바꾸기·빼기 가능)
+    ok 4 - 관리자가 고칠 때 via 칸이 있어도 된다 (초대로 들어온 뒤에도 이름 바꾸기·빼기 가능)
+      ---
+      duration_ms: 52.474434
+      type: 'test'
+      ...
+    1..4
+ok 6 - 초대 링크
+  ---
+  duration_ms: 393.352411
+  type: 'suite'
+  ...
+# [2026-12-17T07:59:41.509Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946492 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L776:26 for 'delete' @ L776, false for 'delete' @ L860, false for 'delete' @ L776, false for 'delete' @ L860
+# [2026-12-17T07:59:41.520Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946493 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L719:26 for 'delete' @ L719, false for 'delete' @ L860, evaluation error at L776:26 for 'delete' @ L776, false for 'delete' @ L860, false for 'delete' @ L719, false for 'delete' @ L860, false for 'delete' @ L776, false for 'delete' @ L860
+# Subtest: 여행 지우기 (deleteTripAll: 여행 문서를 첫 묶음에 넣고 글·사진을 뒤따라 지운다)
+    # Subtest: 여행이 살아 있을 땐 남의 글은 못 지운다 (다른 여행을 지우는 묶음에 끼워도)
+    ok 1 - 여행이 살아 있을 땐 남의 글은 못 지운다 (다른 여행을 지우는 묶음에 끼워도)
+      ---
+      duration_ms: 71.695954
+      type: 'test'
+      ...
+    # Subtest: 여행을 지우는 묶음에서는 상대 글도 함께 지워지고, 여행이 먼저 사라진 뒤 남은 글도 지워진다
+    ok 2 - 여행을 지우는 묶음에서는 상대 글도 함께 지워지고, 여행이 먼저 사라진 뒤 남은 글도 지워진다
+      ---
+      duration_ms: 77.396896
+      type: 'test'
+      ...
+# [2026-12-17T07:59:41.664Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194649b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L776:26 for 'delete' @ L776, false for 'delete' @ L860, false for 'delete' @ L776, false for 'delete' @ L860
+    # Subtest: 초대 안 된 계정은 여행이 없어진 뒤에도 글을 못 지운다
+    ok 3 - 초대 안 된 계정은 여행이 없어진 뒤에도 글을 못 지운다
+      ---
+      duration_ms: 51.12868
+      type: 'test'
+      ...
+    1..3
+ok 7 - 여행 지우기 (deleteTripAll: 여행 문서를 첫 묶음에 넣고 글·사진을 뒤따라 지운다)
+  ---
+  duration_ms: 200.423264
+  type: 'suite'
+  ...
+# [2026-12-17T07:59:41.719Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194649e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L800, false for 'create' @ L860, evaluation error at L805:26 for 'update' @ L805, false for 'update' @ L860, false for 'create' @ L800, false for 'create' @ L860
+# [2026-12-17T07:59:41.734Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194649f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L800:26 for 'create' @ L800, false for 'create' @ L860, evaluation error at L805:26 for 'update' @ L805, false for 'update' @ L860, false for 'create' @ L800, false for 'create' @ L860
+# [2026-12-17T07:59:41.764Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464a1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L805:26 for 'update' @ L805, false for 'update' @ L860, false for 'update' @ L805, false for 'update' @ L860
+# [2026-12-17T07:59:41.779Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464a2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L805:26 for 'update' @ L805, false for 'update' @ L860, false for 'update' @ L805, false for 'update' @ L860
+# [2026-12-17T07:59:41.795Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464a3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L805:26 for 'update' @ L805, false for 'update' @ L860, false for 'update' @ L805, false for 'update' @ L860
+# [2026-12-17T07:59:41.851Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464a7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L820:26 for 'delete' @ L820, false for 'delete' @ L860, false for 'delete' @ L820, false for 'delete' @ L860
+# Subtest: 여행 계획하기 초안
+    # Subtest: 멤버가 만들고, 상대는 자기 하트만 누른다 (남의 하트·만든 사람은 못 바꾼다)
+    ok 1 - 멤버가 만들고, 상대는 자기 하트만 누른다 (남의 하트·만든 사람은 못 바꾼다)
+      ---
+      duration_ms: 199.685277
+      type: 'test'
+      ...
+    1..1
+ok 8 - 여행 계획하기 초안
+  ---
+  duration_ms: 199.795922
+  type: 'suite'
+  ...
+# [2026-12-17T07:59:41.923Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464ac error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L229:24 for 'create' @ L229, false for 'create' @ L860, evaluation error at L231:24 for 'update' @ L231, false for 'update' @ L860, false for 'update' @ L231, false for 'update' @ L860
+# [2026-12-17T07:59:41.928Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464ad error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L233:24 for 'delete' @ L233, false for 'delete' @ L860, false for 'delete' @ L233, false for 'delete' @ L860
+# [2026-12-17T07:59:41.933Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464ae error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L240:24 for 'create' @ L240, false for 'create' @ L860, evaluation error at L242:24 for 'update' @ L242, false for 'update' @ L860, false for 'update' @ L242, false for 'update' @ L860
+# [2026-12-17T07:59:41.938Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464af error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L244:24 for 'delete' @ L244, false for 'delete' @ L860, false for 'delete' @ L244, false for 'delete' @ L860
+# Subtest: 여러 공간 1걸음: 링크 공유는 자기 공간 것만
+    # Subtest: 다른 공간의 공유는 고치지도 지우지도 못한다 (링크로 읽기는 된다)
+    ok 1 - 다른 공간의 공유는 고치지도 지우지도 못한다 (링크로 읽기는 된다)
+      ---
+      duration_ms: 74.51834
+      type: 'test'
+      ...
+# [2026-12-17T07:59:41.999Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464b2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L229:24 for 'create' @ L229, false for 'create' @ L860, evaluation error at L231:24 for 'update' @ L231, false for 'update' @ L860, false for 'create' @ L229, false for 'create' @ L860
+# [2026-12-17T07:59:42.006Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464b3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L240:24 for 'create' @ L240, false for 'create' @ L860, evaluation error at L242:24 for 'update' @ L242, false for 'update' @ L860, false for 'create' @ L240, false for 'create' @ L860
+# [2026-12-17T07:59:42.014Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464b4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L229:24 for 'create' @ L229, false for 'create' @ L860, evaluation error at L231:24 for 'update' @ L231, false for 'update' @ L860, false for 'update' @ L231, false for 'update' @ L860
+    # Subtest: 남의 공간 이름으로 새 공유를 만들 수 없고, 내 공유를 남의 공간으로 옮길 수도 없다
+    ok 2 - 남의 공간 이름으로 새 공유를 만들 수 없고, 내 공유를 남의 공간으로 옮길 수도 없다
+      ---
+      duration_ms: 75.569838
+      type: 'test'
+      ...
+    # Subtest: 우리 공간 공유는 지금처럼 만들고 고치고 지운다 (spaceId가 없는 옛 공유도 우리 것)
+    ok 3 - 우리 공간 공유는 지금처럼 만들고 고치고 지운다 (spaceId가 없는 옛 공유도 우리 것)
+      ---
+      duration_ms: 83.943962
+      type: 'test'
+      ...
+    1..3
+ok 9 - 여러 공간 1걸음: 링크 공유는 자기 공간 것만
+  ---
+  duration_ms: 234.267584
+  type: 'suite'
+  ...
+# Subtest: 여러 공간 1걸음: 가게 번호(ref)와 리뷰 쓴 사람(reviewBy)
+    # Subtest: 카카오·네이버 가게 번호를 남길 수 있다
+    ok 1 - 카카오·네이버 가게 번호를 남길 수 있다
+      ---
+      duration_ms: 65.122782
+      type: 'test'
+      ...
+# [2026-12-17T07:59:42.218Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464bb error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L724, false for 'create' @ L860, false for 'update' @ L724, false for 'update' @ L860
+# [2026-12-17T07:59:42.225Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464bc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L724, false for 'create' @ L860, false for 'update' @ L724, false for 'update' @ L860
+# [2026-12-17T07:59:42.231Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464bd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L724, false for 'create' @ L860, false for 'update' @ L724, false for 'update' @ L860
+# [2026-12-17T07:59:42.236Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464be error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L724, false for 'create' @ L860, false for 'update' @ L724, false for 'update' @ L860
+    # Subtest: 가게 번호 모양이 틀리면 막는다
+    ok 2 - 가게 번호 모양이 틀리면 막는다
+      ---
+      duration_ms: 73.104074
+      type: 'test'
+      ...
+# [2026-12-17T07:59:42.278Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464c0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L724, false for 'create' @ L860, false for 'update' @ L724, false for 'update' @ L860
+# [2026-12-17T07:59:42.284Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464c1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L724, false for 'create' @ L860, false for 'update' @ L724, false for 'update' @ L860
+    # Subtest: 리뷰 쓴 사람 칸은 이름→uid 묶음(10명까지)으로만
+    ok 3 - 리뷰 쓴 사람 칸은 이름→uid 묶음(10명까지)으로만
+      ---
+      duration_ms: 47.986791
+      type: 'test'
+      ...
+    1..3
+ok 10 - 여러 공간 1걸음: 가게 번호(ref)와 리뷰 쓴 사람(reviewBy)
+  ---
+  duration_ms: 186.455733
+  type: 'suite'
+  ...
+# Subtest: 여러 공간 2걸음: 구성원 문서 (옛 목록에서 새 문으로)
+    # Subtest: 옛 목록에 있는 사람이 우리 공간에 자기 구성원 문서를 만든다 (역할은 옛 관리자 목록대로)
+    ok 1 - 옛 목록에 있는 사람이 우리 공간에 자기 구성원 문서를 만든다 (역할은 옛 관리자 목록대로)
+      ---
+      duration_ms: 106.394408
+      type: 'test'
+      ...
+# [2026-12-17T07:59:42.431Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464c8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:42.444Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464c9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:42.459Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464ca error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+    # Subtest: 스스로 관리자가 될 수 없고, 관리자가 구성원인 척할 수도 없다
+    ok 2 - 스스로 관리자가 될 수 없고, 관리자가 구성원인 척할 수도 없다
+      ---
+      duration_ms: 68.173059
+      type: 'test'
+      ...
+# [2026-12-17T07:59:42.500Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464cc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:42.505Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464cd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:42.511Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464ce error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:42.517Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464cf error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:42.523Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464d0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:42.528Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464d1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:42.533Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464d2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:42.538Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464d3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:42.543Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464d4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+    # Subtest: 남의 문서, 남의 메일, 정해지지 않은 칸은 막는다
+    ok 3 - 남의 문서, 남의 메일, 정해지지 않은 칸은 막는다
+      ---
+      duration_ms: 83.699367
+      type: 'test'
+      ...
+# [2026-12-17T07:59:42.585Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464d6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+# [2026-12-17T07:59:42.599Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464d7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+    # Subtest: 옛 목록에 없는 사람·메일 인증 안 한 사람은 우리 공간 구성원 문서를 만들지 못하고 목록도 못 본다
+    ok 4 - 옛 목록에 없는 사람·메일 인증 안 한 사람은 우리 공간 구성원 문서를 만들지 못하고 목록도 못 본다
+      ---
+      duration_ms: 85.560234
+      type: 'test'
+      ...
+# [2026-12-17T07:59:42.674Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464db error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+# [2026-12-17T07:59:42.689Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464dc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+# [2026-12-17T07:59:42.704Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464dd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+    # Subtest: 옛 목록 사람도 우리 공간이 아닌 곳에는 구성원 문서를 만들지 못한다
+    ok 5 - 옛 목록 사람도 우리 공간이 아닌 곳에는 구성원 문서를 만들지 못한다
+      ---
+      duration_ms: 75.270824
+      type: 'test'
+      ...
+# [2026-12-17T07:59:42.857Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464e3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'update' @ L704, false for 'update' @ L860
+    # Subtest: 옛 문이 열려 있는 동안: 목록에서 뺀 사람은 구성원 문서가 남아 있어도 바로 못 들어온다
+    ok 6 - 옛 문이 열려 있는 동안: 목록에서 뺀 사람은 구성원 문서가 남아 있어도 바로 못 들어온다
+      ---
+      duration_ms: 152.777907
+      type: 'test'
+      ...
+# [2026-12-17T07:59:42.932Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464e7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L708:26 for 'delete' @ L708, false for 'delete' @ L860, false for 'delete' @ L708, false for 'delete' @ L860
+# [2026-12-17T07:59:42.949Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464e8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L708:26 for 'delete' @ L708, false for 'delete' @ L860, false for 'delete' @ L708, false for 'delete' @ L860
+    # Subtest: 자기 문서는 스스로 지우고, 관리자는 남의 것도 지운다. 구성원은 남의 것을 못 지운다
+    ok 7 - 자기 문서는 스스로 지우고, 관리자는 남의 것도 지운다. 구성원은 남의 것을 못 지운다
+      ---
+      duration_ms: 117.568376
+      type: 'test'
+      ...
+    1..7
+ok 11 - 여러 공간 2걸음: 구성원 문서 (옛 목록에서 새 문으로)
+  ---
+  duration_ms: 689.826694
+  type: 'suite'
+  ...
+# Subtest: 여러 공간 2걸음: 공간 가르기 (다른 공간 sp2에 캐롤이 관리자, 데이브는 아무 데도 없음)
+    # Subtest: 캐롤은 자기 공간(sp2)의 열두 모음을 읽고, 여행을 만들고 지운다
+    ok 1 - 캐롤은 자기 공간(sp2)의 열두 모음을 읽고, 여행을 만들고 지운다
+      ---
+      duration_ms: 153.328279
+      type: 'test'
+      ...
+# [2026-12-17T07:59:43.228Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464f2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L719:26 for 'delete' @ L719, false for 'delete' @ L860, false for 'delete' @ L719, false for 'delete' @ L860
+# [2026-12-17T07:59:43.244Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464f3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L725:26 for 'delete' @ L725, false for 'delete' @ L860, false for 'delete' @ L725, false for 'delete' @ L860
+# [2026-12-17T07:59:43.261Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464f4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L732:26 for 'delete' @ L732, false for 'delete' @ L860, false for 'delete' @ L732, false for 'delete' @ L860
+# [2026-12-17T07:59:43.276Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464f5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L738:26 for 'delete' @ L738, false for 'delete' @ L860, false for 'delete' @ L738, false for 'delete' @ L860
+# [2026-12-17T07:59:43.292Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464f6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L761:26 for 'delete' @ L761, false for 'delete' @ L860, false for 'delete' @ L761, false for 'delete' @ L860
+# [2026-12-17T07:59:43.310Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464f7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L767:26 for 'delete' @ L767, false for 'delete' @ L860, false for 'delete' @ L767, false for 'delete' @ L860
+# [2026-12-17T07:59:43.326Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464f8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L776:26 for 'delete' @ L776, false for 'delete' @ L860, false for 'delete' @ L776, false for 'delete' @ L860
+# [2026-12-17T07:59:43.339Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464f9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L784:26 for 'delete' @ L784, false for 'delete' @ L860, false for 'delete' @ L784, false for 'delete' @ L860
+# [2026-12-17T07:59:43.353Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464fa error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L789, false for 'delete' @ L860
+# [2026-12-17T07:59:43.369Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464fb error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L820:26 for 'delete' @ L820, false for 'delete' @ L860, false for 'delete' @ L820, false for 'delete' @ L860
+# [2026-12-17T07:59:43.383Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464fc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L838, false for 'delete' @ L860
+# [2026-12-17T07:59:43.398Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464fd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L854, false for 'delete' @ L860
+# [2026-12-17T07:59:43.404Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464fe error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L718:34 for 'create' @ L718, false for 'create' @ L860, evaluation error at L718:34 for 'update' @ L718, false for 'update' @ L860, false for 'create' @ L718, false for 'create' @ L860
+# [2026-12-17T07:59:43.415Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219464ff error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+# [2026-12-17T07:59:43.421Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946500 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L229:24 for 'create' @ L229, false for 'create' @ L860, evaluation error at L231:24 for 'update' @ L231, false for 'update' @ L860, false for 'update' @ L231, false for 'update' @ L860
+# [2026-12-17T07:59:43.428Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946501 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L229:24 for 'create' @ L229, false for 'create' @ L860, evaluation error at L231:24 for 'update' @ L231, false for 'update' @ L860, false for 'update' @ L231, false for 'update' @ L860
+# [2026-12-17T07:59:43.432Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946502 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L233:24 for 'delete' @ L233, false for 'delete' @ L860, false for 'delete' @ L233, false for 'delete' @ L860
+    # Subtest: 캐롤은 우리 공간(main)의 열두 모음을 하나도 읽지도, 지우지도, 쓰지도 못한다
+    ok 2 - 캐롤은 우리 공간(main)의 열두 모음을 하나도 읽지도, 지우지도, 쓰지도 못한다
+      ---
+      duration_ms: 304.648402
+      type: 'test'
+      ...
+# [2026-12-17T07:59:43.537Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946506 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L719:26 for 'delete' @ L719, false for 'delete' @ L860, false for 'delete' @ L719, false for 'delete' @ L860
+# [2026-12-17T07:59:43.549Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946507 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L725:26 for 'delete' @ L725, false for 'delete' @ L860, false for 'delete' @ L725, false for 'delete' @ L860
+# [2026-12-17T07:59:43.561Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946508 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L732:26 for 'delete' @ L732, false for 'delete' @ L860, false for 'delete' @ L732, false for 'delete' @ L860
+# [2026-12-17T07:59:43.573Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946509 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L738:26 for 'delete' @ L738, false for 'delete' @ L860, false for 'delete' @ L738, false for 'delete' @ L860
+# [2026-12-17T07:59:43.594Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194650a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L761:26 for 'delete' @ L761, false for 'delete' @ L860, false for 'delete' @ L761, false for 'delete' @ L860
+# [2026-12-17T07:59:43.609Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194650b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L767:26 for 'delete' @ L767, false for 'delete' @ L860, false for 'delete' @ L767, false for 'delete' @ L860
+# [2026-12-17T07:59:43.621Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194650c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L776:26 for 'delete' @ L776, false for 'delete' @ L860, false for 'delete' @ L776, false for 'delete' @ L860
+# [2026-12-17T07:59:43.634Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194650d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L784:26 for 'delete' @ L784, false for 'delete' @ L860, false for 'delete' @ L784, false for 'delete' @ L860
+# [2026-12-17T07:59:43.645Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194650e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L789, false for 'delete' @ L860
+# [2026-12-17T07:59:43.656Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194650f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L820:26 for 'delete' @ L820, false for 'delete' @ L860, false for 'delete' @ L820, false for 'delete' @ L860
+# [2026-12-17T07:59:43.670Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946510 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L838, false for 'delete' @ L860
+# [2026-12-17T07:59:43.682Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946511 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L854, false for 'delete' @ L860
+# [2026-12-17T07:59:43.688Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946512 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L718:34 for 'create' @ L718, false for 'create' @ L860, evaluation error at L718:34 for 'update' @ L718, false for 'update' @ L860, false for 'create' @ L718, false for 'create' @ L860
+# [2026-12-17T07:59:43.693Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946513 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L685:24 for 'create' @ L685, false for 'create' @ L860, evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'update' @ L679, false for 'update' @ L860
+# [2026-12-17T07:59:43.707Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946514 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L708:26 for 'delete' @ L708, false for 'delete' @ L860, false for 'delete' @ L708, false for 'delete' @ L860
+# [2026-12-17T07:59:43.712Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946515 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L229:24 for 'create' @ L229, false for 'create' @ L860, evaluation error at L231:24 for 'update' @ L231, false for 'update' @ L860, false for 'update' @ L231, false for 'update' @ L860
+# [2026-12-17T07:59:43.716Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946516 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L233:24 for 'delete' @ L233, false for 'delete' @ L860, false for 'delete' @ L233, false for 'delete' @ L860
+# [2026-12-17T07:59:43.750Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946518 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L719:26 for 'delete' @ L719, false for 'delete' @ L860, false for 'delete' @ L719, false for 'delete' @ L860
+# [2026-12-17T07:59:43.764Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946519 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L725:26 for 'delete' @ L725, false for 'delete' @ L860, false for 'delete' @ L725, false for 'delete' @ L860
+# [2026-12-17T07:59:43.780Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194651a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L732:26 for 'delete' @ L732, false for 'delete' @ L860, false for 'delete' @ L732, false for 'delete' @ L860
+# [2026-12-17T07:59:43.793Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194651b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L738:26 for 'delete' @ L738, false for 'delete' @ L860, false for 'delete' @ L738, false for 'delete' @ L860
+# [2026-12-17T07:59:43.806Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194651c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L761:26 for 'delete' @ L761, false for 'delete' @ L860, false for 'delete' @ L761, false for 'delete' @ L860
+# [2026-12-17T07:59:43.819Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194651d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L767:26 for 'delete' @ L767, false for 'delete' @ L860, false for 'delete' @ L767, false for 'delete' @ L860
+# [2026-12-17T07:59:43.832Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194651e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L776:26 for 'delete' @ L776, false for 'delete' @ L860, false for 'delete' @ L776, false for 'delete' @ L860
+# [2026-12-17T07:59:43.847Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194651f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L784:26 for 'delete' @ L784, false for 'delete' @ L860, false for 'delete' @ L784, false for 'delete' @ L860
+# [2026-12-17T07:59:43.861Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946520 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L789, false for 'delete' @ L860
+# [2026-12-17T07:59:43.879Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946521 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L820:26 for 'delete' @ L820, false for 'delete' @ L860, false for 'delete' @ L820, false for 'delete' @ L860
+# [2026-12-17T07:59:43.893Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946522 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L838, false for 'delete' @ L860
+# [2026-12-17T07:59:43.906Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946523 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L854, false for 'delete' @ L860
+# [2026-12-17T07:59:43.912Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946524 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L718:34 for 'create' @ L718, false for 'create' @ L860, evaluation error at L718:34 for 'update' @ L718, false for 'update' @ L860, false for 'create' @ L718, false for 'create' @ L860
+# [2026-12-17T07:59:43.917Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946525 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L685:24 for 'create' @ L685, false for 'create' @ L860, evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'update' @ L679, false for 'update' @ L860
+# [2026-12-17T07:59:43.926Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946526 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L708:26 for 'delete' @ L708, false for 'delete' @ L860, false for 'delete' @ L708, false for 'delete' @ L860
+# [2026-12-17T07:59:43.931Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946527 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L229:24 for 'create' @ L229, false for 'create' @ L860, evaluation error at L231:24 for 'update' @ L231, false for 'update' @ L860, false for 'update' @ L231, false for 'update' @ L860
+# [2026-12-17T07:59:43.935Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946528 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L233:24 for 'delete' @ L233, false for 'delete' @ L860, false for 'delete' @ L233, false for 'delete' @ L860
+    # Subtest: 우리(보라·주인)도 캐롤 공간의 열두 모음을 하나도 읽지도, 지우지도, 쓰지도 못한다. 마을 주인도 마찬가지
+    ok 3 - 우리(보라·주인)도 캐롤 공간의 열두 모음을 하나도 읽지도, 지우지도, 쓰지도 못한다. 마을 주인도 마찬가지
+      ---
+      duration_ms: 503.058505
+      type: 'test'
+      ...
+    # Subtest: 아무 공간에도 없는 사람(데이브)·메일 인증 안 한 캐롤은 어느 공간도 못 읽는다
+    ok 4 - 아무 공간에도 없는 사람(데이브)·메일 인증 안 한 캐롤은 어느 공간도 못 읽는다
+      ---
+      duration_ms: 233.785017
+      type: 'test'
+      ...
+# [2026-12-17T07:59:44.249Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194652f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+# [2026-12-17T07:59:44.264Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946530 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:44.275Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946531 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L708:26 for 'delete' @ L708, false for 'delete' @ L860, false for 'delete' @ L708, false for 'delete' @ L860
+    # Subtest: 초대장 없이는 다른 공간의 구성원 문서를 만들지 못한다. 관리자도 남의 문서를 대신 만들지 못한다
+    ok 5 - 초대장 없이는 다른 공간의 구성원 문서를 만들지 못한다. 관리자도 남의 문서를 대신 만들지 못한다
+      ---
+      duration_ms: 105.484891
+      type: 'test'
+      ...
+    1..5
+ok 12 - 여러 공간 2걸음: 공간 가르기 (다른 공간 sp2에 캐롤이 관리자, 데이브는 아무 데도 없음)
+  ---
+  duration_ms: 1300.632452
+  type: 'suite'
+  ...
+# Subtest: 여러 공간 2걸음: 별명 문서 (profiles)
+    # Subtest: 자기 별명 문서를 만들고 고치고 읽는다 (자기가 든 공간만 가리킨다)
+    ok 1 - 자기 별명 문서를 만들고 고치고 읽는다 (자기가 든 공간만 가리킨다)
+      ---
+      duration_ms: 87.642531
+      type: 'test'
+      ...
+# [2026-12-17T07:59:44.414Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194653a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L346:32 for 'create' @ L346, false for 'create' @ L860, evaluation error at L346:32 for 'update' @ L346, false for 'update' @ L860, false for 'create' @ L346, false for 'create' @ L860
+# [2026-12-17T07:59:44.426Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194653b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L346:32 for 'create' @ L346, false for 'create' @ L860, evaluation error at L346:32 for 'update' @ L346, false for 'update' @ L860, false for 'create' @ L346, false for 'create' @ L860
+# [2026-12-17T07:59:44.441Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194653c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L346:32 for 'create' @ L346, false for 'create' @ L860, evaluation error at L346:32 for 'update' @ L346, false for 'update' @ L860, false for 'create' @ L346, false for 'create' @ L860
+# [2026-12-17T07:59:44.453Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194653d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L346:32 for 'create' @ L346, false for 'create' @ L860, evaluation error at L346:32 for 'update' @ L346, false for 'update' @ L860, false for 'create' @ L346, false for 'create' @ L860
+    # Subtest: 들지 않은 공간은 가리키지 못한다
+    ok 2 - 들지 않은 공간은 가리키지 못한다
+      ---
+      duration_ms: 90.734902
+      type: 'test'
+      ...
+# [2026-12-17T07:59:44.499Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946540 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L346, false for 'create' @ L860, false for 'update' @ L346, false for 'update' @ L860
+# [2026-12-17T07:59:44.502Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946541 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L346, false for 'create' @ L860, false for 'update' @ L346, false for 'update' @ L860
+# [2026-12-17T07:59:44.507Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946542 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L346, false for 'create' @ L860, false for 'update' @ L346, false for 'update' @ L860
+# [2026-12-17T07:59:44.512Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946543 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L346, false for 'create' @ L860, false for 'update' @ L346, false for 'update' @ L860
+# [2026-12-17T07:59:44.516Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946544 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L346, false for 'create' @ L860, false for 'update' @ L346, false for 'update' @ L860
+    # Subtest: 메일·그 밖의 칸은 넣지 못하고, 별명은 1~10자
+    ok 3 - 메일·그 밖의 칸은 넣지 못하고, 별명은 1~10자
+      ---
+      duration_ms: 62.626329
+      type: 'test'
+      ...
+# [2026-12-17T07:59:44.577Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946548 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L346, false for 'create' @ L860, false for 'update' @ L346, false for 'update' @ L860
+# [2026-12-17T07:59:44.588Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946549 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L354, false for 'delete' @ L860
+    # Subtest: 남의 별명 문서는 읽지도 쓰지도 못하고, 목록으로도 못 본다
+    ok 4 - 남의 별명 문서는 읽지도 쓰지도 못하고, 목록으로도 못 본다
+      ---
+      duration_ms: 96.290099
+      type: 'test'
+      ...
+    1..4
+ok 13 - 여러 공간 2걸음: 별명 문서 (profiles)
+  ---
+  duration_ms: 337.545799
+  type: 'suite'
+  ...
+# [2026-12-17T07:59:44.685Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194654f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+# [2026-12-17T07:59:44.697Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946550 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+# [2026-12-17T07:59:44.709Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946551 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+# [2026-12-17T07:59:44.723Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946552 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L317:24 for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+# [2026-12-17T07:59:44.735Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946553 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L317:24 for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+# [2026-12-17T07:59:44.749Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946554 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+# [2026-12-17T07:59:44.762Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946555 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+# [2026-12-17T07:59:44.775Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946556 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+# [2026-12-17T07:59:44.791Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946557 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+# [2026-12-17T07:59:44.804Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946558 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+# [2026-12-17T07:59:44.817Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946559 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+# [2026-12-17T07:59:44.830Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194655a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+# [2026-12-17T07:59:44.843Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194655b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+# Subtest: 여러 공간 3걸음: 초대장과 새 공간
+    # Subtest: 새 공간 초대장은 마을 주인만 만든다 (아직 없는 공간, 관리자 자리, 8일 안)
+    ok 1 - 새 공간 초대장은 마을 주인만 만든다 (아직 없는 공간, 관리자 자리, 8일 안)
+      ---
+      duration_ms: 230.440544
+      type: 'test'
+      ...
+# [2026-12-17T07:59:44.914Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194655f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L317:24 for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+# [2026-12-17T07:59:44.927Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946560 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+# [2026-12-17T07:59:44.939Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946561 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L317:24 for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+# [2026-12-17T07:59:44.952Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946562 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L317:24 for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+    # Subtest: 있는 공간에 들이는 초대장은 그 공간 관리자만 만든다 (구성원 자리만)
+    ok 2 - 있는 공간에 들이는 초대장은 그 공간 관리자만 만든다 (구성원 자리만)
+      ---
+      duration_ms: 108.852495
+      type: 'test'
+      ...
+# [2026-12-17T07:59:45.135Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194656f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L332:24 for 'delete' @ L332, false for 'delete' @ L860, false for 'delete' @ L332, false for 'delete' @ L860
+# [2026-12-17T07:59:45.147Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946570 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L332:24 for 'delete' @ L332, false for 'delete' @ L860, false for 'delete' @ L332, false for 'delete' @ L860
+    # Subtest: 초대장은 코드를 아는 로그인한 사람이 하나씩 읽는다. 목록은 만든 사람이 자기 것만
+    ok 3 - 초대장은 코드를 아는 로그인한 사람이 하나씩 읽는다. 목록은 만든 사람이 자기 것만
+      ---
+      duration_ms: 217.233613
+      type: 'test'
+      ...
+    # Subtest: 새 공간 열기: 초대장 표시 + 내 구성원 문서(관리자) + 공간 문서를 한 묶음으로. 그 뒤 그 공간을 쓰고, 주인은 들여다보지 못한다
+    ok 4 - 새 공간 열기: 초대장 표시 + 내 구성원 문서(관리자) + 공간 문서를 한 묶음으로. 그 뒤 그 공간을 쓰고, 주인은 들여다보지 못한다
+      ---
+      duration_ms: 155.263498
+      type: 'test'
+      ...
+# [2026-12-17T07:59:45.386Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194657d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, evaluation error at L685:24 for 'create' @ L685, false for 'create' @ L860, evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'create' @ L685, false for 'create' @ L860, Property usedBy is undefined on object. for 'create' @ L702, false for 'create' @ L860
+# [2026-12-17T07:59:45.391Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194657e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'update' @ L325, false for 'update' @ L860
+# [2026-12-17T07:59:45.398Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194657f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+# [2026-12-17T07:59:45.406Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946580 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, evaluation error at L685:24 for 'create' @ L685, false for 'create' @ L860, evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L685, false for 'create' @ L860
+# [2026-12-17T07:59:45.412Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946581 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, evaluation error at L685:24 for 'create' @ L685, false for 'create' @ L860, evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'update' @ L325, false for 'update' @ L860
+# [2026-12-17T07:59:45.416Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946582 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'update' @ L325, false for 'update' @ L860
+# [2026-12-17T07:59:45.421Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946583 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:45.425Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946584 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:45.429Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946585 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L685:24 for 'create' @ L685, false for 'create' @ L860, evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'create' @ L685, false for 'create' @ L860
+# [2026-12-17T07:59:45.435Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946586 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L685:24 for 'create' @ L685, false for 'create' @ L860, evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'create' @ L685, false for 'create' @ L860
+# [2026-12-17T07:59:45.441Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946587 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, evaluation error at L685:24 for 'create' @ L685, false for 'create' @ L860, evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'create' @ L685, false for 'create' @ L860, Null value error. for 'update' @ L325, false for 'update' @ L860
+# [2026-12-17T07:59:45.450Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946588 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, evaluation error at L685:24 for 'create' @ L685, false for 'create' @ L860, evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, Null value error. for 'update' @ L325, false for 'update' @ L860
+    # Subtest: 새 공간 열기의 빈틈: 하나라도 빠지거나 어긋나면 통째로 막힌다
+    ok 5 - 새 공간 열기의 빈틈: 하나라도 빠지거나 어긋나면 통째로 막힌다
+      ---
+      duration_ms: 130.459582
+      type: 'test'
+      ...
+# [2026-12-17T07:59:45.535Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194658d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+# [2026-12-17T07:59:45.551Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194658e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, evaluation error at L685:24 for 'create' @ L685, false for 'create' @ L860, evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+# [2026-12-17T07:59:45.565Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194658f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+# [2026-12-17T07:59:45.580Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946590 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, evaluation error at L685:24 for 'create' @ L685, false for 'create' @ L860, evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+# [2026-12-17T07:59:45.592Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946591 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L317:24 for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+    # Subtest: 한 초대장은 한 번만, 한 공간의 첫 관리자는 한 사람만
+    ok 6 - 한 초대장은 한 번만, 한 공간의 첫 관리자는 한 사람만
+      ---
+      duration_ms: 137.270526
+      type: 'test'
+      ...
+# [2026-12-17T07:59:45.645Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946594 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+# [2026-12-17T07:59:45.658Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946595 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, Property usedBy is undefined on object. for 'create' @ L702, false for 'create' @ L860
+# [2026-12-17T07:59:45.672Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946596 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'update' @ L325, false for 'update' @ L860
+# [2026-12-17T07:59:45.686Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946597 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'update' @ L325, false for 'update' @ L860
+# [2026-12-17T07:59:45.753Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194659c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L317:24 for 'create' @ L317, false for 'create' @ L860, evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L317, false for 'create' @ L860
+    # Subtest: 있는 공간에 들어오기: 초대장 표시 + 내 구성원 문서(구성원)를 한 묶음으로
+    ok 7 - 있는 공간에 들어오기: 초대장 표시 + 내 구성원 문서(구성원)를 한 묶음으로
+      ---
+      duration_ms: 160.486834
+      type: 'test'
+      ...
+# [2026-12-17T07:59:45.842Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465a2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'update' @ L325, false for 'update' @ L860
+# [2026-12-17T07:59:45.854Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465a3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+# [2026-12-17T07:59:45.867Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465a4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+    # Subtest: 내보낸 사람은 바로 못 들어오고, 쓴 초대장으로 다시 들어오지도 못한다
+    ok 8 - 내보낸 사람은 바로 못 들어오고, 쓴 초대장으로 다시 들어오지도 못한다
+      ---
+      duration_ms: 114.489672
+      type: 'test'
+      ...
+# [2026-12-17T07:59:45.934Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465a8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:45.946Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465a9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:45.958Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465aa error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:45.969Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465ab error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:45.982Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465ac error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:45.993Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465ad error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:46.005Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465ae error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:46.017Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465af error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:46.040Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465b1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L708:26 for 'delete' @ L708, false for 'delete' @ L860, false for 'delete' @ L708, false for 'delete' @ L860
+# [2026-12-17T07:59:46.052Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465b2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L708:26 for 'delete' @ L708, false for 'delete' @ L860, false for 'delete' @ L708, false for 'delete' @ L860
+# [2026-12-17T07:59:46.064Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465b3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L708:26 for 'delete' @ L708, false for 'delete' @ L860, false for 'delete' @ L708, false for 'delete' @ L860
+    # Subtest: 구성원 문서: 자기 이름·관계만 고친다. 역할은 못 바꾼다. 구성원은 스스로 나가고, 관리자는 남을 내보내되 자기는 못 나간다
+    ok 9 - 구성원 문서: 자기 이름·관계만 고친다. 역할은 못 바꾼다. 구성원은 스스로 나가고, 관리자는 남을 내보내되 자기는 못 나간다
+      ---
+      duration_ms: 219.1497
+      type: 'test'
+      ...
+# [2026-12-17T07:59:46.148Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465b8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L181:24 for 'update' @ L181, false for 'update' @ L860, false for 'update' @ L181, false for 'update' @ L860
+# [2026-12-17T07:59:46.157Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465b9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L181:24 for 'update' @ L181, false for 'update' @ L860, false for 'update' @ L181, false for 'update' @ L860
+# [2026-12-17T07:59:46.161Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465ba error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+# [2026-12-17T07:59:46.165Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465bb error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+    # Subtest: 공간 초대장으로는 우리 공간(main)에 들어올 수 없다
+    ok 10 - 공간 초대장으로는 우리 공간(main)에 들어올 수 없다
+      ---
+      duration_ms: 82.979279
+      type: 'test'
+      ...
+# [2026-12-17T07:59:46.239Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465c0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L217:24 for 'create' @ L217, false for 'create' @ L860, false for 'update' @ L222, false for 'update' @ L860, false for 'create' @ L217, false for 'create' @ L860
+# [2026-12-17T07:59:46.298Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465c4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L213:23 for 'create' @ L213, false for 'create' @ L860, evaluation error at L213:23 for 'update' @ L213, false for 'update' @ L860, false for 'update' @ L213, false for 'update' @ L860
+    # Subtest: 어느 공간이든 든 사람은 앱 스위치를 읽고 문제 신고를 남긴다. 아무 데도 없는 사람은 못 한다
+    ok 11 - 어느 공간이든 든 사람은 앱 스위치를 읽고 문제 신고를 남긴다. 아무 데도 없는 사람은 못 한다
+      ---
+      duration_ms: 163.082928
+      type: 'test'
+      ...
+    1..11
+ok 14 - 여러 공간 3걸음: 초대장과 새 공간
+  ---
+  duration_ms: 1720.308148
+  type: 'suite'
+  ...
+# [2026-12-17T07:59:46.472Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465cc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L718:34 for 'create' @ L718, false for 'create' @ L860, evaluation error at L718:34 for 'update' @ L718, false for 'update' @ L860, false for 'create' @ L718, false for 'create' @ L860
+# [2026-12-17T07:59:46.481Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465cd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L229:24 for 'create' @ L229, false for 'create' @ L860, evaluation error at L231:24 for 'update' @ L231, false for 'update' @ L860, false for 'update' @ L231, false for 'update' @ L860
+# [2026-12-17T07:59:46.486Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465ce error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L346:32 for 'create' @ L346, false for 'create' @ L860, evaluation error at L346:32 for 'update' @ L346, false for 'update' @ L860, false for 'create' @ L346, false for 'create' @ L860
+# Subtest: 여러 공간 4걸음: 우리 공간의 문 = 옛 목록 + 구성원 문서
+    # Subtest: 목록에 있어도 구성원 문서가 없으면 우리 공간의 열두 모음을 읽지도 쓰지도 못한다
+    ok 1 - 목록에 있어도 구성원 문서가 없으면 우리 공간의 열두 모음을 읽지도 쓰지도 못한다
+      ---
+      duration_ms: 153.085017
+      type: 'test'
+      ...
+    # Subtest: 스스로 들어오기: 목록에 있는 사람은 자기 구성원 문서(와 별명 문서)를 한 묶음으로 만들고 바로 읽는다
+    ok 2 - 스스로 들어오기: 목록에 있는 사람은 자기 구성원 문서(와 별명 문서)를 한 묶음으로 만들고 바로 읽는다
+      ---
+      duration_ms: 172.004617
+      type: 'test'
+      ...
+    # Subtest: 문서가 없어도 되는 일: 옛 목록 읽기(앱이 내가 누구인지 알아야 한다), 앱 스위치 읽기, 문제 신고
+    ok 3 - 문서가 없어도 되는 일: 옛 목록 읽기(앱이 내가 누구인지 알아야 한다), 앱 스위치 읽기, 문제 신고
+      ---
+      duration_ms: 82.979331
+      type: 'test'
+      ...
+# [2026-12-17T07:59:46.870Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465e2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'update' @ L704, false for 'update' @ L860
+# [2026-12-17T07:59:46.886Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465e4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+    # Subtest: 목록에서 빼면 구성원 문서가 남아 있어도 바로 못 들어오고, 문서를 다시 만들지도 못한다 (옛 버전 앱으로 빼도 안전)
+    ok 4 - 목록에서 빼면 구성원 문서가 남아 있어도 바로 못 들어오고, 문서를 다시 만들지도 못한다 (옛 버전 앱으로 빼도 안전)
+      ---
+      duration_ms: 145.014357
+      type: 'test'
+      ...
+# [2026-12-17T07:59:47.001Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465ea error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L718:34 for 'create' @ L718, false for 'create' @ L860, evaluation error at L718:34 for 'update' @ L718, false for 'update' @ L860, false for 'create' @ L718, false for 'create' @ L860
+# [2026-12-17T07:59:47.054Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465ec error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L718:34 for 'create' @ L718, false for 'create' @ L860, evaluation error at L718:34 for 'update' @ L718, false for 'update' @ L860, false for 'create' @ L718, false for 'create' @ L860
+# [2026-12-17T07:59:47.066Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465ed error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L346:32 for 'create' @ L346, false for 'create' @ L860, evaluation error at L346:32 for 'update' @ L346, false for 'update' @ L860, false for 'create' @ L346, false for 'create' @ L860
+    # Subtest: 구성원 문서만 있고 목록에 없는 사람은 못 들어온다 (어떻게 생긴 문서든)
+    ok 5 - 구성원 문서만 있고 목록에 없는 사람은 못 들어온다 (어떻게 생긴 문서든)
+      ---
+      duration_ms: 179.822079
+      type: 'test'
+      ...
+    # Subtest: 메일 인증을 안 한 계정은 문서가 있어도 못 들어온다
+    ok 6 - 메일 인증을 안 한 계정은 문서가 있어도 못 들어온다
+      ---
+      duration_ms: 78.88173
+      type: 'test'
+      ...
+# [2026-12-17T07:59:47.203Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465f5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L708:26 for 'delete' @ L708, false for 'delete' @ L860, false for 'delete' @ L708, false for 'delete' @ L860
+    # Subtest: 관리자가 뺄 때: 목록에서 빼고 그 사람의 구성원 문서도 지운다. 구성원은 남의 문서를 못 지운다
+    ok 7 - 관리자가 뺄 때: 목록에서 빼고 그 사람의 구성원 문서도 지운다. 구성원은 남의 문서를 못 지운다
+      ---
+      duration_ms: 84.84263
+      type: 'test'
+      ...
+# [2026-12-17T07:59:47.303Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465fb error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L702:26 for 'create' @ L702, false for 'create' @ L860, evaluation error at L704:26 for 'update' @ L704, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860
+# [2026-12-17T07:59:47.309Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219465fc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L325:24 for 'update' @ L325, false for 'update' @ L860, false for 'create' @ L702, false for 'create' @ L860, false for 'update' @ L704, false for 'update' @ L860
+    # Subtest: 다른 공간 사람은 우리 공간에 자기 구성원 문서를 만들지 못한다 (공간 초대장으로도)
+    ok 8 - 다른 공간 사람은 우리 공간에 자기 구성원 문서를 만들지 못한다 (공간 초대장으로도)
+      ---
+      duration_ms: 83.985309
+      type: 'test'
+      ...
+    1..8
+ok 15 - 여러 공간 4걸음: 우리 공간의 문 = 옛 목록 + 구성원 문서
+  ---
+  duration_ms: 981.034461
+  type: 'suite'
+  ...
+# Subtest: 5걸음: 모임 (circles)
+    # Subtest: 모임 만들기: 자기 공간이 있는 사람이 모임 문서 + 내 방장 문서를 한 묶음으로
+    ok 1 - 모임 만들기: 자기 공간이 있는 사람이 모임 문서 + 내 방장 문서를 한 묶음으로
+      ---
+      duration_ms: 96.03145
+      type: 'test'
+      ...
+# [2026-12-17T07:59:47.473Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946606 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L417:24 for 'create' @ L417, false for 'create' @ L860, evaluation error at L424:24 for 'update' @ L424, false for 'update' @ L860, evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'create' @ L430, false for 'create' @ L860, false for 'create' @ L417, false for 'create' @ L860
+# [2026-12-17T07:59:47.487Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946607 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L417:24 for 'create' @ L417, false for 'create' @ L860, evaluation error at L424:24 for 'update' @ L424, false for 'update' @ L860, evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'create' @ L430, false for 'create' @ L860, false for 'create' @ L417, false for 'create' @ L860
+# [2026-12-17T07:59:47.500Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946608 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L417:24 for 'create' @ L417, false for 'create' @ L860, evaluation error at L424:24 for 'update' @ L424, false for 'update' @ L860, false for 'create' @ L417, false for 'create' @ L860
+# [2026-12-17T07:59:47.512Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946609 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'create' @ L430, false for 'create' @ L860
+# [2026-12-17T07:59:47.526Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194660a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L417:24 for 'create' @ L417, false for 'create' @ L860, evaluation error at L424:24 for 'update' @ L424, false for 'update' @ L860, false for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'create' @ L430, false for 'create' @ L860
+# [2026-12-17T07:59:47.539Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194660b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L417, false for 'create' @ L860, evaluation error at L424:24 for 'update' @ L424, false for 'update' @ L860, evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'create' @ L430, false for 'create' @ L860
+# [2026-12-17T07:59:47.553Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194660c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L417, false for 'create' @ L860, evaluation error at L424:24 for 'update' @ L424, false for 'update' @ L860, evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'create' @ L430, false for 'create' @ L860, false for 'create' @ L417, false for 'create' @ L860
+# [2026-12-17T07:59:47.565Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194660d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'create' @ L430, false for 'create' @ L860
+# [2026-12-17T07:59:47.579Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194660e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L417:24 for 'create' @ L417, false for 'create' @ L860, evaluation error at L424:24 for 'update' @ L424, false for 'update' @ L860, evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'update' @ L424, false for 'update' @ L860
+# [2026-12-17T07:59:47.591Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194660f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L417:24 for 'create' @ L417, false for 'create' @ L860, evaluation error at L424:24 for 'update' @ L424, false for 'update' @ L860, false for 'update' @ L424, false for 'update' @ L860
+# [2026-12-17T07:59:47.605Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946610 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L417, false for 'create' @ L860, false for 'update' @ L424, false for 'update' @ L860
+# [2026-12-17T07:59:47.617Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946611 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L417, false for 'create' @ L860, false for 'update' @ L424, false for 'update' @ L860
+# [2026-12-17T07:59:47.631Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946612 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L417, false for 'create' @ L860, false for 'update' @ L424, false for 'update' @ L860
+    # Subtest: 모임 만들기의 빈틈: 손님(공간 없음)·한쪽만·남의 이름·이미 있는 모임은 막힌다
+    ok 2 - 모임 만들기의 빈틈: 손님(공간 없음)·한쪽만·남의 이름·이미 있는 모임은 막힌다
+      ---
+      duration_ms: 220.961918
+      type: 'test'
+      ...
+    # Subtest: 읽기: 모임 사람만 (모임 문서·구성원·걸린 가게·사진). 밖의 사람은 주인이라도 못 본다
+    ok 3 - 읽기: 모임 사람만 (모임 문서·구성원·걸린 가게·사진). 밖의 사람은 주인이라도 못 본다
+      ---
+      duration_ms: 260.132644
+      type: 'test'
+      ...
+    # Subtest: 모임에 든다고 서로의 공간이 보이지는 않는다 (손님은 어느 공간도, 보라핀 사람들 것도 못 본다)
+    ok 4 - 모임에 든다고 서로의 공간이 보이지는 않는다 (손님은 어느 공간도, 보라핀 사람들 것도 못 본다)
+      ---
+      duration_ms: 128.489124
+      type: 'test'
+      ...
+# [2026-12-17T07:59:48.086Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194662a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L485:24 for 'create' @ L485, false for 'create' @ L860, evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, false for 'create' @ L485, false for 'create' @ L860
+# [2026-12-17T07:59:48.098Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194662b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L485:24 for 'create' @ L485, false for 'create' @ L860, evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, false for 'create' @ L485, false for 'create' @ L860
+# [2026-12-17T07:59:48.112Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194662c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L485:24 for 'create' @ L485, false for 'create' @ L860, evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, false for 'create' @ L485, false for 'create' @ L860
+# [2026-12-17T07:59:48.123Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194662d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L485, false for 'create' @ L860, evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, false for 'create' @ L485, false for 'create' @ L860
+# [2026-12-17T07:59:48.136Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194662e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L485, false for 'create' @ L860, evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, false for 'create' @ L485, false for 'create' @ L860
+# [2026-12-17T07:59:48.149Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194662f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L485, false for 'create' @ L860, evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, false for 'create' @ L485, false for 'create' @ L860
+# [2026-12-17T07:59:48.166Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946630 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L485:24 for 'create' @ L485, false for 'create' @ L860, evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, false for 'create' @ L485, false for 'create' @ L860
+# [2026-12-17T07:59:48.177Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946631 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L485, false for 'create' @ L860, evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, false for 'create' @ L485, false for 'create' @ L860
+# [2026-12-17T07:59:48.263Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946638 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L503:24 for 'delete' @ L503, false for 'delete' @ L860, false for 'delete' @ L503, false for 'delete' @ L860
+    # Subtest: 초대장: 방장만 만든다. 코드를 아는 로그인한 사람이 하나씩 읽고, 목록은 만든 사람만
+    ok 5 - 초대장: 방장만 만든다. 코드를 아는 로그인한 사람이 하나씩 읽고, 목록은 만든 사람만
+      ---
+      duration_ms: 253.601718
+      type: 'test'
+      ...
+# [2026-12-17T07:59:48.393Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946640 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L417:24 for 'create' @ L417, false for 'create' @ L860, evaluation error at L424:24 for 'update' @ L424, false for 'update' @ L860, evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'create' @ L430, false for 'create' @ L860, false for 'create' @ L417, false for 'create' @ L860
+# [2026-12-17T07:59:48.405Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946641 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'update' @ L496, false for 'update' @ L860
+    # Subtest: 들어오기: 초대장 표시 + 내 구성원 문서를 한 묶음으로. 공간 없는 사람도 손님으로 들어온다
+    ok 6 - 들어오기: 초대장 표시 + 내 구성원 문서를 한 묶음으로. 공간 없는 사람도 손님으로 들어온다
+      ---
+      duration_ms: 131.985048
+      type: 'test'
+      ...
+# [2026-12-17T07:59:48.460Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946644 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, Property usedBy is undefined on object. for 'create' @ L430, false for 'create' @ L860
+# [2026-12-17T07:59:48.472Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946645 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, false for 'update' @ L496, false for 'update' @ L860
+# [2026-12-17T07:59:48.485Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946646 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'update' @ L496, false for 'update' @ L860
+# [2026-12-17T07:59:48.498Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946647 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, false for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'update' @ L496, false for 'update' @ L860, false for 'create' @ L430, false for 'create' @ L860
+# [2026-12-17T07:59:48.511Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946648 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'update' @ L496, false for 'update' @ L860
+# [2026-12-17T07:59:48.524Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946649 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, Null value error. for 'update' @ L496, false for 'update' @ L860
+# [2026-12-17T07:59:48.535Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194664a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L496, false for 'update' @ L860
+# [2026-12-17T07:59:48.565Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194664c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'create' @ L430, false for 'create' @ L860
+# [2026-12-17T07:59:48.581Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194664d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, false for 'create' @ L430, false for 'create' @ L860, false for 'update' @ L446, false for 'update' @ L860
+# [2026-12-17T07:59:48.606Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194664f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L496:24 for 'update' @ L496, false for 'update' @ L860, evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'create' @ L430, false for 'create' @ L860
+# [2026-12-17T07:59:48.618Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946650 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'create' @ L430, false for 'create' @ L860
+    # Subtest: 들어오기의 빈틈: 표시 없이·기한 지난·다른 모임·방장 자리·남의 이름·표시만은 통째로 막힌다
+    ok 7 - 들어오기의 빈틈: 표시 없이·기한 지난·다른 모임·방장 자리·남의 이름·표시만은 통째로 막힌다
+      ---
+      duration_ms: 223.025661
+      type: 'test'
+      ...
+# [2026-12-17T07:59:48.698Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946655 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'update' @ L446, false for 'update' @ L860
+# [2026-12-17T07:59:48.710Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946656 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'update' @ L446, false for 'update' @ L860
+# [2026-12-17T07:59:48.721Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946657 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'update' @ L446, false for 'update' @ L860
+# [2026-12-17T07:59:48.733Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946658 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'update' @ L446, false for 'update' @ L860
+# [2026-12-17T07:59:48.745Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946659 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'update' @ L446, false for 'update' @ L860
+# [2026-12-17T07:59:48.757Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194665a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'update' @ L446, false for 'update' @ L860
+# [2026-12-17T07:59:48.768Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194665b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L446, false for 'update' @ L860
+# [2026-12-17T07:59:48.779Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194665c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L446, false for 'update' @ L860
+# [2026-12-17T07:59:48.790Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194665d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'update' @ L446, false for 'update' @ L860
+    # Subtest: 구성원 문서: 자기 별명만 고친다. 역할·남의 것은 못 고친다. 메일 칸은 넣지 못한다
+    ok 8 - 구성원 문서: 자기 별명만 고친다. 역할·남의 것은 못 고친다. 메일 칸은 넣지 못한다
+      ---
+      duration_ms: 161.883326
+      type: 'test'
+      ...
+# [2026-12-17T07:59:48.881Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946663 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L458, false for 'create' @ L860, false for 'update' @ L459, false for 'update' @ L860
+# [2026-12-17T07:59:48.885Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946664 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L458, false for 'create' @ L860, false for 'update' @ L459, false for 'update' @ L860
+# [2026-12-17T07:59:48.888Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946665 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L458, false for 'create' @ L860, false for 'update' @ L459, false for 'update' @ L860
+# [2026-12-17T07:59:48.892Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946666 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L458, false for 'create' @ L860, false for 'update' @ L459, false for 'update' @ L860
+# [2026-12-17T07:59:48.895Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946667 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L459:26 for 'update' @ L459, false for 'update' @ L860, false for 'update' @ L459, false for 'update' @ L860
+# [2026-12-17T07:59:48.899Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946668 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L458, false for 'create' @ L860, false for 'update' @ L459, false for 'update' @ L860
+# [2026-12-17T07:59:48.905Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946669 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L458:26 for 'create' @ L458, false for 'create' @ L860, evaluation error at L459:26 for 'update' @ L459, false for 'update' @ L860, false for 'create' @ L458, false for 'create' @ L860
+# [2026-12-17T07:59:48.908Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194666a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L458, false for 'create' @ L860, false for 'update' @ L459, false for 'update' @ L860
+# [2026-12-17T07:59:48.911Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194666b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L458, false for 'create' @ L860, false for 'update' @ L459, false for 'update' @ L860
+# [2026-12-17T07:59:48.915Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194666c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L458, false for 'create' @ L860, false for 'update' @ L459, false for 'update' @ L860
+# [2026-12-17T07:59:48.920Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194666d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L458, false for 'create' @ L860, false for 'update' @ L459, false for 'update' @ L860
+# [2026-12-17T07:59:48.926Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194666e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L458, false for 'create' @ L860, false for 'update' @ L459, false for 'update' @ L860
+# [2026-12-17T07:59:48.930Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194666f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L458, false for 'create' @ L860, false for 'update' @ L459, false for 'update' @ L860
+# [2026-12-17T07:59:48.934Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946670 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L458, false for 'create' @ L860, false for 'update' @ L459, false for 'update' @ L860
+# [2026-12-17T07:59:48.938Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946671 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L458, false for 'create' @ L860, false for 'update' @ L459, false for 'update' @ L860
+# [2026-12-17T07:59:48.943Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946672 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L458, false for 'create' @ L860, false for 'update' @ L459, false for 'update' @ L860
+# [2026-12-17T07:59:48.947Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946673 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L458, false for 'create' @ L860, false for 'update' @ L459, false for 'update' @ L860
+# [2026-12-17T07:59:48.961Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946674 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L458:26 for 'create' @ L458, false for 'create' @ L860, evaluation error at L459:26 for 'update' @ L459, false for 'update' @ L860, false for 'create' @ L458, false for 'create' @ L860
+# [2026-12-17T07:59:48.973Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946675 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L458:26 for 'create' @ L458, false for 'create' @ L860, evaluation error at L459:26 for 'update' @ L459, false for 'update' @ L860, false for 'create' @ L458, false for 'create' @ L860
+    # Subtest: 걸기: 자기 것만 (문서 이름 끝이 내 uid, by.uid가 나). 메모·함께 간 사람 같은 칸은 못 넣는다
+    ok 9 - 걸기: 자기 것만 (문서 이름 끝이 내 uid, by.uid가 나). 메모·함께 간 사람 같은 칸은 못 넣는다
+      ---
+      duration_ms: 182.904865
+      type: 'test'
+      ...
+# [2026-12-17T07:59:49.028Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946678 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L460:26 for 'delete' @ L460, false for 'delete' @ L860, false for 'delete' @ L460, false for 'delete' @ L860
+# [2026-12-17T07:59:49.040Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946679 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L460:26 for 'delete' @ L460, false for 'delete' @ L860, false for 'delete' @ L460, false for 'delete' @ L860
+# [2026-12-17T07:59:49.052Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194667a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L460:26 for 'delete' @ L460, false for 'delete' @ L860, false for 'delete' @ L460, false for 'delete' @ L860
+# [2026-12-17T07:59:49.066Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194667b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L460:26 for 'delete' @ L460, false for 'delete' @ L860, false for 'delete' @ L460, false for 'delete' @ L860
+    # Subtest: 내리기: 본인, 같은 공간 사람(짝), 방장. 그 밖의 구성원은 남의 것을 못 내린다
+    ok 10 - 내리기: 본인, 같은 공간 사람(짝), 방장. 그 밖의 구성원은 남의 것을 못 내린다
+      ---
+      duration_ms: 139.787814
+      type: 'test'
+      ...
+# [2026-12-17T07:59:49.193Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946683 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L466, false for 'create' @ L860, false for 'update' @ L476, false for 'update' @ L860
+# [2026-12-17T07:59:49.205Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946684 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L466:26 for 'create' @ L466, false for 'create' @ L860, false for 'update' @ L476, false for 'update' @ L860, false for 'create' @ L466, false for 'create' @ L860
+# [2026-12-17T07:59:49.229Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946685 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L466, false for 'create' @ L860, false for 'update' @ L476, false for 'update' @ L860
+# [2026-12-17T07:59:49.241Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946686 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L466, false for 'create' @ L860, false for 'update' @ L476, false for 'update' @ L860
+# [2026-12-17T07:59:49.254Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946687 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L466, false for 'create' @ L860, false for 'update' @ L476, false for 'update' @ L860
+# [2026-12-17T07:59:49.265Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946688 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L476, false for 'update' @ L860
+# [2026-12-17T07:59:49.278Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946689 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L466:26 for 'create' @ L466, false for 'create' @ L860, false for 'update' @ L476, false for 'update' @ L860, false for 'create' @ L466, false for 'create' @ L860
+# [2026-12-17T07:59:49.288Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194668a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L477:26 for 'delete' @ L477, false for 'delete' @ L860, false for 'delete' @ L477, false for 'delete' @ L860
+    # Subtest: 사진 사본: 구성원이 자기 것만 올리고(220KB까지), 고치지 못하고, 본인·짝·방장이 지운다
+    ok 11 - 사진 사본: 구성원이 자기 것만 올리고(220KB까지), 고치지 못하고, 본인·짝·방장이 지운다
+      ---
+      duration_ms: 197.471118
+      type: 'test'
+      ...
+# [2026-12-17T07:59:49.365Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194668f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L451:11 for 'delete' @ L451, false for 'delete' @ L860, false for 'delete' @ L451, false for 'delete' @ L860
+# [2026-12-17T07:59:49.376Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946690 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L451:11 for 'delete' @ L451, false for 'delete' @ L860, false for 'delete' @ L451, false for 'delete' @ L860
+# [2026-12-17T07:59:49.388Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946691 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L451:11 for 'delete' @ L451, false for 'delete' @ L860, false for 'delete' @ L451, false for 'delete' @ L860
+# [2026-12-17T07:59:49.423Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946694 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L458:26 for 'create' @ L458, false for 'create' @ L860, evaluation error at L459:26 for 'update' @ L459, false for 'update' @ L860, false for 'create' @ L458, false for 'create' @ L860
+# [2026-12-17T07:59:49.436Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946695 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L430:26 for 'create' @ L430, false for 'create' @ L860, evaluation error at L446:26 for 'update' @ L446, false for 'update' @ L860, false for 'create' @ L430, false for 'create' @ L860
+    # Subtest: 나가기·내보내기: 구성원은 스스로 나가고, 방장은 남을 내보낸다. 나가면 바로 못 본다
+    ok 12 - 나가기·내보내기: 구성원은 스스로 나가고, 방장은 남을 내보낸다. 나가면 바로 못 본다
+      ---
+      duration_ms: 161.036627
+      type: 'test'
+      ...
+# [2026-12-17T07:59:49.539Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194669c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L424:24 for 'update' @ L424, false for 'update' @ L860, false for 'update' @ L424, false for 'update' @ L860
+# [2026-12-17T07:59:49.551Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194669d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L424:24 for 'update' @ L424, false for 'update' @ L860, false for 'update' @ L424, false for 'update' @ L860
+# [2026-12-17T07:59:49.563Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194669e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L424:24 for 'update' @ L424, false for 'update' @ L860, false for 'update' @ L424, false for 'update' @ L860
+# [2026-12-17T07:59:49.576Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194669f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L426:24 for 'delete' @ L426, false for 'delete' @ L860, false for 'delete' @ L426, false for 'delete' @ L860
+# [2026-12-17T07:59:49.587Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466a0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L426:24 for 'delete' @ L426, false for 'delete' @ L860, false for 'delete' @ L426, false for 'delete' @ L860
+    # Subtest: 모임 고치기·없애기: 방장만. 이름만 고치고 만든 사람은 못 바꾼다
+    ok 13 - 모임 고치기·없애기: 방장만. 이름만 고치고 만든 사람은 못 바꾼다
+      ---
+      duration_ms: 138.228234
+      type: 'test'
+      ...
+# [2026-12-17T07:59:49.702Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466a8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L637:32 for 'create' @ L637, false for 'create' @ L860, evaluation error at L637:32 for 'update' @ L637, false for 'update' @ L860, false for 'create' @ L637, false for 'create' @ L860
+# [2026-12-17T07:59:49.715Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466a9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L637, false for 'create' @ L860, false for 'update' @ L637, false for 'update' @ L860
+# [2026-12-17T07:59:49.749Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466ac error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L637, false for 'create' @ L860, false for 'update' @ L637, false for 'update' @ L860
+# [2026-12-17T07:59:49.760Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466ad error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L860, false for 'update' @ L860
+    # Subtest: 내 모임 목록(users/{uid}/circles): 자기 것만 읽고 쓴다. 들지 않은 모임은 적지 못한다
+    ok 14 - 내 모임 목록(users/{uid}/circles): 자기 것만 읽고 쓴다. 들지 않은 모임은 적지 못한다
+      ---
+      duration_ms: 150.098354
+      type: 'test'
+      ...
+    1..14
+ok 16 - 5걸음: 모임 (circles)
+  ---
+  duration_ms: 2446.355371
+  type: 'suite'
+  ...
+# Subtest: 6걸음: 공개 평 (pubReviews · pubPhotos · pubFlags)
+    # Subtest: 읽기: 보라핀 사람(어느 공간이든)은 가려지지 않은 평을 하나씩도, 가게별 목록으로도 본다
+    ok 1 - 읽기: 보라핀 사람(어느 공간이든)은 가려지지 않은 평을 하나씩도, 가게별 목록으로도 본다
+      ---
+      duration_ms: 146.791253
+      type: 'test'
+      ...
+    # Subtest: 읽기: 공간이 없는 사람·손님·로그인 안 한 사람·메일 인증 안 한 사람은 못 본다
+    ok 2 - 읽기: 공간이 없는 사람·손님·로그인 안 한 사람·메일 인증 안 한 사람은 못 본다
+      ---
+      duration_ms: 120.119982
+      type: 'test'
+      ...
+    # Subtest: 읽기: 가려진 평은 쓴 사람과 마을 주인만 본다. 가려진 것까지 긁는 목록은 막힌다
+    ok 3 - 읽기: 가려진 평은 쓴 사람과 마을 주인만 본다. 가려진 것까지 긁는 목록은 막힌다
+      ---
+      duration_ms: 181.475939
+      type: 'test'
+      ...
+# [2026-12-17T07:59:50.291Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466c8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L565:24 for 'create' @ L565, false for 'create' @ L860, evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L565, false for 'create' @ L860
+    # Subtest: 내보내진 사람은 바로 못 본다 (별명 문서가 남아 있어도)
+    ok 4 - 내보내진 사람은 바로 못 본다 (별명 문서가 남아 있어도)
+      ---
+      duration_ms: 81.659597
+      type: 'test'
+      ...
+    # Subtest: 공개하기: 한 사람이 한 가게에 한 건 (문서 이름 = 가게 번호_내 uid), 자기 공간 이름으로, 고칠 수 있다
+    ok 5 - 공개하기: 한 사람이 한 가게에 한 건 (문서 이름 = 가게 번호_내 uid), 자기 공간 이름으로, 고칠 수 있다
+      ---
+      duration_ms: 94.689464
+      type: 'test'
+      ...
+# [2026-12-17T07:59:50.443Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466d0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.448Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466d1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.452Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466d2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.458Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466d3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.466Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466d4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L565:24 for 'create' @ L565, false for 'create' @ L860, evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L565, false for 'create' @ L860
+# [2026-12-17T07:59:50.471Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466d5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.477Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466d6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.482Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466d7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.487Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466d8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.491Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466d9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.498Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466da error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.503Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466db error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.508Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466dc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.512Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466dd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.524Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466de error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L565:24 for 'create' @ L565, false for 'create' @ L860, evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L565, false for 'create' @ L860
+# [2026-12-17T07:59:50.539Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466df error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L565:24 for 'create' @ L565, false for 'create' @ L860, evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L565, false for 'create' @ L860
+    # Subtest: 공개하기의 빈틈: 남의 이름·남의 공간·별로·손님·가게 번호 없는 가게는 막힌다
+    ok 6 - 공개하기의 빈틈: 남의 이름·남의 공간·별로·손님·가게 번호 없는 가게는 막힌다
+      ---
+      duration_ms: 153.560348
+      type: 'test'
+      ...
+# [2026-12-17T07:59:50.603Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466e2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.606Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466e3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.609Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466e4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.612Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466e5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.617Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466e6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.621Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466e7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.625Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466e8 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.630Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466e9 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.634Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466ea error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.640Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466eb error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.644Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466ec error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.648Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466ed error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.652Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466ee error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.657Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466ef error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.661Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466f0 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.665Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466f1 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.670Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466f2 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.674Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466f3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.682Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466f4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.687Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466f5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.692Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466f6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.702Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466f7 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+    # Subtest: 공개하기의 모양: 메일·위경도·메모·정확한 날짜 같은 칸은 못 넣는다
+    ok 7 - 공개하기의 모양: 메일·위경도·메모·정확한 날짜 같은 칸은 못 넣는다
+      ---
+      duration_ms: 163.019115
+      type: 'test'
+      ...
+# [2026-12-17T07:59:50.761Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466fa error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L565, false for 'create' @ L860
+# [2026-12-17T07:59:50.775Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466fb error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.788Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466fc error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.801Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466fd error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.817Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x219466fe error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L565:24 for 'create' @ L565, false for 'create' @ L860, evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.906Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946705 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.919Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946706 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:50.932Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946707 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+    # Subtest: 가리기: 마을 주인만 가리고 푼다. 쓴 사람은 처음부터 가려진 채로 올리거나 스스로 풀 수 없다
+    ok 8 - 가리기: 마을 주인만 가리고 푼다. 쓴 사람은 처음부터 가려진 채로 올리거나 스스로 풀 수 없다
+      ---
+      duration_ms: 229.632578
+      type: 'test'
+      ...
+# [2026-12-17T07:59:50.989Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194670a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L578:24 for 'delete' @ L578, false for 'delete' @ L860, false for 'delete' @ L578, false for 'delete' @ L860
+# [2026-12-17T07:59:51.010Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194670b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L578:24 for 'delete' @ L578, false for 'delete' @ L860, false for 'delete' @ L578, false for 'delete' @ L860
+# [2026-12-17T07:59:51.021Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194670c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L578:24 for 'delete' @ L578, false for 'delete' @ L860, false for 'delete' @ L578, false for 'delete' @ L860
+    # Subtest: 거두기: 본인, 같은 공간 사람(짝), 마을 주인. 다른 공간 사람은 못 지운다
+    ok 9 - 거두기: 본인, 같은 공간 사람(짝), 마을 주인. 다른 공간 사람은 못 지운다
+      ---
+      duration_ms: 123.519398
+      type: 'test'
+      ...
+    # Subtest: 공개 사진 읽기: 보라핀 사람은 가려지지 않은 평의 사진을 하나씩 본다. 긁어 가는 목록은 막힌다
+    ok 10 - 공개 사진 읽기: 보라핀 사람은 가려지지 않은 평의 사진을 하나씩 본다. 긁어 가는 목록은 막힌다
+      ---
+      duration_ms: 105.521651
+      type: 'test'
+      ...
+    # Subtest: 공개 사진 읽기: 가려진 평의 사진은 쓴 사람과 마을 주인만 본다 (이름을 맞혀도 못 본다)
+    ok 11 - 공개 사진 읽기: 가려진 평의 사진은 쓴 사람과 마을 주인만 본다 (이름을 맞혀도 못 본다)
+      ---
+      duration_ms: 121.041615
+      type: 'test'
+      ...
+    # Subtest: 공개 사진 올리기: 내 평에, 평과 한 묶음으로, 둘째 칸까지
+    ok 12 - 공개 사진 올리기: 내 평에, 평과 한 묶음으로, 둘째 칸까지
+      ---
+      duration_ms: 113.641829
+      type: 'test'
+      ...
+# [2026-12-17T07:59:51.453Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946726 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L591:24 for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860
+# [2026-12-17T07:59:51.467Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946727 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L591:24 for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860, Null value error. for 'create' @ L591, false for 'create' @ L860
+# [2026-12-17T07:59:51.480Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946728 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860
+# [2026-12-17T07:59:51.493Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946729 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860
+# [2026-12-17T07:59:51.508Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194672a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860
+# [2026-12-17T07:59:51.528Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194672b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860
+# [2026-12-17T07:59:51.545Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194672c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:51.560Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194672d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:51.573Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194672e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:51.586Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194672f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:51.599Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946730 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:51.612Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946731 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L565, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+    # Subtest: 공개 사진 올리기: 평 없이, 평 목록에 안 적고, 다른 이름으로는 못 올린다 (저장 공간을 몰래 못 쓴다)
+    ok 13 - 공개 사진 올리기: 평 없이, 평 목록에 안 적고, 다른 이름으로는 못 올린다 (저장 공간을 몰래 못 쓴다)
+      ---
+      duration_ms: 229.032963
+      type: 'test'
+      ...
+# [2026-12-17T07:59:51.695Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946735 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860
+# [2026-12-17T07:59:51.708Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946736 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860
+# [2026-12-17T07:59:51.750Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946737 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, evaluation error at L591:24 for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860
+# [2026-12-17T07:59:51.804Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946738 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860
+# [2026-12-17T07:59:51.826Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946739 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860
+# [2026-12-17T07:59:51.861Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194673a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860
+# [2026-12-17T07:59:51.883Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194673b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860
+# [2026-12-17T07:59:51.909Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194673c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860
+# [2026-12-17T07:59:51.934Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194673d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860
+# [2026-12-17T07:59:51.954Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194673e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L610, false for 'update' @ L860
+# [2026-12-17T07:59:51.972Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194673f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L610, false for 'update' @ L860
+    # Subtest: 공개 사진 올리기: 남의 평·남의 이름·다른 공간·큰 사진·위경도나 시각 칸은 막힌다
+    ok 14 - 공개 사진 올리기: 남의 평·남의 이름·다른 공간·큰 사진·위경도나 시각 칸은 막힌다
+      ---
+      duration_ms: 347.505489
+      type: 'test'
+      ...
+# [2026-12-17T07:59:52.092Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946742 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L612:24 for 'delete' @ L612, false for 'delete' @ L860, false for 'delete' @ L612, false for 'delete' @ L860
+# [2026-12-17T07:59:52.106Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946743 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:52.128Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946744 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, evaluation error at L612:24 for 'delete' @ L612, false for 'delete' @ L860, false for 'delete' @ L612, false for 'delete' @ L860
+    # Subtest: 공개 사진 지우기: 평 목록에서 빼면서 같이 지운다. 사진만 지우거나 목록에서만 빼지는 못한다
+    ok 15 - 공개 사진 지우기: 평 목록에서 빼면서 같이 지운다. 사진만 지우거나 목록에서만 빼지는 못한다
+      ---
+      duration_ms: 187.908586
+      type: 'test'
+      ...
+# [2026-12-17T07:59:52.217Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946749 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L578:24 for 'delete' @ L578, false for 'delete' @ L860, false for 'delete' @ L578, false for 'delete' @ L860
+# [2026-12-17T07:59:52.229Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194674a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L578:24 for 'delete' @ L578, false for 'delete' @ L860, false for 'delete' @ L578, false for 'delete' @ L860
+# [2026-12-17T07:59:52.240Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194674b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L578:24 for 'delete' @ L578, false for 'delete' @ L860, evaluation error at L612:24 for 'delete' @ L612, false for 'delete' @ L860, evaluation error at L612:24 for 'delete' @ L612, false for 'delete' @ L860, false for 'delete' @ L578, false for 'delete' @ L860
+# [2026-12-17T07:59:52.253Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194674c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L578:24 for 'delete' @ L578, false for 'delete' @ L860, evaluation error at L612:24 for 'delete' @ L612, false for 'delete' @ L860, false for 'delete' @ L578, false for 'delete' @ L860
+    # Subtest: 공개 거두기: 평을 지울 땐 사진도 같이 지워야 한다 (본인·짝·주인). 사진이 남는 지우기는 막힌다
+    ok 16 - 공개 거두기: 평을 지울 땐 사진도 같이 지워야 한다 (본인·짝·주인). 사진이 남는 지우기는 막힌다
+      ---
+      duration_ms: 138.768435
+      type: 'test'
+      ...
+# [2026-12-17T07:59:52.375Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946754 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L565:24 for 'create' @ L565, false for 'create' @ L860, evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+    # Subtest: 공개 사진: 쓴 사람이 글을 고쳐도 사진 목록은 그대로여야 한다. 가려진 평엔 새 사진을 못 붙인다는 건 아니다(쓴 사람은 고칠 수 있다)
+    ok 17 - 공개 사진: 쓴 사람이 글을 고쳐도 사진 목록은 그대로여야 한다. 가려진 평엔 새 사진을 못 붙인다는 건 아니다(쓴 사람은 고칠 수 있다)
+      ---
+      duration_ms: 90.028755
+      type: 'test'
+      ...
+# [2026-12-17T07:59:52.445Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946758 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L591:24 for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860
+    # Subtest: 공개 사진: 공간이 없는 사람·손님은 올리지도 보지도 못한다
+    ok 18 - 공개 사진: 공간이 없는 사람·손님은 올리지도 보지도 못한다
+      ---
+      duration_ms: 84.939074
+      type: 'test'
+      ...
+# [2026-12-17T07:59:52.551Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194675e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, evaluation error at L591:24 for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860
+    # Subtest: 공개 사진 멈춤 스위치: 주인이 켜면 새 사진을 못 올린다 (평 글과 지우기는 그대로)
+    ok 19 - 공개 사진 멈춤 스위치: 주인이 켜면 새 사진을 못 올린다 (평 글과 지우기는 그대로)
+      ---
+      duration_ms: 148.629959
+      type: 'test'
+      ...
+# [2026-12-17T07:59:52.688Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946766 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'update' @ L679, false for 'update' @ L860
+# [2026-12-17T07:59:52.714Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946768 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'update' @ L679, false for 'update' @ L860
+# [2026-12-17T07:59:52.726Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946769 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'update' @ L679, false for 'update' @ L860
+# [2026-12-17T07:59:52.751Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194676b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'update' @ L679, false for 'update' @ L860
+# [2026-12-17T07:59:52.763Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194676c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L679:24 for 'update' @ L679, false for 'update' @ L860, false for 'update' @ L679, false for 'update' @ L860
+    # Subtest: 공개 끄기 스위치: 공간 관리자만 켜고 끈다. 구성원은 못 바꾸고, 다른 칸을 고칠 때도 그대로 둬야 한다
+    ok 20 - 공개 끄기 스위치: 공간 관리자만 켜고 끈다. 구성원은 못 바꾸고, 다른 칸을 고칠 때도 그대로 둬야 한다
+      ---
+      duration_ms: 173.202756
+      type: 'test'
+      ...
+# [2026-12-17T07:59:52.864Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946773 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L565:24 for 'create' @ L565, false for 'create' @ L860, evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L565, false for 'create' @ L860
+# [2026-12-17T07:59:52.879Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946774 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L565:24 for 'create' @ L565, false for 'create' @ L860, evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'create' @ L565, false for 'create' @ L860
+# [2026-12-17T07:59:52.893Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946775 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:52.910Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946776 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, evaluation error at L591:24 for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+# [2026-12-17T07:59:52.924Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946777 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L570:9 for 'update' @ L570, false for 'update' @ L860, evaluation error at L591:24 for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L610, false for 'update' @ L860, false for 'create' @ L591, false for 'create' @ L860, false for 'update' @ L570, false for 'update' @ L860
+    # Subtest: 공개를 끈 공간: 새로 공개하지도, 글을 고치지도, 사진을 붙이지도 못한다. 거두기는 된다. 다른 공간은 그대로
+    ok 21 - 공개를 끈 공간: 새로 공개하지도, 글을 고치지도, 사진을 붙이지도 못한다. 거두기는 된다. 다른 공간은 그대로
+      ---
+      duration_ms: 203.453015
+      type: 'test'
+      ...
+    # Subtest: 공개 끄기: 공간 관리자는 자기 공간의 공개 평을 모아 읽고(가려진 것까지) 거둔다. 구성원·다른 공간 관리자는 못 모은다
+    ok 22 - 공개 끄기: 공간 관리자는 자기 공간의 공개 평을 모아 읽고(가려진 것까지) 거둔다. 구성원·다른 공간 관리자는 못 모은다
+      ---
+      duration_ms: 123.46316
+      type: 'test'
+      ...
+# [2026-12-17T07:59:53.196Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946789 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L620:24 for 'create' @ L620, false for 'create' @ L860, false for 'update' @ L630, false for 'update' @ L860, false for 'update' @ L630, false for 'update' @ L860
+# [2026-12-17T07:59:53.207Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194678a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L630, false for 'update' @ L860
+# [2026-12-17T07:59:53.218Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194678b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L620, false for 'create' @ L860, false for 'update' @ L630, false for 'update' @ L860
+# [2026-12-17T07:59:53.229Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194678c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L620, false for 'create' @ L860, false for 'update' @ L630, false for 'update' @ L860
+# [2026-12-17T07:59:53.241Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194678d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L620:24 for 'create' @ L620, false for 'create' @ L860, false for 'update' @ L630, false for 'update' @ L860, false for 'create' @ L620, false for 'create' @ L860
+# [2026-12-17T07:59:53.252Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194678e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L620, false for 'create' @ L860, false for 'update' @ L630, false for 'update' @ L860
+# [2026-12-17T07:59:53.263Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x2194678f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L620, false for 'create' @ L860, false for 'update' @ L630, false for 'update' @ L860
+# [2026-12-17T07:59:53.274Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946790 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L620, false for 'create' @ L860, false for 'update' @ L630, false for 'update' @ L860
+# [2026-12-17T07:59:53.286Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946791 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# evaluation error at L620:24 for 'create' @ L620, false for 'create' @ L860, false for 'update' @ L630, false for 'update' @ L860, false for 'create' @ L620, false for 'create' @ L860
+# [2026-12-17T07:59:53.330Z]  @firebase/firestore: Firestore (13.0.0): GrpcConnection RPC 'Write' stream 0x21946795 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L631, false for 'delete' @ L860
+    # Subtest: 신고: 보라핀 사람이 한 평에 한 번, 고칠 수 없다. 읽고 지우는 건 마을 주인만
+    ok 23 - 신고: 보라핀 사람이 한 평에 한 번, 고칠 수 없다. 읽고 지우는 건 마을 주인만
+      ---
+      duration_ms: 230.512827
+      type: 'test'
+      ...
+    1..23
+ok 17 - 6걸음: 공개 평 (pubReviews · pubPhotos · pubFlags)
+  ---
+  duration_ms: 3593.250665
+  type: 'suite'
+  ...
+1..17
+# tests 118
+# suites 17
+# pass 118
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19023.467068
+[32m[1m✔ [22m[39m Script exited successfully (code 0)
+[36m[1mi  emulators:[22m[39m Shutting down emulators.
+[36m[1mi  firestore:[22m[39m Stopping Firestore Emulator
+[36m[1mi  hub:[22m[39m Stopping emulator hub
+[36m[1mi  logging:[22m[39m Stopping Logging Emulator
