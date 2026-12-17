@@ -1491,6 +1491,11 @@ test.describe.serial('보라핀 1단계', () => {
     await expect(common.getByRole('link', { name: /SK텔레콤 T로밍 전화/ })).toHaveAttribute('href', 'tel:+82263439000');
     await common.scrollIntoViewIfNeeded();
     await shot(page, '33i-prep-common');
+    // 가까운 ATM (12-17): 누르기 전엔 찾지 않고, 지도 앱 링크는 언제나 (에뮬레이터엔 뒷단이 없어 목록은 단위 시험이 지킴)
+    const atm = page.getByTestId('prep-atm');
+    await expect(atm.getByTestId('prep-atm-find')).toContainText('가까운 ATM 찾기');
+    await expect(atm.getByTestId('prep-atm-map')).toHaveAttribute('href', /^https:\/\/www\.google\.com\/maps\/search\//);
+    await expect(atm.getByTestId('atm-item')).toHaveCount(0);
     // 자주 묻는 것: 해외여행이면 짐·공항·급할 때
     const pfaq = page.getByTestId('prep-faq');
     await pfaq.getByText('보조배터리 비행기에 가져가도 돼?').click();

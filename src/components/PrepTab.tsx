@@ -37,7 +37,7 @@ export default function PrepTab({ trip, trips }: { trip: Trip; trips: Trip[] }) 
       <BookingsCard trip={trip} />
       {[...new Set(places.filter((p) => p.t === 'country').map((p) => p.id))].map((id) => <CountryPrep key={id} trip={trip} countryId={id} />)}
       {/* 해외 공통(돈·통신)은 나라별 준비 바로 아래 한 번만 */}
-      {places.some((p) => p.t === 'country') && <CommonPrep />}
+      {places.some((p) => p.t === 'country') && <CommonPrep stay={trip.stay?.lat != null && trip.stay?.lng != null ? { lat: trip.stay.lat, lng: trip.stay.lng } : null} city={abroad?.city ?? ''} />}
       <PackingCard trip={trip} trips={trips} />
 
       <section className="card white prep-card" data-testid="prep-way">

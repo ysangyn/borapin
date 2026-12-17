@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { COMMON, prepFaq } from '../lib/common';
+import AtmNear from './AtmNear';
 
 const tel = (n: string) => `tel:${n.replace(/[^+\d]/g, '')}`;
 
@@ -7,7 +8,7 @@ const tel = (n: string) => `tel:${n.replace(/[^+\d]/g, '')}`;
  * 준비 탭 '돈·통신 준비' (해외여행 공통): 트래블카드 · 현금 환전 · 로밍/eSIM.
  * 나라와 상관없는 내용이라 나라별 준비 아래에 한 번만 보여 준다. 요금·한도 숫자는 없고 공식 안내로 이어 준다.
  */
-export function CommonPrep() {
+export function CommonPrep({ stay, city }: { stay?: { lat: number; lng: number } | null; city: string }) {
   const at = `${+COMMON.at.slice(0, 4)}년 ${+COMMON.at.slice(5)}월`;
   return (
     <section className="card white prep-card country-prep" data-testid="prep-common">
@@ -29,6 +30,10 @@ export function CommonPrep() {
           </div>
         </details>
       ))}
+      <div className="common-atm">
+        <span className="small"><b>가까운 ATM</b> {stay ? '숙소 둘레에서 미리 봐 두면 도착해서 덜 헤매요.' : '현지에 도착해서 지금 위치로 찾아요.'}</span>
+        <AtmNear at={stay} label={stay ? '숙소' : '지금 위치'} city={city} testId="prep-atm" />
+      </div>
       <span className="tiny muted">{at} 기준 · 요금·혜택·한도는 자주 바뀌어요. 떠나기 전 공식 안내에서 확인해요.</span>
     </section>
   );

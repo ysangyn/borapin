@@ -26,6 +26,7 @@ import { parseStores, storeUrl } from './storeMatch';
 import { parseVideos, videoQuery, videosUrl } from './youtube';
 import { allowedUrl, coordsFromUrl, kakaoPlaceId, naverPlaceId, parseKakaoHtml, parseNaverHtml, type PlaceInfo } from './placeInfo';
 import { hotelUrl, parseHotels } from './hotelParse';
+import { atmQuery, parseAtms } from './atmParse';
 import { checkPayload, MEMBER_TTL_MS, memberDocUrl, memberFromStatus, profileDocUrl, RateCounter, spaceMemberUrl, spaceOfProfile, TtlCache, type TokenPayload } from './guard';
 
 export interface Env {
@@ -321,7 +322,8 @@ async function handle(req: Request, env: Env): Promise<Response> {
     const isSeen = req.method === 'POST' && url.pathname === '/seen';
     const isHolidays = req.method === 'GET' && url.pathname === '/holidays';
     const isHotel = req.method === 'GET' && url.pathname === '/hotel';
-    if (!isNews && !isPlace && !isGeo && !isNearby && !isSpot && !isFind && !isShops && !isAbout && !isStores && !isVideos && !isStations && !isWeather && !isClimate && !isHolidays && !isSeen && !isHotel && (req.method !== 'POST' || !['/plan', '/answer'].includes(url.pathname))) return json({ error: 'not found' }, 404);
+    const isAtm = req.method === 'GET' && url.pathname === '/atm';
+    if (!isNews && !isPlace && !isGeo && !isNearby && !isSpot && !isFind && !isShops && !isAbout && !isStores && !isVideos && !isStations && !isWeather && !isClimate && !isHolidays && !isSeen && !isHotel && !isAtm && (req.method !== 'POST' || !['/plan', '/answer'].includes(url.pathname))) return json({ error: 'not found' }, 404);
 
     const auth = req.headers.get('authorization') ?? '';
     const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
@@ -364,6 +366,27 @@ async function handle(req: Request, env: Env): Promise<Response> {
       return res;
     }
     // 숙소 이름 → 후보 다섯 (자리·현지 글자 주소). OpenStreetMap Nominatim, 30일 캐시 — 이름만 받고 사람 정보는 보내지 않는다
+    // 해외 가까운 ATM: 오픈스트리트맵 (ODbL, 열쇠 없음). ATM은 잘 안 바뀌어 같은 자리(약 100m 칸)는 7일 캐시 — 공개 Overpass 서버에 부담을 덜 준다
+    if (isAtm) {
+      const rl = await env.PER_USER.limit({ key: who.uid });
+      if (!rl.success) return json({ error: 'too many requests', retry: 60 }, 429);
+      const lat = Number(url.searchParams.get('lat')), lng = Number(url.searchParams.get('lng'));
+      if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return json({ error: 'bad position' }, 400);
+      if (lat > 32 && lat < 39.5 && lng > 124 && lng < 132) return json({ items: [], home: true });
+      const ck = new Request(`https://cache.borapin/atm?${lat.toFixed(3)},${lng.toFixed(3)}`);
+      const hit = await caches.default.match(ck);
+      if (hit) return new Response(hit.body, { headers: { ...Object.fromEntries(hit.headers), ...CORS } });
+      const ask = (radius: number) => fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'borapin/1.0 (+https://borapin.web.app)' }, body: `data=${encodeURIComponent(atmQuery(lat, lng, radius))}` })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`overpass ${r.status}`))));
+      try {
+        let items = parseAtms(await ask(500), lat, lng);
+        if (items.length < 3) items = parseAtms(await ask(1500), lat, lng);
+        const res = json({ items: items.slice(0, 10) });
+        res.headers.set('cache-control', 'public, max-age=604800');
+        await caches.default.put(ck, res.clone());
+        return res;
+      } catch { return json({ error: 'upstream' }, 502); }
+    }
     if (isHotel) {
       const rl = await env.PER_USER.limit({ key: who.uid });
       if (!rl.success) return json({ error: 'too many requests' }, 429);

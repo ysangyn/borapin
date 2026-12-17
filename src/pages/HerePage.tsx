@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { TopBar, useBusy, useToast } from '../components/ui';
 import { useAuth, displayName } from '../lib/auth';
 import { createPlace, useTrips } from '../lib/data';
+import AtmNear from '../components/AtmNear';
 import { fetchNearby, fetchShops, fetchStores, here, walkText, type NearbyItem } from '../lib/nearby';
 import { matchStore, type Store } from '../lib/storeMatch';
 import FxCalc from '../components/FxCalc';
@@ -123,7 +124,7 @@ export default function HerePage() {
           <>
             <div className="here-where small muted" data-testid="here-pos">{where ? `${placeLabel(where)}${region ? ' · 지금 있는 곳' : ''}` : ''}{trip ? ` · ${trip.title} 중` : ''}</div>
             <b className="jua" style={{ fontSize: 22 }} aria-live="polite">{msg}</b>
-            {where?.t === 'country' && <HereFx place={where} />}
+            {where?.t === 'country' && <HereFx place={where} pos={pos} />}
             {!!items?.length && (
               <div className="here-list" data-testid="here-list">
                 {items.slice(0, shown).map((it) => (
@@ -173,13 +174,19 @@ export default function HerePage() {
 }
 
 /** 해외에 있을 때: 가격표를 바로 원화로 (접어 두고, 누르면 펼친다) */
-function HereFx({ place }: { place: Place }) {
+function HereFx({ place, pos }: { place: Place; pos: Pos | null }) {
   const w = cityFor(useWorld(), place);
   if (!w) return null;
   return (
-    <details className="here-fx card white" data-testid="here-fx">
-      <summary>환율 계산 · 가격표를 우리 돈으로</summary>
-      <FxCalc cur={w.cur} compact />
-    </details>
+    <>
+      <details className="here-fx card white" data-testid="here-fx">
+        <summary>환율 계산 · 가격표를 우리 돈으로</summary>
+        <FxCalc cur={w.cur} compact />
+      </details>
+      <details className="here-fx card white" data-testid="here-atm">
+        <summary>가까운 ATM</summary>
+        <AtmNear at={pos} label="여기서" city={w.city} testId="here-atm-near" />
+      </details>
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import type { Store } from './storeMatch';
 import type { User } from 'firebase/auth';
 import { aiAvailable, ASK_URL } from './ask/url';
+import type { AtmResult } from './atm';
 
 /** 지금 여기 근처 관광지 (뒷단 /nearby, 관광공사 자료). 뒷단이 없거나(에뮬레이터·비밀값 없음) 실패하면 null */
 export interface NearbyItem { id: string; name: string; kind: 'food' | 'cafe' | 'sight' | 'stay' | 'shop' | 'etc'; type: string; dist: number; walk: number; lat: number; lng: number; img?: string; addr?: string; line?: string }
@@ -104,5 +105,18 @@ export async function fetchVideos(user: User | null, name: string, area: string,
     if (!r.ok) return null;
     const j = (await r.json()) as { items?: VideoItem[] };
     return Array.isArray(j.items) ? j.items.filter((v) => /^[A-Za-z0-9_-]{11}$/.test(v.id) && /^https:\/\/i\.ytimg\.com\//.test(v.thumb)) : null;
+  } catch { return null; }
+}
+
+/** 가까운 ATM (worker /atm, 해외만 · 오픈스트리트맵). 뒷단이 없거나 실패하면 null → 지도 검색 링크만 */
+export async function fetchAtms(user: User | null, lat: number, lng: number): Promise<AtmResult> {
+  if (!aiAvailable() || !user) return null;
+  try {
+    const token = await user.getIdToken();
+    const r = await fetch(`${ASK_URL}/atm?lat=${lat.toFixed(4)}&lng=${lng.toFixed(4)}`, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(12000) });
+    if (!r.ok) return null;
+    const j = (await r.json()) as AtmResult;
+    if (!j || !Array.isArray(j.items)) return null;
+    return { ...j, items: j.items.filter((a) => a && typeof a.name === 'string' && Number.isFinite(a.lat) && Number.isFinite(a.lng) && Number.isFinite(a.dist)) };
   } catch { return null; }
 }
