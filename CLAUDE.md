@@ -43,4 +43,5 @@
 - `src/data/phrases.json` 현지어 여행 표현 10개 말 × 30문장(우리말·현지 글·한글 발음). `tests/unit/phrases.test.ts`.
 - `src/data/questions.json` 오늘의 한 질문 60개(`{place}` 자리). `tests/unit/askOfDay.test.ts`.
 - `src/data/prep.json` 나라별 '떠나기 전 준비'(입국 서류·여권 기간·반입 금지·돈·교통·앱·급할 때). 공식 자료와 대조한 것만, 모든 나라 같은 틀(`src/lib/prep.ts` prepProblems). 채우는 법·차례는 `docs/PREP-QUEUE.md`. `tests/unit/prep.test.ts`.
+- `src/data/common.json` 해외여행 공통 준비(트래블카드·현금 환전·로밍/eSIM)와 준비 탭에 보여 줄 여행 상식 고르기. 각 회사 공식 안내와 대조한 것만, 요금·한도·횟수 숫자는 넣지 않는다(`src/lib/common.ts` commonProblems). `tests/unit/common.test.ts`.
 - 입국 조건·물가는 바뀌니 화면엔 '기준 달'과 '떠나기 전 확인'을 같이 보여 준다. 가격 숫자는 넣지 않는다.

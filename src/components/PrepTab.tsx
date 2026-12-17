@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import PackingCard from './PackingCard';
 import BookingsCard from './BookingsCard';
 import CountryPrep from './CountryPrep';
+import { CommonPrep, PrepFaq } from './CommonPrep';
 import CityInfo from './CityInfo';
 import { Icon } from './ui';
 import { monthsLabel, seasonFor, useSeasons } from '../lib/seasons';
@@ -35,6 +36,8 @@ export default function PrepTab({ trip, trips }: { trip: Trip; trips: Trip[] }) 
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="prep-tab">
       <BookingsCard trip={trip} />
       {[...new Set(places.filter((p) => p.t === 'country').map((p) => p.id))].map((id) => <CountryPrep key={id} trip={trip} countryId={id} />)}
+      {/* 해외 공통(돈·통신)은 나라별 준비 바로 아래 한 번만 */}
+      {places.some((p) => p.t === 'country') && <CommonPrep />}
       <PackingCard trip={trip} trips={trips} />
 
       <section className="card white prep-card" data-testid="prep-way">
@@ -73,6 +76,8 @@ export default function PrepTab({ trip, trips }: { trip: Trip; trips: Trip[] }) 
           </section>
         );
       })}
+
+      <PrepFaq abroad={places.some((p) => p.t === 'country')} />
 
       {/* 말 익히기: 해외 여행일 때만, 그 나라 말로 (영어권은 오늘의 영어) */}
       {speak && (

@@ -1481,6 +1481,22 @@ test.describe.serial('보라핀 1단계', () => {
     await prep.scrollIntoViewIfNeeded();
     await shot(page, '33f-country-prep');
 
+    // 돈·통신 준비 (12-17, 해외 공통): 트래블카드·환전·로밍을 공식 안내로. 요금 숫자는 없고 기준 달을 보여 준다
+    const common = page.getByTestId('prep-common');
+    await expect(common).toContainText('2026년 12월 기준');
+    await common.getByText('트래블카드 (외화 충전 카드)').click();
+    await expect(common.getByTestId('prep-common-card')).toContainText('현지 통화를 골라요');
+    await expect(common.getByRole('link', { name: /토스뱅크 외화통장/ })).toHaveAttribute('href', /^https:\/\/www\.tossbank\.com\//);
+    await common.getByText('로밍·eSIM·유심').click();
+    await expect(common.getByRole('link', { name: /SK텔레콤 T로밍 전화/ })).toHaveAttribute('href', 'tel:+82263439000');
+    await common.scrollIntoViewIfNeeded();
+    await shot(page, '33i-prep-common');
+    // 자주 묻는 것: 해외여행이면 짐·공항·급할 때
+    const pfaq = page.getByTestId('prep-faq');
+    await pfaq.getByText('보조배터리 비행기에 가져가도 돼?').click();
+    await expect(pfaq).toContainText('들고 타야 해요');
+    await expect(pfaq.getByRole('link', { name: '다른 것 물어보기' })).toHaveAttribute('href', '/ask');
+
     // 내 여행 서류 (12-17): 여권 만료일을 적으면 이 여행에 충분한지 알려 준다. 여권번호는 이 기기에만
     await expect(prep.getByTestId('passport-add')).toBeVisible();
     const tripUrl = page.url();
