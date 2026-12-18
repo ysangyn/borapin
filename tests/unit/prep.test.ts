@@ -97,6 +97,51 @@ test('묶음 1 (12-18 공식 자료 대조): 일본·베트남·태국·필리�
   assert.ok(c.VNM.sos.mission.more!.some((m) => /다낭/.test(m.name)));
 });
 
+test('묶음 2 (12-18 공식 자료 대조): 싱가포르·말레이시아·인도네시아·괌·사이판·미국·호주가 대만과 같은 틀로 채워져 있다', () => {
+  const ids = ['SGP', 'MYS', 'IDN', 'GUM', 'MNP', 'USA', 'AUS'];
+  for (const id of ids) assert.ok(D.countries[id], `${id} 없음`);
+  const c = D.countries;
+  // 여권: 싱가포르·말레이시아·인도네시아는 입국일 기준 6개월, 미국(괌·사이판 포함)·호주는 머무는 동안
+  assert.deepEqual(ids.map((id) => c[id].passport.months), [6, 6, 6, 0, 0, 0, 0]);
+  for (const id of ids) assert.equal(c[id].passport.afterStay, undefined, id);
+  // 입국 서류: 공식 주소와 작성할 수 있는 때 (도착 며칠 전부터)
+  const entry = (id: string) => c[id].entry.map((e) => [e.url, e.open]);
+  assert.deepEqual(entry('SGP'), [['https://eservices.ica.gov.sg/sgarrivalcard/', 3]]);
+  assert.deepEqual(entry('MYS'), [['https://imigresen-online.imi.gov.my/mdac/main', 3]]);
+  assert.deepEqual(entry('IDN').slice(0, 2), [['https://allindonesia.imigrasi.go.id/', 3], ['https://evisa.imigrasi.go.id/', undefined]]);
+  assert.ok(c.IDN.entry.some((e) => /발리/.test(e.t)));
+  assert.deepEqual(entry('GUM'), [['https://g-cnmi-eta.cbp.dhs.gov/', undefined], ['https://cqa.guam.gov/', 3]]);
+  assert.deepEqual(entry('MNP'), [['https://g-cnmi-eta.cbp.dhs.gov/', undefined]]);
+  assert.deepEqual(entry('USA'), [['https://esta.cbp.dhs.gov/', undefined]]);
+  assert.equal(c.AUS.entry.length, 1);
+  assert.match(c.AUS.entry[0].t, /ETA/);
+  // 가져가면 안 되는 것
+  for (const t of [/전자담배/, /껌/, /담배/]) assert.ok(c.SGP.ban.some((b) => t.test(b.t)), `SGP ${t}`);
+  assert.ok(c.USA.ban.some((b) => /고기/.test(b.t)));
+  assert.ok(c.AUS.ban.some((b) => /음식/.test(b.t)));
+  // 급할 때: 긴급 번호와 공관 전화 (각 공관 누리집 대조)
+  const nums = (id: string) => c[id].sos.nums.map((n) => n.n);
+  assert.deepEqual(nums('SGP'), ['999', '995']);
+  assert.deepEqual(nums('MYS'), ['999']);
+  assert.deepEqual(nums('IDN'), ['110', '113']);
+  for (const id of ['GUM', 'MNP', 'USA']) assert.deepEqual(nums(id), ['911'], id);
+  assert.deepEqual(nums('AUS'), ['000']);
+  const tel = (id: string) => [c[id].sos.mission.tel, c[id].sos.mission.after];
+  assert.deepEqual(tel('SGP'), ['+65-6256-1188', '+65-9654-3528']);
+  assert.deepEqual(tel('MYS'), ['+60-3-4251-2336', '+60-17-623-8343']);
+  assert.deepEqual(tel('IDN'), ['+62-21-2967-2555', '+62-811-852-446']);
+  assert.deepEqual(tel('GUM'), ['+1-671-647-6488', undefined]);
+  assert.deepEqual(tel('MNP'), tel('GUM'));
+  assert.deepEqual(tel('USA'), ['+1-202-939-5600', '+1-202-641-8761']);
+  assert.deepEqual(tel('AUS'), ['+61-2-6270-4100', '+61-408-815-922']);
+  // 지역 공관
+  assert.ok(c.MYS.sos.mission.more!.some((m) => /코타키나발루/.test(m.name) && m.tel === '+60-88-206-110'));
+  assert.ok(c.IDN.sos.mission.more!.some((m) => /발리/.test(m.name) && m.tel === '+62-361-9588-040'));
+  assert.ok(c.USA.sos.mission.more!.some((m) => /로스앤젤레스/.test(m.name) && m.after === '+1-213-700-1147'));
+  assert.ok(c.USA.sos.mission.more!.some((m) => /호놀룰루/.test(m.name)));
+  assert.ok(c.AUS.sos.mission.more!.some((m) => /시드니/.test(m.name) && m.after === '+61-403-546-058'));
+});
+
 test('여권: 떠나는 날 뒤로 세는 나라 (홍콩 1개월·마카오 3개월)', () => {
   // 12-23 입국, 12-26 출국. 홍콩은 1-26까지 남아 있어야
   assert.equal(passportCheck(1, '2026-12-23', '2027-01-26', '2026-12-26', true).ok, true);
