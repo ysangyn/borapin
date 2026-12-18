@@ -18,7 +18,7 @@ export default function PassportLine({ trip, onlyWarn }: { trip: Trip; onlyWarn?
     return onlyWarn || !days.length ? null : <Link to="/space#travel-doc" className="tiny" data-testid="passport-add">여권 만료일을 적어 두면 이 여행에 충분한지 알려 드려요 ›</Link>;
   }
   // 여러 나라면 가장 까다로운 결과를 보여 준다
-  const results = countries.map((id) => tripPassport(days, prepFor(id)?.passport.months, doc.passExp)).filter((r): r is NonNullable<typeof r> => !!r);
+  const results = countries.map((id) => tripPassport(days, prepFor(id)?.passport.months, doc.passExp, prepFor(id)?.passport.afterStay)).filter((r): r is NonNullable<typeof r> => !!r);
   const worst = results.find((r) => !r.ok && r.sure) ?? results.find((r) => !r.ok) ?? results[0];
   if (!worst || (onlyWarn && worst.ok)) return null;
   return <span className={'passport-line' + (worst.ok ? ' ok' : ' bad')} role={worst.ok ? undefined : 'alert'} data-testid="passport-line">{worst.ok ? '✓ ' : '⚠ '}{worst.line}</span>;

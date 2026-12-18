@@ -66,6 +66,7 @@ export default function CountryPrep({ trip, countryId }: { trip: Trip; countryId
           {c.sos.nums.map((n) => <a key={n.n} className="chip" href={tel(n.n)}>{n.t} <b>{n.n}</b></a>)}
         </div>
         <span className="small"><b>{c.sos.mission.name}</b> · <a href={tel(c.sos.mission.tel)}>{c.sos.mission.tel}</a>{c.sos.mission.after && <> · 밤·휴일 <a href={tel(c.sos.mission.after)}>{c.sos.mission.after}</a></>}</span>
+        {(c.sos.mission.more ?? []).map((m) => <span key={m.name} className="small">{m.name} · <a href={tel(m.tel)}>{m.tel}</a>{m.after && <> · 밤·휴일 <a href={tel(m.after)}>{m.after}</a></>}</span>)}
         {c.sos.mission.addr && <span className="tiny muted">{c.sos.mission.addr}{c.sos.mission.how ? ` · ${c.sos.mission.how}` : ''}</span>}
         <span className="small">영사콜센터(서울, 24시간) · <a href={tel(CONSULAR_CALL)}>{CONSULAR_CALL}</a></span>
         <a className="tiny" href={c.sos.mission.url} target="_blank" rel="noreferrer">대표부·대사관 홈페이지</a>

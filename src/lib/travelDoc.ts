@@ -42,12 +42,12 @@ export function expiryNotice(expiry: string, today: string): { level: 'soon' | '
  * 이 여행에 여권이 충분한가.
  * months: 그 나라 기준(입국일 기준 개월 수, 0이면 머무는 동안만). 기준을 모르면 undefined → 6개월로 조심스럽게 보고 '확인해 보세요'(sure=false).
  */
-export function tripPassport(days: string[], months: number | undefined, expiry: string | null | undefined): { ok: boolean; sure: boolean; line: string } | null {
+export function tripPassport(days: string[], months: number | undefined, expiry: string | null | undefined, afterStay = false): { ok: boolean; sure: boolean; line: string } | null {
   if (!days.length || !expiry) return null;
   const first = days[0], last = days[days.length - 1];
   if (expiry < last) return { ok: false, sure: true, line: `여권이 여행 중(${ymdKo(expiry)})에 끝나요 · 새로 만들어야 떠날 수 있어요` };
   if (months != null) {
-    const c = passportCheck(months, first, expiry, last);
+    const c = passportCheck(months, first, expiry, last, afterStay);
     return { ok: c.ok, sure: true, line: c.line };
   }
   const c = passportCheck(6, first, expiry, last);

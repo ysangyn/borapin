@@ -12,13 +12,13 @@ export interface PrepCountry {
   /** 기준 달 'YYYY-MM' */
   at: string;
   /** months: 입국일 기준 남아 있어야 하는 개월 수 (0이면 머무는 동안만 유효하면 됨) */
-  passport: PrepLink & { months: number; line: string };
+  passport: PrepLink & { months: number; line: string; /** true면 입국일이 아니라 '떠나는 날 뒤로' months개월 (홍콩·마카오) */ afterStay?: boolean };
   entry: PrepEntry[];
   ban: (PrepItem & PrepLink)[];
   money: PrepItem[];
   transit: PrepItem[];
   apps: { n: string; d: string }[];
-  sos: { nums: { t: string; n: string }[]; mission: { name: string; tel: string; after?: string; addr?: string; how?: string; url: string } };
+  sos: { nums: { t: string; n: string }[]; mission: { name: string; tel: string; after?: string; addr?: string; how?: string; url: string; /** 지역 공관 (총영사관·분관) */ more?: { name: string; tel: string; after?: string }[] } };
 }
 export interface PrepData { at: string; countries: Record<string, PrepCountry> }
 
@@ -49,6 +49,7 @@ export function prepProblems(id: string, c: PrepCountry): string[] {
   need((c.apps?.length ?? 0) >= 2, 'apps 두 개 이상');
   need((c.sos?.nums?.length ?? 0) >= 1 && c.sos.nums.every((n) => /^\d{2,4}$/.test(n.n)), 'sos 긴급 번호');
   need(c.sos?.mission && c.sos.mission.name && TEL.test(c.sos.mission.tel ?? '') && HTTPS.test(c.sos.mission.url ?? '') && (!c.sos.mission.after || TEL.test(c.sos.mission.after)), 'sos.mission 이름·전화(+국가번호)·링크');
+  for (const m of c.sos?.mission?.more ?? []) need(m.name && TEL.test(m.tel ?? '') && (!m.after || TEL.test(m.after)), `지역 공관 '${m.name}' 전화(+국가번호)`);
   for (const t of texts(c)) {
     if (PRICE.test(t)) p.push(`${id}: 가격 숫자가 있어요 — "${t.slice(0, 30)}"`);
     if (t.length > 220) p.push(`${id}: 글이 너무 길어요 — "${t.slice(0, 30)}"`);
@@ -77,9 +78,9 @@ function addMonths(day: string, n: number): string {
   return ymd(new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), Math.min(d, last))));
 }
 
-/** 여권이 충분히 남았나: months개월(입국일 기준), 0이면 돌아오는 날까지 */
-export function passportCheck(months: number, entryDay: string, expiry: string, lastDay?: string | null): { ok: boolean; need: string; line: string } {
-  const need = months > 0 ? addMonths(entryDay, months) : (lastDay ?? entryDay);
+/** 여권이 충분히 남았나: months개월(입국일 기준, afterStay면 떠나는 날 기준), 0이면 돌아오는 날까지 */
+export function passportCheck(months: number, entryDay: string, expiry: string, lastDay?: string | null, afterStay = false): { ok: boolean; need: string; line: string } {
+  const need = months > 0 ? addMonths(afterStay ? (lastDay ?? entryDay) : entryDay, months) : (lastDay ?? entryDay);
   const ok = expiry >= need;
   return { ok, need, line: ok ? `여권이 충분히 남았어요 (${ymdKo(expiry)}까지)` : `여권이 ${ymdKo(need)}까지는 남아 있어야 해요 · 지금 여권은 ${ymdKo(expiry)}까지예요` };
 }
