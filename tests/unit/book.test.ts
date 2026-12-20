@@ -21,13 +21,14 @@ const input = (over: Partial<BookInput> = {}): BookInput => ({
       { id: '3', kind: 'flight', title: 'CI160 타오위안→인천', date: '2026-12-26', time: '11:50', code: 'QK7P2M', memo: '' },
     ],
     packing: [{ t: '여권', who: null, done: true }, { t: '우산', who: null, done: false }],
-    stay: { name: '중산 호텔' },
+    stay: { name: '중산 호텔', lat: 25.053, lng: 121.52 },
     hopes: { a: '야시장에서 실컷 먹기' },
   },
   plan: [
-    { name: '지우펀', day: '2026-12-24', time: '13:00', info: '버스로', kind: 'see', order: 1 },
-    { name: '닝샤 야시장', day: '2026-12-23', time: '19:00', info: '', kind: 'eat', order: 2 },
-    { name: '융캉제', day: null, time: null, info: '', kind: 'eat', order: 3 },
+    { name: '지우펀', day: '2026-12-24', time: '13:00', info: '버스로', kind: 'see', order: 1, lat: 25.109, lng: 121.845 },
+    { name: '닝샤 야시장', day: '2026-12-23', time: '19:00', info: '', kind: 'eat', order: 2, lat: 25.056, lng: 121.515 },
+    { name: '융캉제', day: null, time: null, info: '', kind: 'eat', order: 3, lat: 25.033, lng: 121.529 },
+    { name: '스린 야시장', day: '2026-12-24', time: '19:00', info: '', kind: 'eat', order: 4, lat: 25.088, lng: 121.524 },
   ],
   country: prepFor('TWN'),
   countryName: '대만',
@@ -42,7 +43,7 @@ const kinds = (b: ReturnType<typeof buildGuideBook>) => b.pages.map((p) => p.kin
 
 test('가이드북 쪽 차례: 표지 → 한눈에 → 입국 → 도착해서 → 하루씩 → 날짜 안 정한 곳 → 동네·근교 → 돈·교통 → 사 올 것 → 한마디 → 급할 때 → 준비물 → 메모 → 뒤표지', () => {
   const b = buildGuideBook(input());
-  assert.deepEqual(kinds(b), ['cover', 'glance', 'entry', 'arrive', 'day', 'day', 'day', 'day', 'loose', 'areas', 'money', 'buy', 'phrases', 'sos', 'packing', 'memo', 'back']);
+  assert.deepEqual(kinds(b), ['cover', 'glance', 'entry', 'arrive', 'map', 'day', 'day', 'day', 'day', 'loose', 'areas', 'money', 'buy', 'phrases', 'sos', 'packing', 'memo', 'back']);
   assert.equal(b.title, '타이베이 여행');
   assert.match(b.dates, /2026년 12월 23일/);
   assert.match(b.dates, /3박 4일/);
@@ -59,6 +60,8 @@ test('하루 쪽: 그날 일정을 시각 순으로, 비행기·숙소 시각이
   assert.ok(d1.kind === 'day');
   assert.match(d1.label, /1일째 · 12월 23일 \(수\)/);
   assert.deepEqual(d1.items.map((i) => i.name), ['CI161 인천→타오위안', '중산 호텔 체크인', '닝샤 야시장']);
+  // 지도 쪽 번호가 하루 쪽에도: 첫날 1번 닝샤 야시장
+  assert.equal(d1.items[2].no, 1);
   assert.equal(d1.items[0].time, '09:00');
   assert.match(d1.items[0].info ?? '', /10:40 도착/);
   const d4 = days[3];
@@ -115,4 +118,29 @@ test('여권번호·만료일은 가이드북에 들어가지 않는다 (입력�
 test('파일 이름: 글자·숫자·공백·._- 만', () => {
   assert.equal(bookFileName('타이베이 여행 (겨울)', '2026-12-23'), '보라핀 가이드북 - 타이베이 여행 겨울 2026-12-23.html');
   assert.equal(bookFileName('A&B #1', null), '보라핀 가이드북 - AB 1.html');
+});
+
+test('동선 지도 (12-21): 자리 있는 곳을 날마다 다른 색 번호로, 숙소는 집 표시, 인터넷 없이 그릴 수 있게 0~1 좌표로', () => {
+  const m = buildGuideBook(input()).pages.find((p) => p.kind === 'map');
+  assert.ok(m && m.kind === 'map');
+  assert.equal(m.days.length, 2); // 23일(닝샤), 24일(지우펀·스린) — 자리 없는 날은 빠짐
+  assert.deepEqual(m.days.map((d) => d.label), ['1일째', '2일째']);
+  assert.deepEqual(m.days[1].pts.map((p) => [p.no, p.name]), [[1, '지우펀'], [2, '스린 야시장']]);
+  assert.notEqual(m.days[0].color, m.days[1].color);
+  assert.deepEqual(m.loose.map((p) => p.name), ['융캉제']);
+  assert.ok(m.stay);
+  for (const p of [...m.days.flatMap((d) => d.pts), ...m.loose, m.stay!]) {
+    assert.ok(p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1, `${JSON.stringify(p)}`);
+  }
+  // 북쪽이 위: 지우펀(동쪽)이 닝샤(서쪽)보다 오른쪽, 스린(북쪽)이 융캉제(남쪽)보다 위
+  const pt = (n: string) => [...m.days.flatMap((d) => d.pts), ...m.loose].find((p) => p.name === n)!;
+  assert.ok(pt('지우펀').x > pt('닝샤 야시장').x);
+  assert.ok(pt('스린 야시장').y < pt('융캉제').y);
+  // 가로세로 비율을 지킨다 (위도에 따른 경도 줄임)
+  assert.ok(m.w > 0 && m.h > 0);
+});
+
+test('자리 있는 곳이 둘보다 적으면 지도 쪽은 없다', () => {
+  const b = buildGuideBook(input({ plan: [{ name: '지우펀', day: '2026-12-24', time: null, info: '', kind: 'see', order: 1, lat: 25.1, lng: 121.8 }], trip: { ...input().trip, stay: { name: '중산 호텔' } } }));
+  assert.ok(!b.pages.some((p) => p.kind === 'map'));
 });

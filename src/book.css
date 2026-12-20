@@ -124,3 +124,11 @@ body.book-file { margin: 0; background: #ECE8F7; color: #1E1640; font-family: -a
 .gb-toc li { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; }
 .gb-toc i { flex: 1; border-bottom: 1.5px dotted #C8B8FF; transform: translateY(-3px); }
 .gb-toc b { font-variant-numeric: tabular-nums; color: #5B3FD1; }
+/* 동선 지도 */
+.gb-map { width: 100%; height: auto; display: block; max-height: 420px; break-inside: avoid; }
+.gb-map-legend { display: flex; flex-direction: column; gap: 6px; }
+.gb-map-row { font-size: 13.5px; line-height: 1.5; padding-left: 26px; position: relative; }
+.gb-map-sw, .gb-map-home { position: absolute; left: 0; top: 3px; width: 16px; height: 16px; border-radius: 50%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.gb-map-sw.gb-loose { background: #fff; border: 2.5px solid #8A80A8; box-sizing: border-box; }
+.gb-map-home { border-radius: 3px; background: #1E1640; clip-path: polygon(50% 0, 100% 45%, 85% 45%, 85% 100%, 15% 100%, 15% 45%, 0 45%); }
+.gb-tl-dot.gb-no { font-size: 12.5px; }

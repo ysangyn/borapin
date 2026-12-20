@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import bookCss from '../book.css?inline';
 import { patchTrip, useTrips } from '../lib/data';
 import { usePlan } from '../lib/tripExtras';
-import { buildGuideBook, bookFileName, type Book, type BookLine, type BookPage } from '../lib/book';
+import { buildGuideBook, bookFileName, DAY_COLORS, type Book, type BookLine, type BookPage } from '../lib/book';
 import { CONSULAR_CALL, prepFor } from '../lib/prep';
 import { guideFor } from '../lib/guides';
 import { phraseLangFor, usePhrases } from '../lib/phrases';
@@ -12,6 +12,7 @@ import { cityFor, useWorld } from '../lib/world';
 import { COUNTRY_BY_ID } from '../lib/geo';
 import { tripDays } from '../lib/dates';
 import { Spinner } from '../components/ui';
+import RouteMap from '../components/BookMap';
 
 const KIND: Record<string, string> = { see: '볼', eat: '먹', buy: '살', do: '할', fest: '축', stay: '잠', flight: '✈', train: '차', bus: '차', ticket: '표', car: '차', etc: '·' };
 const tel = (n: string) => `tel:${n.replace(/[^+\d]/g, '')}`;
@@ -114,7 +115,7 @@ function Pages({ book, innerRef }: { book: Book; innerRef: React.RefObject<HTMLE
 }
 
 const HEAD: Partial<Record<BookPage['kind'], string>> = {
-  glance: '한눈에', entry: '들어갈 때', arrive: '도착해서', loose: '날짜를 안 정한 곳', areas: '동네와 근교', money: '돈·교통·앱',
+  glance: '한눈에', map: '동선', entry: '들어갈 때', arrive: '도착해서', loose: '날짜를 안 정한 곳', areas: '동네와 근교', money: '돈·교통·앱',
   buy: '사 올 것', phrases: '한마디', sos: '급할 때', packing: '준비물', memo: '메모',
 };
 
@@ -180,14 +181,16 @@ function Cover({ p, toc: list }: { p: Extract<BookPage, { kind: 'cover' }>; toc:
   );
 }
 
-function Lines({ items, empty }: { items: BookLine[]; empty?: boolean }) {
+function Lines({ items, empty, color }: { items: BookLine[]; empty?: boolean; color?: string }) {
   if (!items.length && empty) return <div className="gb-ruled" aria-label="손으로 적는 줄">{Array.from({ length: 7 }, (_, i) => <i key={i} />)}</div>;
   return (
     <ol className="gb-tl">
       {items.map((it, i) => (
         <li key={i} className={`gb-tl-row gb-k-${it.kind ?? 'x'}`}>
           <span className="gb-tl-time">{it.time ?? ''}</span>
-          <span className="gb-tl-dot" aria-hidden="true">{KIND[it.kind ?? ''] ?? ''}</span>
+          {it.no && color
+            ? <span className="gb-tl-dot gb-no" style={{ background: color }} aria-label={`지도 ${it.no}번`}>{it.no}</span>
+            : <span className="gb-tl-dot" aria-hidden="true">{KIND[it.kind ?? ''] ?? ''}</span>}
           <span className="gb-tl-text"><b>{it.name}</b>{it.info && <small>{it.info}</small>}</span>
         </li>
       ))}
@@ -241,7 +244,9 @@ function PageBody({ p }: { p: BookPage }) {
         </>
       );
     case 'day':
-      return <Lines items={p.items} empty />;
+      return <Lines items={p.items} empty color={DAY_COLORS[(p.n - 1) % DAY_COLORS.length]} />;
+    case 'map':
+      return <RouteMap p={p} />;
     case 'loose':
       return <Lines items={p.items} />;
     case 'areas':
@@ -301,3 +306,4 @@ function PageBody({ p }: { p: BookPage }) {
       return null;
   }
 }
+

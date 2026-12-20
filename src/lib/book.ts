@@ -13,7 +13,7 @@ import type { Booking, PackItem, PlanItem, Trip } from './types';
  */
 export interface BookInput {
   trip: Pick<Trip, 'title' | 'when' | 'places'> & Partial<Pick<Trip, 'bookings' | 'packing' | 'stay' | 'hopes'>>;
-  plan: Pick<PlanItem, 'name' | 'day' | 'time' | 'info' | 'kind' | 'order'>[];
+  plan: (Pick<PlanItem, 'name' | 'day' | 'time' | 'info' | 'kind' | 'order'> & Partial<Pick<PlanItem, 'lat' | 'lng'>>)[];
   country: PrepCountry | null;
   countryName: string;
   guide: CityGuide | null;
@@ -23,12 +23,14 @@ export interface BookInput {
   consular: string;
 }
 
-export interface BookLine { time?: string | null; name: string; info?: string; kind?: string }
+export interface BookLine { time?: string | null; name: string; info?: string; kind?: string; /** 동선 지도의 번호 */ no?: number }
+export interface MapPt { x: number; y: number; name: string; no?: number }
 export type BookPage =
   | { kind: 'cover'; title: string; dates: string; place: string; hopes: string[]; go?: string; stay?: string }
   | { kind: 'glance'; rows: { k: string; v: string }[]; stay: { name: string; addr?: string; inOut?: string } | null; flights: { title: string; when: string; code: string }[] }
   | { kind: 'entry'; items: { t: string; d: string; url: string; label: string; when?: string; warn?: string }[]; passport: string; bans: PrepItem[] }
   | { kind: 'arrive'; getIn: TD[]; around: TD[] }
+  | { kind: 'map'; w: number; h: number; days: { label: string; color: string; pts: MapPt[] }[]; loose: MapPt[]; stay: MapPt | null }
   | { kind: 'day'; n: number; day: string; label: string; items: BookLine[] }
   | { kind: 'loose'; items: BookLine[] }
   | { kind: 'areas'; areas: GuideArea[]; trips: GuideTrip[] }
@@ -68,6 +70,41 @@ function bookingLines(bs: Booking[], day: string): BookLine[] {
     }
   }
   return out;
+}
+
+/** 날마다 다른 색 (보라·분홍·파랑·초록·호박·남색) — 흑백으로 찍어도 번호로 구분된다 */
+export const DAY_COLORS = ['#5B3FD1', '#E0607E', '#2B57B5', '#1E7A4A', '#B07A00', '#1E1640'];
+
+/**
+ * 동선 지도: 바깥 지도 없이(인터넷 없이 열리는 파일에도) 그리도록 자리를 0~1로 펴 둔다. 북쪽이 위, 경도는 위도만큼 줄여 모양을 지킨다.
+ * 자리 있는 곳이 둘보다 적으면 null.
+ */
+export function routeMap(days: string[], plan: BookInput['plan'], stay: { name: string; lat: number; lng: number } | null): Extract<BookPage, { kind: 'map' }> | null {
+  const has = (p: BookInput['plan'][number]): p is BookInput['plan'][number] & { lat: number; lng: number } => p.lat != null && p.lng != null;
+  const withPos = plan.filter(has);
+  if (withPos.length + (stay ? 1 : 0) < 2 || withPos.length < 1) return null;
+  const all = [...withPos.map((p) => [p.lat, p.lng]), ...(stay ? [[stay.lat, stay.lng]] : [])];
+  const k = Math.cos((all.reduce((a, [la]) => a + la, 0) / all.length) * Math.PI / 180);
+  const X = (lng: number) => lng * k, Y = (lat: number) => -lat;
+  const xs = all.map(([, lo]) => X(lo)), ys = all.map(([la]) => Y(la));
+  let minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+  // 한 줄에 놓인 곳도 그릴 수 있게 가장 좁은 폭을 둔다, 둘레 여백 10%
+  const span = Math.max(maxX - minX, maxY - minY, 0.002);
+  const fit = (lo: number, hi: number) => { const m = (lo + hi) / 2, h = Math.max(hi - lo, span * 0.35) / 2; return [m - h, m + h]; };
+  [minX, maxX] = fit(minX, maxX); [minY, maxY] = fit(minY, maxY);
+  const padX = (maxX - minX) * 0.1, padY = (maxY - minY) * 0.1;
+  minX -= padX; maxX += padX; minY -= padY; maxY += padY;
+  const w = maxX - minX, h = maxY - minY, big = Math.max(w, h);
+  const at = (lat: number, lng: number) => ({ x: (X(lng) - minX) / w, y: (Y(lat) - minY) / h });
+  const r3 = (v: number) => Math.round(v * 1000) / 1000;
+  const pt = (lat: number, lng: number, name: string, no?: number): MapPt => { const p = at(lat, lng); return { x: r3(p.x), y: r3(p.y), name, ...(no ? { no } : {}) }; };
+  const ordered = (list: typeof withPos) => [...list].sort((a, b) => (a.time ?? '99').localeCompare(b.time ?? '99') || a.order - b.order);
+  const dayList = days.map((d, i) => ({ i, pts: ordered(withPos.filter((p) => p.day === d)).map((p, j) => pt(p.lat, p.lng, p.name, j + 1)) }))
+    .filter((d) => d.pts.length)
+    .map((d) => ({ label: `${d.i + 1}일째`, color: DAY_COLORS[d.i % DAY_COLORS.length], pts: d.pts }));
+  const set = new Set(days);
+  const loose = withPos.filter((p) => !p.day || !set.has(p.day)).sort((a, b) => a.order - b.order).map((p) => pt(p.lat, p.lng, p.name));
+  return { kind: 'map', w: r3(w / big), h: r3(h / big), days: dayList, loose, stay: stay ? pt(stay.lat, stay.lng, stay.name) : null };
 }
 
 export function buildGuideBook(x: BookInput): Book {
@@ -122,11 +159,21 @@ export function buildGuideBook(x: BookInput): Book {
   }
   if (x.guide && (x.guide.getIn.length || x.guide.around.length)) pages.push({ kind: 'arrive', getIn: x.guide.getIn, around: x.guide.around });
 
+  const stayPos = stayB?.lat != null && stayB?.lng != null ? { name: stayB.title, lat: stayB.lat, lng: stayB.lng }
+    : t.stay?.lat != null && t.stay?.lng != null ? { name: t.stay.name, lat: t.stay.lat, lng: t.stay.lng } : null;
+  const map = routeMap(days, x.plan, stayPos);
+  if (map) pages.push(map);
+  const noOf = new Map<string, number>();
+  for (const [i, d] of days.entries()) {
+    const dm = map?.days.find((m) => m.label === `${i + 1}일째`);
+    dm?.pts.forEach((p) => noOf.set(`${d}|${p.name}`, p.no!));
+  }
+
   // 하루 한 쪽: 비행기·숙소 시각 + 그날 일정 (시각 순, 시각 없는 곳은 뒤에 담은 차례대로)
   const dated = new Set(days);
   days.forEach((day, i) => {
     const plan = x.plan.filter((p) => p.day === day).sort((a, b) => a.order - b.order)
-      .map((p) => ({ time: p.time, name: p.name, ...(p.info ? { info: p.info } : {}), ...(p.kind ? { kind: p.kind } : {}) }));
+      .map((p) => ({ time: p.time, name: p.name, ...(p.info ? { info: p.info } : {}), ...(p.kind ? { kind: p.kind } : {}), ...(noOf.has(`${day}|${p.name}`) ? { no: noOf.get(`${day}|${p.name}`) } : {}) }));
     const items = [...bookingLines(bookings, day), ...plan].sort(byTime);
     pages.push({ kind: 'day', n: i + 1, day, label: `${i + 1}일째 · ${md(day)} (${dow(day)})`, items });
   });
