@@ -53,7 +53,7 @@ export default function BookingsCard({ trip }: { trip: Trip }) {
   const copy = (code: string) => { void navigator.clipboard?.writeText(code).then(() => toast('예약번호를 복사했어요'), () => undefined); };
 
   return (
-    <section className="card white prep-card" data-testid="bookings">
+    <section className="card white prep-card" id="prep-bookings" data-testid="bookings">
       <div className="row-between" style={{ alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
         <div className="hub-label" style={{ margin: 0 }}>예약</div>
         {!edit && (

@@ -177,6 +177,10 @@ describe('함께 쓰는 사람 (보라)', () => {
     await assertSucceeds(setDoc(T(db, 'bk1'), trip({ bookings: [{ id: 'a', kind: 'flight', title: 'KE723 인천→간사이', date: '2026-12-10', time: '09:20', code: 'ABC123', memo: '' }] })));
     await assertFails(setDoc(T(db, 'bk2'), trip({ bookings: 'KE723' })));
     await assertFails(setDoc(T(db, 'bk3'), trip({ bookings: Array.from({ length: 31 }, (_, i) => ({ id: `b${i}`, kind: 'etc', title: '', date: null, time: null, code: '', memo: '' })) })));
+    // 떠나기 전 할 일 체크 (12-21): 이름 목록(40개까지)만
+    await assertSucceeds(setDoc(T(db, 'pd1'), trip({ prepDone: ['money', 'data', 'entry:0'] })));
+    await assertFails(setDoc(T(db, 'pd2'), trip({ prepDone: 'money' })));
+    await assertFails(setDoc(T(db, 'pd3'), trip({ prepDone: Array.from({ length: 41 }, (_, i) => `x${i}`) })));
   });
   test('우리 공간(main) 말고 다른 공간은 만들거나 읽지 못한다', async () => {
     const db = as.bora();

@@ -54,6 +54,8 @@ export interface Trip {
   way?: { go?: WayPick | null; back?: WayPick | null };
   /** 예약: 비행기·숙소·기차·표 (편명·체크인 시각·예약번호를 메일함 대신 여기서) */
   bookings?: Booking[];
+  /** 떠나기 전 할 일에서 사람이 체크한 칸 (lib/prepList.ts — 입국신고서·돈·데이터·어댑터·앱·가방 점검·가이드북·돌아올 때) */
+  prepDone?: string[];
   source: 'app' | 'v22';
   createdBy?: { uid: string; email: string; name: string };
   createdAt?: Timestamp | null;

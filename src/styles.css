@@ -2218,3 +2218,44 @@ button.pub-photo { cursor: zoom-in; }
 .passport-line.bad { background: var(--coral-mist); color: var(--coral-ink); }
 .tdoc-f { display: flex; flex-direction: column; gap: 6px; }
 .tdoc-quick { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px 14px; }
+
+/* 준비 탭 '떠나기 전 할 일' (12-21, components/PrepTodos.tsx) */
+.todo-card { background: var(--card); border: 1.5px solid var(--edge); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 16px 6px; }
+.todo-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.todo-title { margin: 0; font-family: 'Jua', 'Pretendard Variable', sans-serif; font-weight: 400; font-size: 22px; letter-spacing: -0.01em; }
+.todo-dday { font-family: 'Jua', 'Pretendard Variable', sans-serif; font-size: 16px; padding: 3px 12px; border-radius: 999px; background: var(--violet); color: #fff; }
+.todo-meter { display: flex; gap: 3px; margin-top: 12px; }
+.todo-meter i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.todo-meter i.done { background: var(--violet); }
+.todo-meter i.warn { background: var(--coral); }
+.todo-sum { margin: 6px 0 0; font-size: 12.5px; color: var(--ink3); font-weight: 600; }
+.todo-group { margin-top: 14px; }
+.todo-when { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--ink3); padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.todo-group ul { list-style: none; margin: 0; padding: 0; }
+.todo-row { display: grid; grid-template-columns: 36px 1fr auto; gap: 8px; align-items: start; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.todo-group li:last-child { border-bottom: none; }
+.todo-mark { width: 36px; height: 36px; margin: -4px 0 0 -6px; padding: 0; border: none; background: none; display: grid; place-items: center; position: relative; cursor: pointer; }
+span.todo-mark { cursor: default; }
+.todo-mark::before { content: ''; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--edge-strong); background: var(--card); box-sizing: border-box; }
+.todo-row.auto .todo-mark::before { border-radius: 7px; }
+.todo-row.later .todo-mark::before { border-style: dashed; }
+.todo-row.done .todo-mark::before { background: var(--violet); border-color: var(--violet); }
+.todo-row.done .todo-mark::after { content: ''; position: absolute; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: translate(0, -1px) rotate(45deg); }
+.todo-row.warn .todo-mark::before { border-color: var(--coral); background: var(--coral-mist); }
+.todo-row.warn .todo-mark::after { content: '!'; position: absolute; font-weight: 800; font-size: 13px; color: var(--coral-ink); }
+.todo-mark:focus-visible { outline: 2px solid var(--violet); outline-offset: -4px; border-radius: 50%; }
+.todo-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 3px; }
+.todo-body b { font-size: 14.5px; font-weight: 600; overflow-wrap: anywhere; }
+.todo-row.done .todo-body b { color: var(--ink4); font-weight: 500; }
+.todo-row.warn .todo-body b { color: var(--coral-ink); }
+.todo-line { font-size: 13px; color: var(--ink2); line-height: 1.45; }
+.todo-row.later .todo-line { color: var(--violet-dark); font-weight: 600; }
+.todo-act { align-self: flex-start; margin-top: 2px; padding: 4px 0; border: none; background: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--violet); text-decoration: none; cursor: pointer; }
+.todo-auto { font-size: 11px; color: var(--ink4); padding-top: 6px; }
+/* 가이드북 들머리: 책 한 권 모양 */
+.book-cta { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--radius); background: var(--violet-dark); color: #fff; text-decoration: none; box-shadow: var(--shadow); }
+.book-cta-spine { flex: none; width: 34px; height: 44px; border-radius: 3px 7px 7px 3px; background: #fff; box-shadow: inset 7px 0 0 var(--coral), 3px 3px 0 rgba(0, 0, 0, 0.18); }
+.book-cta-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.book-cta-copy b { font-size: 15.5px; }
+.book-cta-copy span { font-size: 12.5px; line-height: 1.45; opacity: 0.88; }
+.book-cta > svg { flex: none; opacity: 0.8; }

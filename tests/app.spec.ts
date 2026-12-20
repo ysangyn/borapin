@@ -1340,7 +1340,7 @@ test.describe.serial('보라핀 1단계', () => {
   });
 
   test('계획: 날짜 고르기는 달력. 떠나는 날 → 오는 날을 누르면 몇 박 며칠이 저절로 (사용자 의견 11-25)', async ({ page }) => {
-    test.setTimeout(120_000); // 달력 → 여행 만들기 → 떠나기 전 한눈에 → 가이드 → 예약까지 한 흐름
+    test.setTimeout(180_000); // 달력 → 여행 만들기 → 떠나기 전 한눈에 → 가이드 → 예약 → 할 일 → 가이드북까지 한 흐름
     // 환율은 CI가 날마다 받는 값이라 시험에서는 정해 둔 값으로
     await page.route('**/data/abroad.json', (r) => r.fulfill({ json: { fx: { TWD: 43.5 }, fxAt: '2026-12-02' } }));
     await signIn(page, OWNER);
@@ -1470,7 +1470,7 @@ test.describe.serial('보라핀 1단계', () => {
 
     // 떠나기 전 준비 (12-17): 대만은 온라인 입국신고서가 먼저, 공식 주소로, 언제부터 쓸 수 있는지
     const prep = page.getByTestId('country-prep');
-    await expect(prep).toContainText('대만 떠나기 전 준비');
+    await expect(prep).toContainText('대만 입국과 현지에서');
     await expect(prep.getByTestId('cprep-entry')).toContainText('온라인 입국신고서 (TWAC)');
     await expect(prep.getByTestId('cprep-window')).toContainText('부터 작성할 수 있어요');
     await expect(prep.getByRole('link', { name: /작성하러 가기/ })).toHaveAttribute('href', 'https://twac.immigration.gov.tw/');
@@ -1525,6 +1525,62 @@ test.describe.serial('보라핀 1단계', () => {
     await expect(page.getByTestId('country-prep').getByTestId('passport-line')).toContainText('까지는 남아 있어야 해요');
     await page.getByTestId('trip-tabs').getByRole('tab', { name: '개요' }).click();
     await expect(page.getByTestId('trip-brief').getByTestId('passport-line')).toBeVisible();
+
+    // 떠나기 전 할 일 (12-21): 준비 탭 맨 위에 '언제 무엇을'. 예약·여권·준비물은 저절로, 나머지는 눌러서 체크
+    await page.getByTestId('trip-tabs').getByRole('tab', { name: '준비' }).click();
+    const todos = page.getByTestId('prep-todos');
+    await expect(todos).toBeVisible();
+    await expect(todos.getByTestId('prep-dday')).toContainText(/^D-\d+$/);
+    const todo = (id: string) => todos.locator(`[data-id="${id}"]`);
+    await expect(todo('flight')).toHaveClass(/done/);
+    await expect(todo('stay')).toHaveClass(/done/); // 현지 글자 주소까지 넣었음
+    await expect(todo('passport')).toHaveClass(/warn/); // 석 달 남은 여권 → 대만에는 모자람
+    await expect(todo('entry:0')).toHaveClass(/later/); // 다음 달 여행이라 입국신고서는 아직
+    await expect(todo('entry:0')).toContainText('부터 작성할 수 있어요');
+    await expect(todo('plug')).toContainText('A(110V)');
+    await expect(todo('back')).toContainText('한국에 못 가져와요');
+    const before = await todos.getByTestId('prep-progress').innerText();
+    await todo('money').getByRole('checkbox').click();
+    await expect(page.getByRole('status')).toContainText('끝냈어요');
+    await expect(todo('money')).toHaveClass(/done/);
+    await expect(todos.getByTestId('prep-progress')).not.toHaveText(before);
+    await todos.scrollIntoViewIfNeeded();
+    await shot(page, '33j-prep-todos');
+    // 다시 누르면 할 일로
+    await todo('money').getByRole('checkbox').click();
+    await expect(todo('money')).not.toHaveClass(/done/);
+
+    // 가이드북 (12-21): 일정·예약·입국·한마디·급할 때를 한 권으로. 저장한 파일에 여권번호는 없다
+    await page.getByTestId('prep-book').click();
+    await expect(page).toHaveURL(/\/trips\/[^/?]+\/book$/);
+    const gbook = page.getByTestId('trip-book');
+    await expect(gbook.locator('[data-kind="cover"]')).toBeVisible();
+    await expect(gbook.locator('[data-kind="day"]')).toHaveCount(4); // 3박 4일
+    await expect(gbook.locator('[data-kind="glance"]')).toContainText('台北市中山區南京西路1號');
+    await expect(gbook.locator('[data-kind="glance"]')).toContainText('QK7P2M');
+    await expect(gbook.locator('[data-kind="day"]').first()).toContainText('CI161');
+    await expect(gbook.locator('[data-kind="entry"]')).toContainText('twac.immigration.gov.tw');
+    await expect(gbook.locator('[data-kind="loose"]')).toContainText('지우펀');
+    await expect(gbook.locator('[data-kind="phrases"]')).toContainText('捷運'); // 대만은 번체·대만 말
+    await expect(gbook.locator('[data-kind="sos"]').getByRole('link', { name: /110/ })).toHaveAttribute('href', 'tel:110');
+    await shot(page, '33k-book-cover');
+    await gbook.locator('[data-kind="glance"]').scrollIntoViewIfNeeded();
+    await shot(page, '33l-book-glance');
+    await gbook.locator('[data-kind="day"]').first().scrollIntoViewIfNeeded();
+    await shot(page, '33m-book-day');
+    await gbook.locator('[data-kind="phrases"]').scrollIntoViewIfNeeded();
+    await shot(page, '33n-book-phrases');
+    const [dl] = await Promise.all([page.waitForEvent('download'), gbook.getByTestId('book-save-file').click()]);
+    expect(dl.suggestedFilename()).toMatch(/^보라핀 가이드북 - .+\.html$/);
+    const html = fs.readFileSync((await dl.path())!, 'utf8');
+    expect(html).toContain('台北市中山區南京西路1號');
+    expect(html).toContain('<style>');
+    expect(html).not.toContain('M123A4567');
+    expect(html).not.toContain('data-testid="book-tools"'); // 저장 단추는 파일에 안 들어간다
+    await expect(gbook.getByTestId('book-tools')).toContainText('저장했어요');
+    // 저장하면 할 일 '가이드북 저장해 두기'가 끝남으로
+    await gbook.getByRole('link', { name: '준비로 돌아가기' }).click();
+    await expect(page.getByTestId('prep-todos').locator('[data-id="book"]')).toHaveClass(/done/);
   });
 
   test('어디든 찾아보기: 홈에서 서산을 찾으면 큰 지도에서 서산 창이 열리고, 지도에서 교토를 찾으면 세계로 (사용자 의견 11-21)', async ({ page }) => {

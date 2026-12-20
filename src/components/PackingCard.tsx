@@ -63,7 +63,7 @@ export default function PackingCard({ trip, trips }: { trip: Trip; trips: Trip[]
   };
 
   return (
-    <section className="card white" data-testid="packing" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <section className="card white" id="prep-packing" data-testid="packing" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       <div className="row-between" style={{ alignItems: 'center' }}>
         <h2 className="h2" style={{ fontSize: 17 }}>준비물</h2>
         {list.length > 0 && (

@@ -17,6 +17,7 @@ import { preloadCheer } from './lib/celebrate';
 const Trips = lazy(() => import('./pages/Trips'));
 const Welcome = lazy(() => import('./pages/Welcome'));
 const TripDetail = lazy(() => import('./pages/TripDetail'));
+const TripBook = lazy(() => import('./pages/TripBook'));
 const Record = lazy(() => import('./pages/Record'));
 const MapPage = lazy(() => import('./pages/MapPage'));
 const Memories = lazy(() => import('./pages/Memories'));
@@ -118,6 +119,7 @@ export default function App() {
               <Route path="/trips" element={<Trips />} />
               <Route path="/trips/:id" element={<TripDetail />} />
               <Route path="/trips/:id/plan-next" element={<PlanFlow />} />
+              <Route path="/trips/:id/book" element={<TripBook />} />
               <Route path="/trips/:id/edit" element={<Record />} />
               <Route path="/record" element={<Record />} />
               <Route path="/map" element={<MapPage />} />

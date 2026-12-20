@@ -18,8 +18,8 @@ export default function CountryPrep({ trip, countryId }: { trip: Trip; countryId
   const first = tripDays(trip.when)[0] ?? null;
   const at = `${+c.at.slice(0, 4)}년 ${+c.at.slice(5)}월`;
   return (
-    <section className="card white prep-card country-prep" data-testid="country-prep">
-      <div className="hub-label">{name} 떠나기 전 준비</div>
+    <section className="card white prep-card country-prep" id="prep-country" data-testid="country-prep">
+      <div className="hub-label">{name} 입국과 현지에서</div>
 
       {c.entry.map((e) => {
         const w = entryWindow(e, first, today());

@@ -14,7 +14,7 @@ export function CommonPrep({ stay, city }: { stay?: { lat: number; lng: number }
     <section className="card white prep-card country-prep" data-testid="prep-common">
       <div className="hub-label">돈·통신 준비</div>
       {COMMON.sections.map((s) => (
-        <details key={s.id} className="cprep-more common-sec" data-testid={`prep-common-${s.id}`}>
+        <details key={s.id} id={`prep-common-${s.id}`} className="cprep-more common-sec" data-testid={`prep-common-${s.id}`}>
           <summary>{s.t}</summary>
           <span className="small">{s.lead}</span>
           <ul className="common-tips">

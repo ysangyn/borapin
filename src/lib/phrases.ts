@@ -24,10 +24,10 @@ export function usePhrases(): PhraseData | null {
 }
 
 const BY_NAME: [RegExp, string][] = [
-  [/일본어/, 'ja'], [/중국어|광둥어/, 'zh'], [/태국어/, 'th'], [/베트남어/, 'vi'], [/스페인어/, 'es'], [/프랑스어/, 'fr'],
+  [/일본어/, 'ja'], [/번체/, 'tw'], [/중국어|광둥어/, 'zh'], [/태국어/, 'th'], [/베트남어/, 'vi'], [/스페인어/, 'es'], [/프랑스어/, 'fr'],
   [/이탈리아어/, 'it'], [/독일어/, 'de'], [/인도네시아어|말레이어/, 'id'], [/포르투갈어/, 'pt'],
 ];
-export const LANG_LABEL: Record<string, string> = { ja: '일본어', zh: '중국어', th: '태국어', vi: '베트남어', es: '스페인어', fr: '프랑스어', it: '이탈리아어', de: '독일어', id: '인도네시아어', pt: '포르투갈어', en: '영어' };
+export const LANG_LABEL: Record<string, string> = { ja: '일본어', zh: '중국어', tw: '대만 중국어', th: '태국어', vi: '베트남어', es: '스페인어', fr: '프랑스어', it: '이탈리아어', de: '독일어', id: '인도네시아어', pt: '포르투갈어', en: '영어' };
 
 /** '중국어(번체)' · '말레이어·영어' 같은 글자에서 표현 묶음 코드 ('영어'만 있으면 'en') */
 export function phraseLangFor(lang: string): string | null {

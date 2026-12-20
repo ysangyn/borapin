@@ -62,6 +62,7 @@ service cloud.firestore {
         && optList(d, 'planDone', 10)
         && (!('way' in d) || (d.way is map && d.way.keys().hasOnly(['go', 'back'])))
         && optList(d, 'bookings', 30)
+        && optList(d, 'prepDone', 40)
         && d.v == 1;
     }
 
