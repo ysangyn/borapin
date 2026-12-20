@@ -25,7 +25,7 @@ export interface BookInput {
 
 export interface BookLine { time?: string | null; name: string; info?: string; kind?: string }
 export type BookPage =
-  | { kind: 'cover'; title: string; dates: string; place: string; hopes: string[] }
+  | { kind: 'cover'; title: string; dates: string; place: string; hopes: string[]; go?: string; stay?: string }
   | { kind: 'glance'; rows: { k: string; v: string }[]; stay: { name: string; addr?: string; inOut?: string } | null; flights: { title: string; when: string; code: string }[] }
   | { kind: 'entry'; items: { t: string; d: string; url: string; label: string; when?: string; warn?: string }[]; passport: string; bans: PrepItem[] }
   | { kind: 'arrive'; getIn: TD[]; around: TD[] }
@@ -80,8 +80,6 @@ export function buildGuideBook(x: BookInput): Book {
   const abroad = t.places.some((p) => p.t === 'country');
   const pages: BookPage[] = [];
 
-  pages.push({ kind: 'cover', title: t.title, dates, place: [x.countryName, x.city?.city].filter(Boolean).join(' · '), hopes: Object.values(t.hopes ?? {}).filter(Boolean) });
-
   // 한눈에: 숙소(현지 주소 크게) · 비행기 · 돈·말·콘센트·시차
   const stayB = bookings.find((b) => b.kind === 'stay');
   const stay = stayB ? { name: stayB.title, ...(stayB.addr ? { addr: stayB.addr } : {}), ...(stayB.date ? { inOut: `${md(stayB.date)}${stayB.time ? ` ${stayB.time}` : ''} 체크인${stayB.end ? ` · ${md(stayB.end)}${stayB.endTime ? ` ${stayB.endTime}` : ''} 체크아웃` : ''}` } : {}) }
@@ -91,6 +89,15 @@ export function buildGuideBook(x: BookInput): Book {
     when: [b.date ? `${md(b.date)} (${dow(b.date)})` : '', b.time ? `${b.time} 출발` : '', b.endTime ? `${b.endTime} 도착` : ''].filter(Boolean).join(' · '),
     code: b.code,
   }));
+  // 표지: 가는 편(첫 비행기·기차) 한 줄과 숙소 이름
+  const goB = bookings.filter((b) => b.kind !== 'stay' && b.date && (!days[0] || b.date <= days[0])).sort((a, b) => `${a.date}${a.time ?? ''}`.localeCompare(`${b.date}${b.time ?? ''}`))
+    .find((b) => b.date === (days[0] ?? b.date));
+  pages.push({
+    kind: 'cover', title: t.title, dates, place: [x.countryName, x.city?.city].filter(Boolean).join(' · '), hopes: Object.values(t.hopes ?? {}).filter(Boolean),
+    ...(goB ? { go: `${goB.title}${goB.time ? ` · ${goB.time}` : ''}` } : {}),
+    ...(stay ? { stay: stay.name } : {}),
+  });
+
   const rows: { k: string; v: string }[] = [];
   if (x.city) {
     rows.push({ k: '돈', v: x.city.cur });

@@ -46,6 +46,11 @@ test('가이드북 쪽 차례: 표지 → 한눈에 → 입국 → 도착해서 
   assert.equal(b.title, '타이베이 여행');
   assert.match(b.dates, /2026년 12월 23일/);
   assert.match(b.dates, /3박 4일/);
+  // 표지: 첫날 가는 편과 숙소
+  const cover = b.pages[0];
+  assert.ok(cover.kind === 'cover');
+  assert.equal(cover.go, 'CI161 인천→타오위안 · 09:00');
+  assert.equal(cover.stay, '중산 호텔');
 });
 
 test('하루 쪽: 그날 일정을 시각 순으로, 비행기·숙소 시각이 그날 앞뒤에', () => {
