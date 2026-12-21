@@ -64,9 +64,12 @@ body.book-file { margin: 0; background: #ECE8F7; color: #1E1640; font-family: -a
 
 /* 하루: 시각 | 표시 | 할 것 */
 .gb-tl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.gb-tl-row { display: grid; grid-template-columns: 46px 24px 1fr; gap: 8px; align-items: start; padding: 9px 0; border-bottom: 1px solid #F0ECFB; break-inside: avoid; }
+.gb-tl-row { display: flex; gap: 8px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid #F0ECFB; break-inside: avoid; }
+.gb-tl-row > .gb-tl-time { flex: 0 0 46px; }
+.gb-tl-row > .gb-tl-dot { flex: 0 0 24px; }
+.gb-tl-row > .gb-tl-text { flex: 1 1 auto; }
 .gb-tl-time { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 13.5px; padding-top: 2px; }
-.gb-tl-dot { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; color: #fff; background: #9B82F6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.gb-tl-dot { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800; color: #fff; background: #9B82F6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .gb-k-eat .gb-tl-dot { background: #E0607E; } .gb-k-stay .gb-tl-dot { background: #1E1640; } .gb-k-flight .gb-tl-dot, .gb-k-train .gb-tl-dot, .gb-k-bus .gb-tl-dot { background: #4D7FE0; } .gb-k-x .gb-tl-dot { background: #C8B8FF; }
 .gb-tl-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .gb-tl-text b { font-size: 15px; overflow-wrap: anywhere; }
@@ -113,7 +116,11 @@ body.book-file { margin: 0; background: #ECE8F7; color: #1E1640; font-family: -a
   .gbook { display: block; padding: 0; max-width: none; }
   .gb-page { border: none; border-radius: 0; box-shadow: none; padding: 0; min-height: 0; break-after: page; page-break-after: always; }
   .gb-page:last-child { break-after: auto; page-break-after: auto; }
-  .gb-page.gb-cover { min-height: 180mm; border: 1px solid #D4CBF2; }
+  .gb-page.gb-cover { min-height: 0; border: 1px solid #D4CBF2; }
+  .gb-cover-top { padding: 22px 20px 18px; }
+  .gb-cover-title { font-size: 34px; }
+  .gb-cover-ticket { padding: 12px 20px; }
+  .gb-cover-foot { padding: 10px 20px; }
   .gb-page a { color: #1E1640; text-decoration: none; }
   .gb-cover-ticket::before, .gb-cover-ticket::after { background: #fff; }
 }
@@ -153,9 +160,18 @@ body.book-file { margin: 0; background: #ECE8F7; color: #1E1640; font-family: -a
 .book-mode { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #fff; border: 1px solid #D4CBF2; align-self: flex-start; }
 .book-mode button { border: none; background: none; font: inherit; font-size: 13.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px; color: #4B4762; cursor: pointer; }
 .book-mode button.on { background: #1E1640; color: #fff; }
-@media print { .gb-cover-photo { aspect-ratio: 3 / 2; } }
+
 /* 우리 장소 */
 .gb-verdict { margin-left: 8px; font-size: 12px; font-weight: 700; color: #6E6490; }
 .gb-verdict.gb-again { color: #A63A52; }
 .gb-review { font-size: 13.5px; }
 .gb-review span { font-weight: 700; color: #5B3FD1; margin-right: 4px; }
+
+/* 인쇄(PDF): 표지는 한 쪽에 — 이 덩어리는 위의 화면용 규칙을 덮도록 파일 맨 끝에 둔다 */
+@media print {
+  .gb-cover-photo { aspect-ratio: auto; height: 58mm; }
+  .gb-cover-photo img { height: 58mm; }
+  .gb-toc { display: block; padding: 10px 20px 0; columns: 2; column-gap: 18px; }
+  .gb-toc li { display: flex; font-size: 11.5px; line-height: 1.5; margin: 0 0 3px; break-inside: avoid; }
+  .gb-toc i { transform: none; margin-bottom: 4px; }
+}
