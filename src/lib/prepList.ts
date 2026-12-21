@@ -1,5 +1,6 @@
 import { entryWindow, type PrepCountry } from './prep';
 import { needsAdapter } from './rules';
+import { airlineOf } from './bookingText';
 import type { Booking, PackItem } from './types';
 
 /**
@@ -33,6 +34,8 @@ export interface PrepListInput {
   /** 'none' = 여권 만료일을 아직 안 적음, null = 확인할 수 없음(날짜 없음) */
   passport: { ok: boolean; line: string } | 'none' | null;
   ticked: string[];
+  /** 도시 가이드의 '공항에서 시내로' (guides.json getIn) */
+  getIn?: { t: string; d: string }[];
 }
 
 export const PREP_WHEN_LABEL: Record<PrepWhen, string> = { now: '지금 해 둘 것', go: '떠나기 가까이', back: '돌아올 때' };
@@ -78,6 +81,17 @@ export function prepTodos(x: PrepListInput): PrepTodo[] {
     ...(stayOk ? {} : { act: { kind: 'go' as const, to: 'bookings' as const, label: stay ? '주소 넣기' : '예약 넣기' } }),
   });
 
+  if (x.abroad) {
+    // 공항에서 숙소까지: 비행기 예약의 도착 공항(예: 김포→쑹산)에 맞는 길을 고른다
+    const flights = x.bookings.filter((b) => b.kind === 'flight').sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`));
+    const arrPort = flights[0]?.title.split('→')[1]?.trim() ?? '';
+    const gi = x.getIn ?? [];
+    const pick = arrPort ? gi.find((g) => g.t.includes(arrPort)) : undefined;
+    out.push(manual('arrive', 'now', '공항에서 숙소 가는 길 정하기',
+      pick ? `${pick.t} — ${pick.d.split('.')[0]}.` : gi.length ? gi.map((g) => g.t).join(' · ') : '도착해서 무엇을 탈지(전철·버스·택시·픽업) 정해 두면 덜 헤매요'));
+    out.push(manual('insurance', 'now', '여행자보험 들기', '떠나기 전에 가입해야 해요. 쓰는 카드에 여행자보험 혜택이 있는지도 봐요.'));
+  }
+
   if (c) {
     c.entry.forEach((e, i) => {
       const id = `entry:${i}`;
@@ -105,6 +119,10 @@ export function prepTodos(x: PrepListInput): PrepTodo[] {
     act: { kind: 'go', to: 'packing', label: '준비물 보기' },
   });
 
+  if (x.abroad) {
+    const names = [...new Set(x.bookings.filter((b) => b.kind === 'flight').map((b) => airlineOf(b.title)?.name).filter(Boolean))];
+    out.push(manual('checkin', 'go', '모바일 체크인', `${names.length ? `${names.join('·')} 앱이나 누리집에서 해요. ` : ''}열리는 때는 항공사마다 달라요. 출발 전날쯤 열리는 곳이 많아요.`));
+  }
   if (c && c.ban.length) out.push(manual('bag', 'go', '가방 점검 · 가져가면 안 되는 것 빼기', c.ban.map((b) => b.t).join(' · '), { kind: 'go', to: 'country', label: '자세히' }));
   out.push(manual('book', 'go', '가이드북 저장해 두기', '인터넷이 안 될 때도 일정·주소·급할 때 번호를 볼 수 있어요', { kind: 'go', to: 'book', label: '가이드북 보기' }));
   if (x.abroad) out.push(manual('back', 'back', HOME_QUARANTINE.t, HOME_QUARANTINE.line, { kind: 'url', href: HOME_QUARANTINE.url, label: HOME_QUARANTINE.label }));

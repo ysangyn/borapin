@@ -22,7 +22,7 @@ const by = (l: ReturnType<typeof prepTodos>, id: string) => l.find((x) => x.id =
 
 test('떠나기 전 할 일 (대만): 지금(여권·예약·돈·데이터·어댑터·앱·준비물) → 떠나기 가까이(입국신고서·가방 점검·가이드북) → 돌아올 때', () => {
   const l = prepTodos(base);
-  assert.deepEqual(ids(l), ['passport', 'flight', 'stay', 'money', 'data', 'plug', 'apps', 'packing', 'entry:0', 'bag', 'book', 'back']);
+  assert.deepEqual(ids(l), ['passport', 'flight', 'stay', 'arrive', 'insurance', 'money', 'data', 'plug', 'apps', 'packing', 'entry:0', 'checkin', 'bag', 'book', 'back']);
   // 지금 / 떠나기 가까이 / 돌아올 때 세 묶음
   assert.deepEqual([...new Set(l.map((x) => x.when))], ['now', 'go', 'back']);
   assert.equal(by(l, 'entry:0').when, 'go');
@@ -80,4 +80,24 @@ test('진행: 끝낸 것 / 전체, 아직 열리지 않은 칸도 셈에 든다'
   const p = prepProgress(l);
   assert.equal(p.total, l.length);
   assert.equal(p.done, 3);
+});
+
+test('공항에서 숙소 가는 길·여행자보험·모바일 체크인 (12-21 사용자)', () => {
+  const getIn = [{ t: '타오위안 공항 → 시내', d: '공항철도로 타이베이역까지.' }, { t: '쑹산 공항 → 시내', d: '공항이 시내에 있어요. MRT 갈색선으로 바로.' }];
+  const flight = { id: 'a', kind: 'flight' as const, title: 'TW667 김포→쑹산', date: '2026-12-23', time: '11:10', code: '', memo: '' };
+  const l = prepTodos({ ...base, getIn, bookings: [flight] });
+  // 도착 공항(쑹산)에 맞는 길을 골라 준다
+  assert.match(by(l, 'arrive').line, /쑹산 공항 → 시내 — 공항이 시내에 있어요/);
+  assert.equal(by(l, 'arrive').when, 'now');
+  // 비행기가 없으면 길 이름들만
+  assert.match(by(prepTodos({ ...base, getIn }), 'arrive').line, /타오위안 공항 → 시내 · 쑹산 공항 → 시내/);
+  assert.equal(by(l, 'insurance').when, 'now');
+  assert.match(by(l, 'insurance').line, /떠나기 전/);
+  // 모바일 체크인: 비행기 예약에서 항공사 이름
+  const ck = by(l, 'checkin');
+  assert.equal(ck.when, 'go');
+  assert.match(ck.t, /모바일 체크인/);
+  assert.match(ck.line, /항공사마다/);
+  // 국내 여행·비행기 없는 여행엔 체크인 칸이 없다
+  assert.ok(!ids(prepTodos({ ...base, abroad: false, country: null, plug: null })).includes('checkin'));
 });

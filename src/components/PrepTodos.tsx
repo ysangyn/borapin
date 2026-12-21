@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { patchTrip } from '../lib/data';
 import { tripDays } from '../lib/dates';
 import { prepFor } from '../lib/prep';
+import { guideFor } from '../lib/guides';
 import { PREP_WHEN_LABEL, prepProgress, prepTodos, type PrepGo, type PrepTodo, type PrepWhen } from '../lib/prepList';
 import { tripPassport } from '../lib/travelDoc';
 import { useTravelDoc } from '../lib/travelDocStore';
@@ -45,7 +46,8 @@ export default function PrepTodos({ trip }: { trip: Trip }) {
     bookings: trip.bookings ?? [], packing: trip.packing ?? [],
     passport: passport && passport !== 'none' ? { ok: passport.ok, line: passport.line } : passport,
     ticked: trip.prepDone ?? [],
-  }), [countryId, prep, city?.plug, first, last, today, trip.bookings, trip.packing, passport, trip.prepDone]);
+    getIn: guideFor(trip.places[0])?.getIn ?? [],
+  }), [trip.places, countryId, prep, city?.plug, first, last, today, trip.bookings, trip.packing, passport, trip.prepDone]);
   const prog = prepProgress(list);
   const dd = dLabel(first, last, today);
 
