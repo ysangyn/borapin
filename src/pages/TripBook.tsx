@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useParams } from 'react-router-dom';
 import bookCss from '../book.css?inline';
-import { patchTrip, useTrips } from '../lib/data';
+import { patchTrip, usePlaces, useTrips } from '../lib/data';
 import { useNotes, usePlan } from '../lib/tripExtras';
 import { useTripPhotos } from '../lib/photos';
 import { photoUrl } from '../lib/photoData';
@@ -12,7 +12,8 @@ import { CONSULAR_CALL, prepFor } from '../lib/prep';
 import { guideFor } from '../lib/guides';
 import { phraseLangFor, usePhrases } from '../lib/phrases';
 import { cityFor, useWorld } from '../lib/world';
-import { COUNTRY_BY_ID } from '../lib/geo';
+import { COUNTRY_BY_ID, placeLong } from '../lib/geo';
+
 import { tripDays } from '../lib/dates';
 import { Spinner } from '../components/ui';
 import RouteMap from '../components/BookMap';
@@ -34,6 +35,7 @@ export default function TripBook() {
   const trip = trips?.find((t) => t.id === id);
   const notes = useNotes(id);
   const photos = useTripPhotos(id);
+  const { places: allRecs } = usePlaces();
   const [mode, setMode] = useState<'story' | 'guide' | null>(null);
   const story = (mode ?? (trip?.status === 'done' ? 'story' : 'guide')) === 'story';
   const bookRef = useRef<HTMLElement>(null);
@@ -46,7 +48,7 @@ export default function TripBook() {
 
   const book: Book | null = useMemo(() => {
     if (!trip || !plan || !world) return null;
-    if (story && (!notes || !photos)) return null;
+    if (story && (!notes || !photos || !allRecs)) return null;
     const cp = trip.places.find((p) => p.t === 'country');
     const city = trip.places.map((p) => (p.t === 'country' ? cityFor(world, p) : null)).find(Boolean) ?? null;
     const code = city ? phraseLangFor(city.lang) : null;
@@ -54,7 +56,7 @@ export default function TripBook() {
     const input = {
       trip, plan,
       country: cp && cp.t === 'country' ? prepFor(cp.id) : null,
-      countryName: cp && cp.t === 'country' ? COUNTRY_BY_ID.get(cp.id)?.name ?? '' : '',
+      countryName: cp && cp.t === 'country' ? COUNTRY_BY_ID.get(cp.id)?.name ?? '' : trip.places[0] ? placeLong(trip.places[0]) : '',
       guide: guideFor(trip.places[0]),
       city,
       phrases: code && code !== 'en' ? phrases?.langs[code]?.items ?? null : null,
@@ -66,9 +68,11 @@ export default function TripBook() {
       ...input,
       notes: (notes ?? []).map((n) => ({ text: n.text, by: n.by.name, day: n.day ?? null, ...(n.openAt ? { openAt: n.openAt } : {}) })),
       photos: (photos ?? []).map((p) => ({ id: p.id, taken: p.taken, w: p.w, h: p.h, takenGuess: p.takenGuess })),
+      recs: (allRecs ?? []).filter((r) => r.tripId === trip.id && r.status !== 'want')
+        .map((r) => ({ name: r.name, kind: r.kind, verdict: r.verdict, reviews: r.reviews ?? {}, ...(r.lat != null && r.lng != null ? { lat: r.lat, lng: r.lng } : {}) })),
       today: new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10),
     });
-  }, [trip, plan, world, phrases, story, notes, photos]);
+  }, [trip, plan, world, phrases, story, notes, photos, allRecs]);
 
   const markSaved = () => {
     if (trip && !(trip.prepDone ?? []).includes('book')) void patchTrip(trip.id, { prepDone: [...(trip.prepDone ?? []), 'book'] }).catch(() => undefined);
@@ -108,7 +112,9 @@ export default function TripBook() {
     ) : (
       <>
         <div className="book-tools" data-testid="book-tools">
-          <Link to={`/trips/${trip.id}?tab=prep`} className="book-back" aria-label="준비로 돌아가기">‹ 준비</Link>
+          {trip.status === 'done'
+            ? <Link to={`/trips/${trip.id}`} className="book-back" aria-label="여행으로 돌아가기">‹ 여행</Link>
+            : <Link to={`/trips/${trip.id}?tab=prep`} className="book-back" aria-label="준비로 돌아가기">‹ 준비</Link>}
           <div className="book-tools-row">
             <button type="button" className="book-btn" onClick={() => void saveFile()} data-testid="book-save-file">파일로 저장</button>
             <button type="button" className="book-btn line" onClick={savePdf} data-testid="book-save-pdf">PDF로 저장</button>
@@ -160,7 +166,7 @@ function Pages({ book, innerRef }: { book: Book; innerRef: React.RefObject<HTMLE
 }
 
 const HEAD: Partial<Record<BookPage['kind'], string>> = {
-  glance: '한눈에', map: '동선', look: '돌아보면', notes: '날짜 없는 이야기', entry: '들어갈 때', arrive: '도착해서', loose: '날짜를 안 정한 곳', areas: '동네와 근교', money: '돈·교통·앱',
+  glance: '한눈에', map: '동선', look: '돌아보면', notes: '날짜 없는 이야기', places: '우리 장소', entry: '들어갈 때', arrive: '도착해서', loose: '날짜를 안 정한 곳', areas: '동네와 근교', money: '돈·교통·앱',
   buy: '사 올 것', phrases: '한마디', sos: '급할 때', packing: '준비물', memo: '메모',
 };
 
@@ -308,6 +314,17 @@ function PageBody({ p }: { p: BookPage }) {
           {p.photos.length > 0 && <div className={`gb-photos n${Math.min(p.photos.length, 4)}`}>{p.photos.map((id) => <BookImg key={id} photo={{ kind: 'trip', id }} size="t" />)}</div>}
           {p.items.length > 0 ? <Lines items={p.items} color={DAY_COLORS[(p.n - 1) % DAY_COLORS.length]} /> : !p.photos.length && !p.notes.length ? <Lines items={[]} empty /> : null}
           {p.notes.map((n, i) => <blockquote key={i} className="gb-note"><p>{n.text}</p><cite>{n.by}</cite></blockquote>)}
+        </>
+      );
+    case 'places':
+      return (
+        <>
+          {p.items.map((r) => (
+            <div key={r.name} className="gb-area">
+              <b>{r.name}{r.verdict && <span className={`gb-verdict${r.verdict === '또 갈래요' ? ' gb-again' : ''}`}>{r.verdict}</span>}</b>
+              {r.reviews.map((v) => <p key={v.by} className="gb-review"><span>{v.by}</span> {v.text}</p>)}
+            </div>
+          ))}
         </>
       );
     case 'notes':

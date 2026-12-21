@@ -34,6 +34,7 @@ export type BookPage =
   | { kind: 'look'; line: string; hopes: string[]; again: string[]; sealed?: string }
   | { kind: 'story'; n: number; day: string; label: string; items: BookLine[]; notes: { text: string; by: string }[]; photos: string[] }
   | { kind: 'notes'; notes: { text: string; by: string }[] }
+  | { kind: 'places'; items: { name: string; kind: string; verdict?: string; reviews: { by: string; text: string }[] }[] }
   | { kind: 'glance'; rows: { k: string; v: string }[]; stay: { name: string; addr?: string; inOut?: string } | null; flights: { title: string; when: string; code: string }[] }
   | { kind: 'entry'; items: { t: string; d: string; url: string; label: string; when?: string; warn?: string }[]; passport: string; bans: PrepItem[] }
   | { kind: 'arrive'; getIn: TD[]; around: TD[] }
@@ -227,8 +228,14 @@ export interface StoryInput extends BookInput {
   plan: (BookInput['plan'][number] & { done?: boolean; doneDay?: string | null; again?: boolean })[];
   notes: { text: string; by: string; day?: string | null; openAt?: string }[];
   photos: { id: string; taken: string | null; w: number; h: number; takenGuess: boolean }[];
+  /** 우리 장소 기록 (다녀왔어요): 한 줄 평·또 갈래 */
+  recs: { name: string; kind: string; verdict: 'again' | 'once' | 'meh' | null; reviews: Record<string, string>; lat?: number; lng?: number }[];
   today: string;
 }
+
+/** 우리 장소 평가 글 (lib/placeRecs.ts VERDICTS와 같은 말 — 그쪽은 firebase를 불러 여기서 못 씀) */
+const VERDICT_KO = { again: '또 갈래요', once: '한 번이면 충분', meh: '별로' } as const;
+const RANK = { again: 0, once: 1, meh: 2 } as const;
 
 /** 표지 사진: 날짜 있는 가로 사진 중 먼저 찍은 것 → 가로 사진 → 아무 사진 → 그 도시 사진 */
 export function pickCover(photos: StoryInput['photos'], place: { src: string; credit: string } | null): CoverPhoto | null {
@@ -244,6 +251,9 @@ export function buildStoryBook(x: StoryInput): Book {
   const days = tripDays(x.trip.when);
   const dayOf = (p: StoryInput['plan'][number]) => p.doneDay ?? p.day;
   const did = x.plan.filter((p) => p.done);
+  const planNames = new Set(did.map((p) => p.name));
+  const recsOnly = x.recs.filter((r) => !planNames.has(r.name));
+  const placeCount = did.length + recsOnly.length;
   const open = x.notes.filter((n) => !n.openAt || n.openAt <= x.today);
   const sealed = x.notes.filter((n) => n.openAt && n.openAt > x.today);
   const pages: BookPage[] = [];
@@ -253,21 +263,23 @@ export function buildStoryBook(x: StoryInput): Book {
 
   const parts = [x.photos.length ? `사진 ${x.photos.length}장` : '', open.length ? `이야기 ${open.length}개` : ''].filter(Boolean);
   const lastPart = parts[parts.length - 1] ?? '';
-  const line = `${days.length ? `${days.length}일 동안 ` : ''}${did.length}곳에 ${parts.length ? `가고, ${parts.join('과 ')}${lastPart.endsWith('장') ? '을' : '를'} 남겼어요.` : '다녀왔어요.'}`;
+  const left = parts.length ? `${parts.join('과 ')}${lastPart.endsWith('장') ? '을' : '를'} 남겼어요.` : '';
+  const line = `${days.length ? `${days.length}일 동안 ` : ''}${placeCount ? `${placeCount}곳에 ${left ? `가고, ${left}` : '다녀왔어요.'}` : left || '다녀왔어요.'}`;
   const sealedBy = new Map<string, number>();
   sealed.forEach((n) => sealedBy.set(n.openAt!, (sealedBy.get(n.openAt!) ?? 0) + 1));
   const sealedLine = [...sealedBy].sort().map(([d, n]) => `${d.slice(0, 4)}년 ${md(d)}에 열리는 편지 ${n}통`).join(', ');
   pages.push({
     kind: 'look', line,
     hopes: Object.values(x.trip.hopes ?? {}).filter(Boolean),
-    again: did.filter((p) => p.again).sort((a, b) => a.order - b.order).map((p) => p.name),
+    again: [...new Set([...did.filter((p) => p.again).sort((a, b) => a.order - b.order).map((p) => p.name), ...x.recs.filter((r) => r.verdict === 'again').map((r) => r.name)])],
     ...(sealedLine ? { sealed: `${sealedLine}이 있어요.` } : {}),
   });
 
   const stayB = (x.trip.bookings ?? []).find((b) => b.kind === 'stay');
   const stayPos = stayB?.lat != null && stayB?.lng != null ? { name: stayB.title, lat: stayB.lat, lng: stayB.lng }
     : x.trip.stay?.lat != null && x.trip.stay?.lng != null ? { name: x.trip.stay.name, lat: x.trip.stay.lat, lng: x.trip.stay.lng } : null;
-  const map = routeMap(days, did.map((p) => ({ ...p, day: dayOf(p) })), stayPos);
+  const recPts = recsOnly.filter((r) => r.lat != null && r.lng != null).map((r, i) => ({ name: r.name, day: null, time: null, info: '', order: 1000 + i, lat: r.lat, lng: r.lng }));
+  const map = routeMap(days, [...did.map((p) => ({ ...p, day: dayOf(p) })), ...recPts], stayPos);
   if (map) pages.push(map);
   const noOf = new Map<string, number>();
   days.forEach((d, i) => map?.days.find((m) => m.label === `${i + 1}일째`)?.pts.forEach((p) => noOf.set(`${d}|${p.name}`, p.no!)));
@@ -279,6 +291,16 @@ export function buildStoryBook(x: StoryInput): Book {
     const photos = x.photos.filter((p) => p.taken?.startsWith(day)).sort((a, b) => a.taken!.localeCompare(b.taken!)).slice(0, 6).map((p) => p.id);
     pages.push({ kind: 'story', n: i + 1, day, label: `${i + 1}일째 · ${md(day)} (${dow(day)})`, items, notes, photos });
   });
+  if (x.recs.length) {
+    pages.push({
+      kind: 'places',
+      items: [...x.recs].sort((a, b) => (a.verdict ? RANK[a.verdict] : 3) - (b.verdict ? RANK[b.verdict] : 3)).map((r) => ({
+        name: r.name, kind: r.kind,
+        ...(r.verdict ? { verdict: VERDICT_KO[r.verdict] } : {}),
+        reviews: Object.entries(r.reviews).filter(([, t]) => t?.trim()).map(([by, text]) => ({ by, text })),
+      })),
+    });
+  }
   const set = new Set(days);
   const loose = open.filter((n) => !n.day || !set.has(n.day)).map((n) => ({ text: n.text, by: n.by }));
   if (loose.length) pages.push({ kind: 'notes', notes: loose });

@@ -169,13 +169,14 @@ const story = (over: Partial<StoryInput> = {}): StoryInput => ({
     { id: 'p2', taken: '2026-12-23T20:10', w: 4000, h: 3000, takenGuess: false },
     { id: 'p9', taken: null, w: 4000, h: 3000, takenGuess: true },
   ],
+  recs: [],
   today: '2026-12-28',
   ...over,
 });
 
 test('여행책 쪽 차례: 표지(사진) → 돌아보면 → 동선(간 곳) → 하루씩(한 일·이야기·사진) → 날짜 없는 이야기 → 메모 → 뒤표지', () => {
   const b = buildStoryBook(story());
-  assert.deepEqual(kinds(b), ['cover', 'look', 'map', 'story', 'story', 'story', 'story', 'notes', 'memo', 'back']);
+  assert.deepEqual(kinds(b), ['cover', 'look', 'map', 'story', 'story', 'story', 'story', 'notes', 'memo', 'back']); // 우리 장소 기록이 없으면 그 쪽은 없음
   const cover = b.pages[0];
   assert.ok(cover.kind === 'cover');
   assert.equal(cover.kicker, '다녀온 여행');
@@ -226,4 +227,26 @@ test('표지 사진 고르기: 여행 사진 → 없으면 그 도시 사진(출
   const back = g.pages.at(-1)!;
   assert.ok(back.kind === 'back');
   assert.ok(back.sources.some((s) => s.includes('CC BY-SA 4.0')));
+});
+
+test('여행책: 우리 장소 기록(한 줄 평·또 갈래)도 간 곳으로 — 요약·또 가고 싶은 곳·우리 장소 쪽·동선', () => {
+  const recs: StoryInput['recs'] = [
+    { name: '아종 곱창국수', kind: 'food', verdict: 'again', reviews: { 보라: '줄 설 만해', 영상: '고수 빼고' }, lat: 25.044, lng: 121.507 },
+    { name: '닝샤 야시장', kind: 'food', verdict: 'once', reviews: {} }, // 일정과 같은 곳은 한 번만 센다
+  ];
+  const b = buildStoryBook(story({ recs }));
+  const l = b.pages.find((p) => p.kind === 'look');
+  assert.ok(l && l.kind === 'look');
+  assert.equal(l.line, '4일 동안 4곳에 가고, 사진 4장과 이야기 3개를 남겼어요.');
+  assert.deepEqual(l.again, ['닝샤 야시장', '융캉제', '아종 곱창국수']);
+  const pl = b.pages.find((p) => p.kind === 'places');
+  assert.ok(pl && pl.kind === 'places');
+  assert.deepEqual(pl.items.map((x) => [x.name, x.verdict]), [['아종 곱창국수', '또 갈래요'], ['닝샤 야시장', '한 번이면 충분']]);
+  assert.deepEqual(pl.items[0].reviews, [{ by: '보라', text: '줄 설 만해' }, { by: '영상', text: '고수 빼고' }]);
+  const m = b.pages.find((p) => p.kind === 'map');
+  assert.ok(m && m.kind === 'map' && m.loose.some((p) => p.name === '아종 곱창국수'));
+  // 간 곳이 하나도 없으면 '0곳에' 대신 남긴 것만
+  const none = buildStoryBook(story({ plan: [], recs: [] })).pages.find((p) => p.kind === 'look');
+  assert.ok(none && none.kind === 'look');
+  assert.equal(none.line, '4일 동안 사진 4장과 이야기 3개를 남겼어요.');
 });

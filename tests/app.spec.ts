@@ -938,6 +938,9 @@ test.describe.serial('보라핀 1단계', () => {
     const sbook = page.getByTestId('trip-book');
     await expect(sbook.locator('[data-kind="cover"]')).toContainText('다녀온 여행');
     await expect(sbook.locator('[data-kind="look"]')).toContainText('남겼어요');
+    await expect(sbook.locator('[data-kind="look"]')).not.toContainText('0곳');
+    await expect(sbook.locator('[data-kind="cover"]')).toContainText('강릉'); // 국내 여행도 지역 이름
+    await expect(sbook.locator('[data-kind="places"]')).toContainText('초당할머니순두부'); // 우리 장소 기록도 간 곳
     await expect(sbook.locator('[data-kind="look"]')).toContainText('열리는 편지 1통');
     await expect(sbook).toContainText('바다 보며 커피 마신 날');
     await expect(sbook).not.toContainText('1년 뒤에도 같이 커피 마시자');
