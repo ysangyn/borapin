@@ -59,9 +59,15 @@ export function arrange(stops: Stop[], days: string[], stay?: { lat: number; lng
       groups[pick.i].push(p);
     }
   }
+  // 자리를 모르는 곳: 마지막 날에 몰지 않고, 그날 무게에 비해 가장 덜 찬 날부터 하나씩 (담은 차례 유지)
+  const extra: Stop[][] = days.map(() => []);
+  for (const s of noPos) {
+    const k = [...live].sort((a, b) => (groups[a].length + extra[a].length) / (w[a] || 1) - (groups[b].length + extra[b].length) / (w[b] || 1) || a - b)[0];
+    extra[k].push(s);
+  }
   const out: Arranged[] = [];
   days.forEach((day, i) => {
-    const seq: Stop[] = [...orderDay(groups[i], stay), ...(i === live[live.length - 1] ? noPos : [])];
+    const seq: Stop[] = [...orderDay(groups[i], stay), ...extra[i]];
     // 못 박은 곳(시간 있음)은 시간 순으로 섞어 넣는다
     const pins = pinned.filter((p) => p.day === day).sort((a, b) => (a.time ?? '').localeCompare(b.time ?? ''));
     const merged = [...seq];

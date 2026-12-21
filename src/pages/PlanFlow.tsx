@@ -362,6 +362,9 @@ function RouteStep({ trip, onNext }: { trip: Trip; onNext: () => void }) {
     <div className="flow-body">
       <WayPicker trip={trip} dir="go" />
       <RouteMap days={days} items={(d) => dayItems(d)} stay={stay} />
+      {items.some((p) => p.lat == null || p.lng == null) && (
+        <p className="tiny" data-testid="route-nopos" style={{ margin: 0, color: 'var(--ink3)' }}>지도에서 자리를 모르는 곳은 날마다 고르게 나눴어요. 날짜를 골라 옮겨 주세요.</p>
+      )}
       {days.map((d, k) => {
         const list = dayItems(d);
         const far = dayDistance(list.map((p) => ({ id: p.id, lat: p.lat, lng: p.lng })), stay) > (abroad ? 15 : 60);
