@@ -90,9 +90,20 @@ const LABEL_SEP = '(?:\\s*\\([^)\\n]{0,12}\\))?\\s*[:：#]?\\s*';
 const FLIGHT_CODE_LABEL = '(?:예약\\s*번호|예약\\s*코드|Booking\\s*(?:Reference|Ref\\.?|Code|No\\.?|Number)|Reservation\\s*(?:Number|No\\.?|Code)|PNR|Record\\s*Locator|Confirmation\\s*(?:Number|No\\.?|Code))';
 const STAY_CODE_LABEL = '(?:예약\\s*확인\\s*번호|예약\\s*번호|확인\\s*번호|Booking\\s*(?:ID|Number|No\\.?|Reference)|Confirmation\\s*(?:Number|No\\.?|Code)|Reservation\\s*(?:Number|No\\.?|ID)|Itinerary\\s*(?:Number|No\\.?))';
 
+/** 항공 예약번호(PNR)는 6자리. 칸 이름 뒤 몇 줄 안에서 찾되 승객 이름(HWANG/BORA)·칸 이름 낱말은 건너뛴다 */
+const NOT_PNR = new Set(['NUMBER', 'STATUS', 'ISSUED', 'TICKET', 'PERSON', 'ADULTS', 'SEARCH', 'RECORD', 'FLIGHT', 'AIRWAY']);
 function flightCode(text: string): string {
-  const m = new RegExp(`${FLIGHT_CODE_LABEL}${LABEL_SEP}([A-Za-z0-9]{5,8})(?![A-Za-z0-9])`, 'i').exec(text);
-  return m ? m[1].toUpperCase() : '';
+  for (const m of text.matchAll(new RegExp(FLIGHT_CODE_LABEL, 'gi'))) {
+    const tail = text.slice(m.index! + m[0].length, m.index! + m[0].length + 90);
+    for (const t of tail.matchAll(/(?<![A-Za-z0-9/])([A-Za-z0-9]{2,})(?![A-Za-z0-9])(\s*\/)?/g)) {
+      if (t[2]) continue; // 성/이름
+      const w = t[1].toUpperCase();
+      if (w.length !== 6 || t[1] !== w || NOT_PNR.has(w) || /^\d+$/.test(w)) continue;
+      if (FLIGHT_ONE.test(w)) continue;
+      return w;
+    }
+  }
+  return '';
 }
 function stayCode(text: string): string {
   for (const m of text.matchAll(new RegExp(`${STAY_CODE_LABEL}${LABEL_SEP}([A-Za-z0-9][A-Za-z0-9.\\-]{2,24}[A-Za-z0-9])(?![A-Za-z0-9])`, 'gi'))) {
@@ -104,6 +115,7 @@ function stayCode(text: string): string {
 // ── 항공권 ───────────────────────────────────────────────
 const CODES = Object.keys(AIRLINES).sort((a, b) => b.length - a.length).join('|');
 const FLIGHT_RE = new RegExp(`(?<![A-Za-z0-9])(${CODES})\\s?(\\d{1,4})(?![\\d:])`, 'g');
+const FLIGHT_ONE = new RegExp(`^(${CODES})\\d{1,4}$`);
 
 /** 전자항공권 글 → 비행기 예약들 (편마다 하나) */
 export function parseFlightText(text: string, ref: string): Booking[] {

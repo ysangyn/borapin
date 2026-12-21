@@ -154,3 +154,13 @@ test('airlines.json: 코드는 두 글자, 수하물 주소는 https, 공항 이
   }
   for (const [k, n] of Object.entries(d.airports)) { assert.match(k, /^[A-Z]{3}$/); assert.ok(n.trim()); }
 });
+
+test('예약번호 칸 바로 뒤에 승객 이름(성/이름)이 오면 이름을 예약번호로 읽지 않는다 (12-21 사용자: HWANG)', () => {
+  const t = '예약번호 승객명\nHWANG/BORA MS   QK7P2M\nTW667 TPE ICN 2026-12-26 19:25 22:55';
+  const r = parseFlightText(t, REF);
+  assert.equal(r[0].code, 'QK7P2M');
+  const t2 = 'Booking Reference : HWANG/YOUNGSANG MR\nTW667 TPE ICN 26DEC 19:25 22:55';
+  assert.equal(parseFlightText(t2, REF)[0].code, '');
+  // 6자리 글자만인 예약번호는 그대로
+  assert.equal(parseFlightText('예약번호: LKQZTH\nTW667 TPE ICN 2026-12-26 19:25 22:55', REF)[0].code, 'LKQZTH');
+});
