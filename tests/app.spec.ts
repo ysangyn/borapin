@@ -818,7 +818,8 @@ test.describe.serial('보라핀 1단계', () => {
     await shot(page, '12c-memories');
   });
 
-  test('여행 상세: 탭 넷, 일정 3단계, 들른 곳, 둘의 기록, 예정 여행 준비물', async ({ page }) => {
+  test('여행 상세: 탭 넷, 일정 3단계, 들른 곳, 둘의 기록, 여행책, 예정 여행 준비물', async ({ page }) => {
+    test.setTimeout(120_000);
     await signIn(page, OWNER);
     // 홈 단계 카드: 다음 주말 여행(계획하기로 만든 것). 단추는 말한 탭(준비)으로, 카드는 개요로
     await expect(page.getByTestId('headline')).toBeVisible();
@@ -929,6 +930,27 @@ test.describe.serial('보라핀 1단계', () => {
     await expect(page.getByRole('status')).toContainText('봉했어요');
     await expect(notes.getByTestId('capsule-sealed')).toContainText('에 열려요');
     await expect(notes).not.toContainText('1년 뒤에도 같이 커피 마시자');
+
+    // 다녀온 여행 → 여행책 (12-21): 돌아보면 한 줄, 하루 쪽, 봉한 편지는 내용 없이 '열리는 편지'로만
+    await page.getByRole('tab', { name: '개요' }).click();
+    await page.getByTestId('trip-storybook').click();
+    await expect(page).toHaveURL(/\/book$/);
+    const sbook = page.getByTestId('trip-book');
+    await expect(sbook.locator('[data-kind="cover"]')).toContainText('다녀온 여행');
+    await expect(sbook.locator('[data-kind="look"]')).toContainText('남겼어요');
+    await expect(sbook.locator('[data-kind="look"]')).toContainText('열리는 편지 1통');
+    await expect(sbook).toContainText('바다 보며 커피 마신 날');
+    await expect(sbook).not.toContainText('1년 뒤에도 같이 커피 마시자');
+    await expect(sbook.getByRole('tab', { name: '여행책' })).toHaveAttribute('aria-selected', 'true');
+    await shot(page, '13c-storybook');
+    await sbook.locator('[data-kind="look"]').scrollIntoViewIfNeeded();
+    await shot(page, '13d-storybook-look');
+    const [sdl] = await Promise.all([page.waitForEvent('download'), sbook.getByTestId('book-save-file').click()]);
+    expect(sdl.suggestedFilename()).toMatch(/^보라핀 여행책 - .+\.html$/);
+    expect(fs.readFileSync((await sdl.path())!, 'utf8')).not.toContain('1년 뒤에도 같이 커피 마시자');
+    // 떠나기 전 가이드북으로 바꿔 볼 수도 있다
+    await sbook.getByRole('tab', { name: '떠나기 전 가이드북' }).click();
+    await expect(sbook.locator('[data-kind="cover"]')).not.toContainText('다녀온 여행');
 
     // 준비물: 예정된 제주 여행
     await page.goto('/trips');

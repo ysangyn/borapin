@@ -21,12 +21,19 @@ export interface BookInput {
   /** [묶음, 우리말, 현지 글, 한글 발음] */
   phrases: string[][] | null;
   consular: string;
+  /** 표지 사진으로 쓸 그 도시 사진 (위키미디어 공용, 출처 함께) */
+  coverPlace?: { src: string; credit: string } | null;
 }
+
+export type CoverPhoto = { kind: 'trip'; id: string } | { kind: 'place'; src: string; credit: string };
 
 export interface BookLine { time?: string | null; name: string; info?: string; kind?: string; /** 동선 지도의 번호 */ no?: number }
 export interface MapPt { x: number; y: number; name: string; no?: number }
 export type BookPage =
-  | { kind: 'cover'; title: string; dates: string; place: string; hopes: string[]; go?: string; stay?: string }
+  | { kind: 'cover'; title: string; dates: string; place: string; hopes: string[]; go?: string; stay?: string; kicker?: string; photo?: CoverPhoto | null }
+  | { kind: 'look'; line: string; hopes: string[]; again: string[]; sealed?: string }
+  | { kind: 'story'; n: number; day: string; label: string; items: BookLine[]; notes: { text: string; by: string }[]; photos: string[] }
+  | { kind: 'notes'; notes: { text: string; by: string }[] }
   | { kind: 'glance'; rows: { k: string; v: string }[]; stay: { name: string; addr?: string; inOut?: string } | null; flights: { title: string; when: string; code: string }[] }
   | { kind: 'entry'; items: { t: string; d: string; url: string; label: string; when?: string; warn?: string }[]; passport: string; bans: PrepItem[] }
   | { kind: 'arrive'; getIn: TD[]; around: TD[] }
@@ -133,6 +140,7 @@ export function buildGuideBook(x: BookInput): Book {
     kind: 'cover', title: t.title, dates, place: [x.countryName, x.city?.city].filter(Boolean).join(' · '), hopes: Object.values(t.hopes ?? {}).filter(Boolean),
     ...(goB ? { go: `${goB.title}${goB.time ? ` · ${goB.time}` : ''}` } : {}),
     ...(stay ? { stay: stay.name } : {}),
+    photo: pickCover([], x.coverPlace ?? null),
   });
 
   const rows: { k: string; v: string }[] = [];
@@ -200,6 +208,7 @@ export function buildGuideBook(x: BookInput): Book {
     c ? `나라 준비: 각 나라 공식 안내·외교부 재외공관과 대조 (${atKo(c.at)} 기준)` : '',
     x.guide ? `도시 가이드: 보라핀이 손으로 정리 (${atKo(x.guide.at)} 기준)` : '',
     x.phrases?.length ? '한마디: 보라핀이 손으로 정리' : '',
+    x.coverPlace ? `표지 ${x.coverPlace.credit} (위키미디어 공용)` : '',
   ].filter(Boolean);
   pages.push({ kind: 'back', at: atKo(c?.at ?? x.guide?.at ?? `${days[0] ?? '2026-01'}`), sources });
 
@@ -207,7 +216,74 @@ export function buildGuideBook(x: BookInput): Book {
 }
 
 /** 파일 이름: 글자(모든 말)·숫자·공백·. _ - 만 (데스크톱 앱이 바꾸는 기호는 뺀다) */
-export function bookFileName(title: string, first: string | null): string {
+export function bookFileName(title: string, first: string | null, what: '가이드북' | '여행책' = '가이드북'): string {
   const clean = title.replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim();
-  return `보라핀 가이드북 - ${clean}${first ? ` ${first}` : ''}.html`;
+  return `보라핀 ${what} - ${clean}${first ? ` ${first}` : ''}.html`;
+}
+
+/* ── 다녀온 뒤 '여행책' (12-21): 같은 쪽 틀에 우리가 한 일·이야기·사진을 ── */
+export interface StoryInput extends BookInput {
+  trip: BookInput['trip'] & { status?: Trip['status'] };
+  plan: (BookInput['plan'][number] & { done?: boolean; doneDay?: string | null; again?: boolean })[];
+  notes: { text: string; by: string; day?: string | null; openAt?: string }[];
+  photos: { id: string; taken: string | null; w: number; h: number; takenGuess: boolean }[];
+  today: string;
+}
+
+/** 표지 사진: 날짜 있는 가로 사진 중 먼저 찍은 것 → 가로 사진 → 아무 사진 → 그 도시 사진 */
+export function pickCover(photos: StoryInput['photos'], place: { src: string; credit: string } | null): CoverPhoto | null {
+  const by = (a: StoryInput['photos'][number], b: StoryInput['photos'][number]) => (a.taken ?? '9').localeCompare(b.taken ?? '9');
+  const wide = (p: StoryInput['photos'][number]) => p.w >= p.h;
+  const p = [...photos].sort(by).find((q) => wide(q) && !q.takenGuess && q.taken) ?? photos.find(wide) ?? photos[0];
+  if (p) return { kind: 'trip', id: p.id };
+  return place ? { kind: 'place', src: place.src, credit: place.credit } : null;
+}
+
+export function buildStoryBook(x: StoryInput): Book {
+  const base = buildGuideBook(x);
+  const days = tripDays(x.trip.when);
+  const dayOf = (p: StoryInput['plan'][number]) => p.doneDay ?? p.day;
+  const did = x.plan.filter((p) => p.done);
+  const open = x.notes.filter((n) => !n.openAt || n.openAt <= x.today);
+  const sealed = x.notes.filter((n) => n.openAt && n.openAt > x.today);
+  const pages: BookPage[] = [];
+
+  const cover = base.pages[0];
+  if (cover.kind === 'cover') pages.push({ ...cover, kicker: '다녀온 여행', photo: pickCover(x.photos, x.coverPlace ?? null) });
+
+  const parts = [x.photos.length ? `사진 ${x.photos.length}장` : '', open.length ? `이야기 ${open.length}개` : ''].filter(Boolean);
+  const lastPart = parts[parts.length - 1] ?? '';
+  const line = `${days.length ? `${days.length}일 동안 ` : ''}${did.length}곳에 ${parts.length ? `가고, ${parts.join('과 ')}${lastPart.endsWith('장') ? '을' : '를'} 남겼어요.` : '다녀왔어요.'}`;
+  const sealedBy = new Map<string, number>();
+  sealed.forEach((n) => sealedBy.set(n.openAt!, (sealedBy.get(n.openAt!) ?? 0) + 1));
+  const sealedLine = [...sealedBy].sort().map(([d, n]) => `${d.slice(0, 4)}년 ${md(d)}에 열리는 편지 ${n}통`).join(', ');
+  pages.push({
+    kind: 'look', line,
+    hopes: Object.values(x.trip.hopes ?? {}).filter(Boolean),
+    again: did.filter((p) => p.again).sort((a, b) => a.order - b.order).map((p) => p.name),
+    ...(sealedLine ? { sealed: `${sealedLine}이 있어요.` } : {}),
+  });
+
+  const stayB = (x.trip.bookings ?? []).find((b) => b.kind === 'stay');
+  const stayPos = stayB?.lat != null && stayB?.lng != null ? { name: stayB.title, lat: stayB.lat, lng: stayB.lng }
+    : x.trip.stay?.lat != null && x.trip.stay?.lng != null ? { name: x.trip.stay.name, lat: x.trip.stay.lat, lng: x.trip.stay.lng } : null;
+  const map = routeMap(days, did.map((p) => ({ ...p, day: dayOf(p) })), stayPos);
+  if (map) pages.push(map);
+  const noOf = new Map<string, number>();
+  days.forEach((d, i) => map?.days.find((m) => m.label === `${i + 1}일째`)?.pts.forEach((p) => noOf.set(`${d}|${p.name}`, p.no!)));
+
+  days.forEach((day, i) => {
+    const items = did.filter((p) => dayOf(p) === day).sort((a, b) => (a.time ?? '99').localeCompare(b.time ?? '99') || a.order - b.order)
+      .map((p) => ({ time: p.time, name: p.name, ...(p.info ? { info: p.info } : {}), ...(p.kind ? { kind: p.kind } : {}), ...(noOf.has(`${day}|${p.name}`) ? { no: noOf.get(`${day}|${p.name}`) } : {}) }));
+    const notes = open.filter((n) => n.day === day).map((n) => ({ text: n.text, by: n.by }));
+    const photos = x.photos.filter((p) => p.taken?.startsWith(day)).sort((a, b) => a.taken!.localeCompare(b.taken!)).slice(0, 6).map((p) => p.id);
+    pages.push({ kind: 'story', n: i + 1, day, label: `${i + 1}일째 · ${md(day)} (${dow(day)})`, items, notes, photos });
+  });
+  const set = new Set(days);
+  const loose = open.filter((n) => !n.day || !set.has(n.day)).map((n) => ({ text: n.text, by: n.by }));
+  if (loose.length) pages.push({ kind: 'notes', notes: loose });
+  pages.push({ kind: 'memo' });
+  const back = base.pages[base.pages.length - 1];
+  if (back.kind === 'back') pages.push({ ...back, sources: back.sources.filter((s) => !s.startsWith('나라 준비') && !s.startsWith('한마디')) });
+  return { title: base.title, dates: base.dates, pages };
 }

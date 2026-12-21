@@ -168,6 +168,16 @@ export default function TripDetail() {
         {trip.status === 'planned' ? <PackingSummary trip={trip} onOpen={() => setTab('prep')} /> : <PlacesSummary trip={trip} recs={tripRecs} onOpen={() => setTab('plan')} />}
         {trip.status === 'planned' && <TripPlanSummary trip={trip} />}
         {trip.status === 'planned' && <TripBrief trip={trip} onOpenPlan={() => setTab('plan')} />}
+        {trip.status === 'done' && (
+          <Link to={`/trips/${trip.id}/book`} className="book-cta" data-testid="trip-storybook">
+            <span className="book-cta-spine" aria-hidden="true" />
+            <span className="book-cta-copy">
+              <b>여행책으로 보기 · 저장</b>
+              <span>간 곳·이야기·사진을 하루씩 한 권으로. 파일이나 PDF로 간직해요.</span>
+            </span>
+            <Icon name="chev" size={18} />
+          </Link>
+        )}
         {trip.status === 'done' && <TripHopesLookback trip={trip} />}
         {trip.status === 'done' && <LeftoverCard trip={trip} />}
 

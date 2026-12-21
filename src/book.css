@@ -132,3 +132,25 @@ body.book-file { margin: 0; background: #ECE8F7; color: #1E1640; font-family: -a
 .gb-map-sw.gb-loose { background: #fff; border: 2.5px solid #8A80A8; box-sizing: border-box; }
 .gb-map-home { border-radius: 3px; background: #1E1640; clip-path: polygon(50% 0, 100% 45%, 85% 45%, 85% 100%, 15% 100%, 15% 45%, 0 45%); }
 .gb-tl-dot.gb-no { font-size: 12.5px; }
+/* 사진 (표지·여행책 하루) */
+.gb-cover-photo { margin: 0; position: relative; aspect-ratio: 4 / 3; background: #E4DDFF; overflow: hidden; }
+.gb-cover-photo img, .gb-photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gb-cover-photo figcaption { position: absolute; right: 8px; bottom: 6px; font-size: 10px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.gb-img-wait { display: block; width: 100%; height: 100%; background: #ECE8F7; }
+.gb-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; break-inside: avoid; }
+.gb-photos > * { aspect-ratio: 1; border-radius: 6px; overflow: hidden; }
+.gb-photos.n1 { grid-template-columns: 1fr; }
+.gb-photos.n1 > * { aspect-ratio: 4 / 3; }
+.gb-photos.n3 > :first-child { grid-column: span 2; aspect-ratio: 2 / 1; }
+.gb-photos > *:nth-child(n+5) { aspect-ratio: 1; }
+/* 여행책 글 */
+.gb-look-line { font-size: 19px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+.gb-hand { font-family: 'Gaegu', 'Pretendard Variable', sans-serif; font-weight: 700; font-size: 19px; color: #4330A8; }
+.gb-note { margin: 4px 0 0; padding: 10px 14px; border-left: 3px solid #E0607E; background: #FFF6F8; border-radius: 0 10px 10px 0; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.gb-note p { font-family: 'Gaegu', 'Pretendard Variable', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.4; white-space: pre-wrap; }
+.gb-note cite { display: block; margin-top: 4px; font-style: normal; font-size: 12px; color: #6E6490; }
+/* 책 종류 고르기 (다녀온 여행) */
+.book-mode { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #fff; border: 1px solid #D4CBF2; align-self: flex-start; }
+.book-mode button { border: none; background: none; font: inherit; font-size: 13.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px; color: #4B4762; cursor: pointer; }
+.book-mode button.on { background: #1E1640; color: #fff; }
+@media print { .gb-cover-photo { aspect-ratio: 3 / 2; } }

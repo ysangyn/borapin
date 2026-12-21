@@ -144,3 +144,86 @@ test('자리 있는 곳이 둘보다 적으면 지도 쪽은 없다', () => {
   const b = buildGuideBook(input({ plan: [{ name: '지우펀', day: '2026-12-24', time: null, info: '', kind: 'see', order: 1, lat: 25.1, lng: 121.8 }], trip: { ...input().trip, stay: { name: '중산 호텔' } } }));
   assert.ok(!b.pages.some((p) => p.kind === 'map'));
 });
+
+/* ── 다녀온 뒤 '여행책' (12-21) ── */
+import { buildStoryBook, pickCover, type StoryInput } from '../../src/lib/book';
+
+const story = (over: Partial<StoryInput> = {}): StoryInput => ({
+  ...input(),
+  trip: { ...input().trip, status: 'done' },
+  plan: [
+    { name: '닝샤 야시장', day: '2026-12-23', time: '19:00', info: '', kind: 'eat', order: 1, lat: 25.056, lng: 121.515, done: true, doneDay: '2026-12-23', again: true },
+    { name: '지우펀', day: '2026-12-24', time: '13:00', info: '', kind: 'see', order: 2, lat: 25.109, lng: 121.845, done: true, doneDay: '2026-12-24' },
+    { name: '스린 야시장', day: '2026-12-24', time: '19:00', info: '', kind: 'eat', order: 3, lat: 25.088, lng: 121.524, done: false },
+    { name: '융캉제', day: null, time: null, info: '', kind: 'eat', order: 4, lat: 25.033, lng: 121.529, done: true, doneDay: '2026-12-25', again: true },
+  ],
+  notes: [
+    { text: '야시장 굴전이 최고', by: '보라', day: '2026-12-23' },
+    { text: '비 오는 지우펀도 좋았어', by: '영상', day: '2026-12-24' },
+    { text: '1년 뒤에 열어 봐', by: '영상', day: null, openAt: '2027-12-24' },
+    { text: '또 오자', by: '보라', day: null },
+  ],
+  photos: [
+    { id: 'p3', taken: '2026-12-24T14:00', w: 4000, h: 3000, takenGuess: false },
+    { id: 'p1', taken: '2026-12-23T19:30', w: 3000, h: 4000, takenGuess: false },
+    { id: 'p2', taken: '2026-12-23T20:10', w: 4000, h: 3000, takenGuess: false },
+    { id: 'p9', taken: null, w: 4000, h: 3000, takenGuess: true },
+  ],
+  today: '2026-12-28',
+  ...over,
+});
+
+test('여행책 쪽 차례: 표지(사진) → 돌아보면 → 동선(간 곳) → 하루씩(한 일·이야기·사진) → 날짜 없는 이야기 → 메모 → 뒤표지', () => {
+  const b = buildStoryBook(story());
+  assert.deepEqual(kinds(b), ['cover', 'look', 'map', 'story', 'story', 'story', 'story', 'notes', 'memo', 'back']);
+  const cover = b.pages[0];
+  assert.ok(cover.kind === 'cover');
+  assert.equal(cover.kicker, '다녀온 여행');
+  assert.deepEqual(cover.photo, { kind: 'trip', id: 'p2' }); // 날짜 있는 가로 사진 중 가장 먼저 찍은 것
+});
+
+test('돌아보면: 한 줄 요약(숫자 카드 대신 문장), 떠나기 전 기대, 또 가고 싶은 곳, 아직 못 연 편지', () => {
+  const l = buildStoryBook(story()).pages.find((p) => p.kind === 'look');
+  assert.ok(l && l.kind === 'look');
+  assert.equal(l.line, '4일 동안 3곳에 가고, 사진 4장과 이야기 3개를 남겼어요.');
+  assert.deepEqual(l.hopes, ['야시장에서 실컷 먹기']);
+  assert.deepEqual(l.again, ['닝샤 야시장', '융캉제']);
+  assert.match(l.sealed ?? '', /2027년 12월 24일에 열리는 편지 1통/);
+  // 조사: 사진만 있으면 '을', 아무것도 없으면 '다녀왔어요'
+  const only = buildStoryBook(story({ notes: [] })).pages.find((p) => p.kind === 'look');
+  assert.ok(only && only.kind === 'look');
+  assert.equal(only.line, '4일 동안 3곳에 가고, 사진 4장을 남겼어요.');
+  const none = buildStoryBook(story({ notes: [], photos: [] })).pages.find((p) => p.kind === 'look');
+  assert.ok(none && none.kind === 'look');
+  assert.equal(none.line, '4일 동안 3곳에 다녀왔어요.');
+});
+
+test('여행책 하루 쪽: 그날 간 곳(한 날 기준)·이야기·그날 찍은 사진(찍은 차례)', () => {
+  const days = buildStoryBook(story()).pages.filter((p) => p.kind === 'story');
+  const d1 = days[0];
+  assert.ok(d1.kind === 'story');
+  assert.deepEqual(d1.items.map((i) => i.name), ['닝샤 야시장']);
+  assert.deepEqual(d1.notes, [{ text: '야시장 굴전이 최고', by: '보라' }]);
+  assert.deepEqual(d1.photos, ['p1', 'p2']);
+  const d3 = days[2];
+  assert.ok(d3.kind === 'story');
+  assert.deepEqual(d3.items.map((i) => i.name), ['융캉제']); // 날짜 안 정했던 곳도 간 날로
+  // 동선 지도는 간 곳만
+  const m = buildStoryBook(story()).pages.find((p) => p.kind === 'map');
+  assert.ok(m && m.kind === 'map');
+  assert.ok(!JSON.stringify(m).includes('스린 야시장'));
+});
+
+test('표지 사진 고르기: 여행 사진 → 없으면 그 도시 사진(출처 함께) → 없으면 없음', () => {
+  assert.deepEqual(pickCover([{ id: 'a', taken: null, w: 10, h: 20, takenGuess: true }], null), { kind: 'trip', id: 'a' });
+  assert.deepEqual(pickCover([], { src: '/media/taipei.webp', credit: '사진 Kim · CC BY-SA 4.0' }), { kind: 'place', src: '/media/taipei.webp', credit: '사진 Kim · CC BY-SA 4.0' });
+  assert.equal(pickCover([], null), null);
+  // 가이드북(떠나기 전)도 표지 사진: 도시 사진
+  const g = buildGuideBook(input({ coverPlace: { src: '/media/taipei.webp', credit: '사진 Kim · CC BY-SA 4.0' } }));
+  const c = g.pages[0];
+  assert.ok(c.kind === 'cover');
+  assert.deepEqual(c.photo, { kind: 'place', src: '/media/taipei.webp', credit: '사진 Kim · CC BY-SA 4.0' });
+  const back = g.pages.at(-1)!;
+  assert.ok(back.kind === 'back');
+  assert.ok(back.sources.some((s) => s.includes('CC BY-SA 4.0')));
+});
