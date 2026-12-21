@@ -5,6 +5,9 @@ import { TopBar, useToast } from '../components/ui';
 import SpotDetail, { type SpotTarget } from '../components/SpotDetail';
 import { useAuth, displayName } from '../lib/auth';
 import { patchTrip, usePlaces, useTrips, useWishes } from '../lib/data';
+import BookingsCard from '../components/BookingsCard';
+import { syncStayBooking } from '../lib/staySync';
+import { tripDays } from '../lib/dates';
 import { leftItems, recNames, samePlace, sameName } from '../lib/wishes';
 import { addPlan, updatePlan, usePlan } from '../lib/tripExtras';
 import { useTravelInfo } from '../lib/travelinfo';
@@ -75,6 +78,7 @@ export default function PlanFlow() {
   if (!trip) return <><TopBar back title="계획" /><div className="page"><div className="empty"><b>여행을 찾을 수 없어요</b></div></div></>;
   const nextOf = (s: Step): Step | 'end' => STEPS[STEPS.indexOf(s) + 1] ?? 'end';
   const done = new Set(trip.planDone ?? []);
+  const abroad = trip.places[0]?.t === 'country';
   return (
     <>
       <TopBar back backTo={`/trips/${id}`} title={<span style={{ fontWeight: 600 }}>{placeLabel(trip.places[0])} 여행 계획</span>} />
@@ -83,8 +87,8 @@ export default function PlanFlow() {
           {STEPS.map((s, k) => <button key={s} role="tab" aria-selected={k === i} aria-label={`${k + 1}. ${TITLE[s]}`} className={k === i ? 'on' : done.has(s) ? 'done' : ''} onClick={() => setSp({ step: s }, { replace: true })} />)}
         </div>
         <div>
-          <h1 className="jua flow-q">{TITLE[step]}</h1>
-          <p className="flow-sub">{step === 'pick' && isSolo() ? '마음에 드는 곳에 하트' : SUB[step]}</p>
+          <h1 className="jua flow-q">{step === 'stay' && abroad ? '어떻게 가고, 어디서 자요?' : TITLE[step]}</h1>
+          <p className="flow-sub">{step === 'pick' && isSolo() ? '마음에 드는 곳에 하트' : step === 'stay' && abroad ? '비행기·숙소 예약을 넣으면 첫날·마지막 날 일정과 동선이 맞춰져요' : SUB[step]}</p>
         </div>
         {step === 'when' && <WhenStep trip={trip} onNext={() => go(nextOf('when'), 'when')} />}
         {step === 'stay' && <StayStep trip={trip} onNext={() => go(nextOf('stay'), 'stay')} />}
@@ -171,9 +175,13 @@ function StayStep({ trip, onNext }: { trip: Trip; onNext: () => void }) {
     }
     return out.slice(0, 4);
   }, [place, info, tour]);
-  const save = async (stay: { name: string; lat?: number; lng?: number; url?: string }) => {
+  /** 숙소 이름(호텔)을 고르면 숙소 예약도 같이 (staySync) — 동네(역 근처 등)는 출발점만 */
+  const save = async (stay: { name: string; lat?: number; lng?: number; url?: string; addr?: string }, asBooking = true) => {
     setBusy(true);
-    await patchTrip(trip.id, { stay: JSON.parse(JSON.stringify({ ...stay, name: stay.name.slice(0, 80) })) }).then(() => toast('숙소를 적었어요'), () => toast('저장하지 못했어요'));
+    const { addr, ...st } = stay;
+    const bookings = asBooking ? syncStayBooking(trip.bookings ?? [], { name: stay.name, lat: stay.lat, lng: stay.lng, addr }, tripDays(trip.when), () => Math.random().toString(36).slice(2, 10)) : trip.bookings ?? [];
+    await patchTrip(trip.id, { stay: JSON.parse(JSON.stringify({ ...st, name: st.name.slice(0, 80) })), ...(asBooking ? { bookings: JSON.parse(JSON.stringify(bookings)) } : {}) })
+      .then(() => toast(asBooking ? '숙소를 예약에도 넣었어요' : '숙소를 적었어요'), () => toast('저장하지 못했어요'));
     setBusy(false);
     onNext();
   };
@@ -193,16 +201,19 @@ function StayStep({ trip, onNext }: { trip: Trip; onNext: () => void }) {
   };
   return (
     <div className="flow-body">
+      {/* 12-21: 비행기도 여기서 — 넣는 곳을 한 군데로 (준비 탭 '예약'과 같은 칸) */}
+      {place.t === 'country' && <BookingsCard trip={trip} />}
+      {place.t === 'country' && <b className="small" style={{ marginTop: 4 }}>숙소</b>}
       <input className="input" value={text} onChange={(e) => { setText(e.target.value); setPicking(false); }} placeholder="숙소 이름이나 지도 링크 붙여넣기" aria-label="숙소" maxLength={300} />
       <span className="tiny muted" style={{ marginTop: -4 }}>네이버·카카오 지도에서 '공유 → 링크 복사'한 걸 붙이면 자리까지 들어와요</span>
       {hoods.length > 0 && <>
         <b className="small" style={{ marginTop: 4 }}>{placeLabel(place)}에서 묵기 좋은 곳</b>
         <div className="flow-hoods">
-          {hoods.map((h) => <button key={h.name} type="button" className="card white flow-hood" disabled={busy} onClick={() => void save(h)} data-testid="flow-hood"><b>{h.name}</b><span className="tiny muted">{h.line}</span></button>)}
+          {hoods.map((h) => <button key={h.name} type="button" className="card white flow-hood" disabled={busy} onClick={() => void save(h, false)} data-testid="flow-hood"><b>{h.name}</b><span className="tiny muted">{h.line}</span></button>)}
         </div>
       </>}
       {picking && !/^https?:\/\//i.test(text.trim()) ? (
-        <HotelPicker auto place={place} query={text} onPick={(h) => void save({ name: text.trim() || h.name, lat: h.lat, lng: h.lng })} onSkip={() => void save({ name: text.trim() })} skipLabel="자리 없이 이름만" />
+        <HotelPicker auto place={place} query={text} onPick={(h) => void save({ name: text.trim() || h.name, lat: h.lat, lng: h.lng, addr: h.addr })} onSkip={() => void save({ name: text.trim() })} skipLabel="자리 없이 이름만" />
       ) : (text.trim() || busy) && <button className="btn block" disabled={busy} onClick={() => void submit()} data-testid="flow-stay-save">{busy ? '찾는 중…' : '여기서 자요'}</button>}
     </div>
   );
