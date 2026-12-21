@@ -158,16 +158,34 @@ const BARE = /^\s*(?:Hotel|Property|숙소|호텔)\s*[:：]\s*(.+)$/im;
 const ADDR = /^\s*(?:Hotel\s*Address|Property\s*Address|Address|숙소\s*주소|주소)\s*[:：]?\s*(.+)$/im;
 const HEADING = /(confirm|receipt|voucher|itinerary|booking|invoice|확인|영수|바우처|예약|일정)/i;
 
+const CHECK_LABEL = /(?:Check[\s-]?(?:in|out)|체크\s*(?:인|아웃))(?![a-z])/i;
 function dateTimeAfter(text: string, label: RegExp, ref: string): { date: string; time: string | null } | null {
   for (const m of text.matchAll(label)) {
-    const tail = text.slice(m.index! + m[0].length, m.index! + m[0].length + 80);
+    // 'Check-in voucher' 같은 제목 줄은 칸 이름이 아니다
+    const lineEnd0 = text.indexOf('\n', m.index!);
+    if (HEADING.test(text.slice(m.index! + m[0].length, lineEnd0 < 0 ? undefined : lineEnd0))) continue;
+    const tail = text.slice(m.index! + m[0].length, m.index! + m[0].length + 90);
     const d = findDates(tail, ref)[0];
     if (!d) continue;
-    const lineEnd = tail.indexOf('\n', d.end);
-    const rest = tail.slice(d.end, lineEnd < 0 ? undefined : lineEnd);
-    return { date: d.ymd, time: findTimes(rest)[0]?.hm ?? null };
+    // 시각은 같은 줄, 없으면 다음 칸 이름(체크아웃 등) 전까지 몇 줄 안에서 (트립닷컴: 다음 줄 'After 3:00 PM')
+    const rest = tail.slice(d.end);
+    const next = rest.search(CHECK_LABEL);
+    return { date: d.ymd, time: findTimes(next < 0 ? rest.slice(0, 50) : rest.slice(0, next))[0]?.hm ?? null };
   }
   return null;
+}
+
+/** 주소: 줄이 쉼표로 끝나면 다음 줄까지 (트립닷컴은 우편번호가 다음 줄로) */
+function addrOf(text: string): string {
+  const m = ADDR.exec(text);
+  if (!m) return '';
+  let a = m[1].trim();
+  if (/,$/.test(a)) {
+    const after = text.slice(m.index! + m[0].length).replace(/^\r?\n/, '');
+    const nl = after.split('\n')[0]?.trim() ?? '';
+    if (nl && !/[:：]/.test(nl) && nl.length <= 80) a = `${a} ${nl}`;
+  }
+  return a;
 }
 
 /** 숙소 예약증 글 → 숙소 예약 하나 (체크인 날짜가 없으면 null) */
@@ -178,8 +196,9 @@ export function parseStayText(text: string, ref: string): Booking | null {
   let title = (NAMED.exec(text)?.[1] ?? BARE.exec(text)?.[1] ?? '').trim();
   if (!title) {
     const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
-    const stop = lines.findIndex((l) => /check[\s-]?in|체크\s*인/i.test(l));
-    title = lines.slice(0, stop < 0 ? 5 : Math.min(stop, 5)).find((l) => !HEADING.test(l) && !/[:：]/.test(l) && !/^\W*\d/.test(l) && l.length <= 80) ?? '';
+    // 제목 줄('Check-in voucher')이 아니라 칸 이름 'Check-in'이 나오기 전 몇 줄에서
+    const stop = lines.findIndex((l) => /check[\s-]?in|체크\s*인/i.test(l) && !HEADING.test(l));
+    title = lines.slice(0, stop < 0 ? 6 : Math.min(stop, 8)).find((l) => !HEADING.test(l) && !/[:：]/.test(l) && !/^\W*\d/.test(l) && !/^\+?[\d\s()-]{7,}$/.test(l) && l.length <= 80) ?? '';
   }
   return blank({
     kind: 'stay',
@@ -188,7 +207,7 @@ export function parseStayText(text: string, ref: string): Booking | null {
     time: cin.time,
     end: cout && cout.date >= cin.date ? cout.date : null,
     endTime: cout?.time ?? null,
-    addr: (ADDR.exec(text)?.[1] ?? '').trim().slice(0, 200),
+    addr: addrOf(text).slice(0, 200),
     code: stayCode(text).slice(0, 40),
   });
 }

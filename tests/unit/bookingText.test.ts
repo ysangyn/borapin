@@ -164,3 +164,44 @@ test('예약번호 칸 바로 뒤에 승객 이름(성/이름)이 오면 이름�
   // 6자리 글자만인 예약번호는 그대로
   assert.equal(parseFlightText('예약번호: LKQZTH\nTW667 TPE ICN 2026-12-26 19:25 22:55', REF)[0].code, 'LKQZTH');
 });
+
+// 트립닷컴 영문 체크인 바우처 (12-21 사용자 PDF와 같은 줄 차례 — 이름·번호는 가짜)
+const TRIPCOM = `Check-in voucher
+Confirmation no. ORD0012345678
+PIN：1234 (Do not disclose)
+Booking No.: 1400000000000001
+Taipei Hamp Court Palace
+Address: No. 7, Section 2, Jianguo North Road, Zhongshan District, Taipei, Taiwan,
+10491, China
+Phone: +886-2-25069696
+Check-in
+Dec 25, 2026
+Fri
+After 3:00 PM
+Hotel's local time
+Check-out
+Dec 26, 2026
+Sat
+Before 11:00 AM
+Hotel's local time
+Rooms Nights
+1 / 1
+Club Room-Double
+Guest names
+GILDONG HONG
+Meals
+Dec 26 Breakfast for 2 guests per room
+Cancellation policy
+Before 11:59 PM, Dec 21,
+2026
+Free cancellation`;
+
+test('트립닷컴 바우처: 제목 줄 Check-in voucher에 속지 않고 숙소 이름, 다음 줄 After 3:00 PM 시각, 두 줄 주소', () => {
+  const r = readBookingText(TRIPCOM, REF);
+  assert.equal(r.kind, 'stay');
+  const s = r.items[0];
+  assert.deepEqual([s.title, s.date, s.time, s.end, s.endTime, s.code], ['Taipei Hamp Court Palace', '2026-12-25', '15:00', '2026-12-26', '11:00', 'ORD0012345678']);
+  assert.equal(s.addr, 'No. 7, Section 2, Jianguo North Road, Zhongshan District, Taipei, Taiwan, 10491, China');
+  // 투숙객 이름·PIN은 어디에도 들어가지 않는다
+  assert.ok(!JSON.stringify(s).includes('GILDONG') && !JSON.stringify(s).includes('1234 '));
+});
