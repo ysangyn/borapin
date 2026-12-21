@@ -92,18 +92,22 @@ const STAY_CODE_LABEL = '(?:예약\\s*확인\\s*번호|예약\\s*번호|확인\\
 
 /** 항공 예약번호(PNR)는 6자리. 칸 이름 뒤 몇 줄 안에서 찾되 승객 이름(HWANG/BORA)·칸 이름 낱말은 건너뛴다 */
 const NOT_PNR = new Set(['NUMBER', 'STATUS', 'ISSUED', 'TICKET', 'PERSON', 'ADULTS', 'SEARCH', 'RECORD', 'FLIGHT', 'AIRWAY']);
-function flightCode(text: string): string {
+/** 예약번호들을 나온 차례대로 (구간마다 다른 예약번호를 주는 여행사: 트립닷컴) */
+function flightCodes(text: string): string[] {
+  const out: string[] = [];
   for (const m of text.matchAll(new RegExp(FLIGHT_CODE_LABEL, 'gi'))) {
     const tail = text.slice(m.index! + m[0].length, m.index! + m[0].length + 90);
     for (const t of tail.matchAll(/(?<![A-Za-z0-9/])([A-Za-z0-9]{2,})(?![A-Za-z0-9])(\s*\/)?/g)) {
       if (t[2]) continue; // 성/이름
+      if (/^\s*\((?:성|이름|First|Last)/.test(tail.slice(t.index! + t[0].length))) continue; // HONG (성) GILDONG (이름)
       const w = t[1].toUpperCase();
       if (w.length !== 6 || t[1] !== w || NOT_PNR.has(w) || /^\d+$/.test(w)) continue;
       if (FLIGHT_ONE.test(w)) continue;
-      return w;
+      if (!out.includes(w)) out.push(w);
+      break;
     }
   }
-  return '';
+  return out;
 }
 function stayCode(text: string): string {
   for (const m of text.matchAll(new RegExp(`${STAY_CODE_LABEL}${LABEL_SEP}([A-Za-z0-9][A-Za-z0-9.\\-]{2,24}[A-Za-z0-9])(?![A-Za-z0-9])`, 'gi'))) {
@@ -117,14 +121,58 @@ const CODES = Object.keys(AIRLINES).sort((a, b) => b.length - a.length).join('|'
 const FLIGHT_RE = new RegExp(`(?<![A-Za-z0-9])(${CODES})\\s?(\\d{1,4})(?![\\d:])`, 'g');
 const FLIGHT_ONE = new RegExp(`^(${CODES})\\d{1,4}$`);
 
+/** 공항 이름으로도 (트립닷컴: '김포국제공항', 'Taipei Songshan Airport') — 코드가 없는 표 */
+const PORT_EN: Record<string, string> = { Incheon: 'ICN', Gimpo: 'GMP', Gimhae: 'PUS', Jeju: 'CJU', Songshan: 'TSA', Taoyuan: 'TPE', Kaohsiung: 'KHH', Narita: 'NRT', Haneda: 'HND', Kansai: 'KIX', Fukuoka: 'FUK', 'New Chitose': 'CTS', Naha: 'OKA', Changi: 'SIN', Suvarnabhumi: 'BKK', 'Don Mueang': 'DMK', 'Noi Bai': 'HAN', 'Tan Son Nhat': 'SGN', 'Da Nang': 'DAD', 'Hong Kong': 'HKG', Macau: 'MFM', Pudong: 'PVG', Hongqiao: 'SHA' };
+const KO_PORTS = Object.entries(AIRPORT_KO).sort((a, b) => b[1].length - a[1].length);
+function portsIn(seg: string): string[] {
+  const found: { i: number; c: string }[] = [];
+  for (const m of seg.matchAll(/(?<![A-Za-z])([A-Z]{3})(?![A-Za-z])/g)) if (AIRPORTS.has(m[1])) found.push({ i: m.index!, c: m[1] });
+  for (const [c, ko] of KO_PORTS) for (const m of seg.matchAll(new RegExp(`${ko}(?:\\s?국제)?\\s?공항`, 'g'))) found.push({ i: m.index!, c });
+  for (const [en, c] of Object.entries(PORT_EN)) for (const m of seg.matchAll(new RegExp(`${en}\\s+(?:International\\s+)?Airport`, 'g'))) found.push({ i: m.index!, c });
+  const out: string[] = [];
+  for (const f of found.sort((a, b) => a.i - b.i)) if (out.at(-1) !== f.c) out.push(f.c);
+  return out;
+}
+const nearest = (ds: Found[], at: number) => [...ds].sort((a, b) => Math.abs(a.i - at) - Math.abs(b.i - at))[0];
+
 /** 전자항공권 글 → 비행기 예약들 (편마다 하나) */
-export function parseFlightText(text: string, ref: string): Booking[] {
+export function parseFlightText(raw: string, ref: string): Booking[] {
+  const text = raw.replace(/[\u2236\uFF1A]/g, ':'); // '∶'(비율 기호)·'：'(전각)도 시각 구분으로
   const hits = [...text.matchAll(FLIGHT_RE)]
     .filter((m) => +m[2] > 0)
     .map((m) => ({ i: m.index!, end: m.index! + m[0].length, no: `${m[1]}${+m[2]}` }));
-  const code = flightCode(text);
+  const codes = flightCodes(text);
+  const code = codes[0] ?? '';
   const out: Booking[] = [];
-  hits.forEach((h, k) => {
+  // 편명이 출발·도착 시각 '뒤'에 오는 표 (트립닷컴): 첫 편명 앞에 시각이 둘 이상 있으면 그 편의 글은 앞쪽에서 찾는다
+  const trailing = hits.length > 0 && findTimes(text.slice(0, hits[0].i)).length >= 2;
+  const keep = (b: Booking, no: string) => {
+    const same = out.findIndex((x) => x.title.split(' ')[0] === no && x.date === b.date);
+    const filled = (x: Booking) => [x.end, x.endTime, x.title.includes('→')].filter(Boolean).length;
+    if (same < 0) out.push(b);
+    else if (filled(b) > filled(out[same])) out[same] = b;
+  };
+  if (trailing) {
+    hits.forEach((h, k) => {
+      const from = Math.max(k ? hits[k - 1].end : 0, h.i - 400);
+      const win = text.slice(from, h.i);
+      const times = findTimes(win);
+      if (!times.length) return;
+      const t1 = times.length >= 2 ? times[times.length - 2] : times[times.length - 1];
+      const t2 = times.length >= 2 ? times[times.length - 1] : undefined;
+      const lineStart = win.lastIndexOf('\n', t1.i) + 1;
+      const dates = findDates(win.slice(lineStart), ref).map((d) => ({ ...d, i: d.i + lineStart }));
+      const date = nearest(dates.filter((d) => !t2 || d.i < t2.i), t1.i)?.ymd ?? null;
+      if (!date) return;
+      let end = t2 ? nearest(dates.filter((d) => d.i > t1.i), t2.i)?.ymd ?? null : null;
+      if (end && end < date) end = null;
+      if (!end && t2) end = t2.hm < t1.hm ? nextDay(date) : date;
+      const ports = portsIn(win.slice(lineStart));
+      const route = ports.length >= 2 ? ` ${airportName(ports[0])}→${airportName(ports[1])}` : '';
+      keep(blank({ kind: 'flight', title: `${h.no}${route}`, date, time: t1.hm, end, endTime: t2?.hm ?? null, code }), h.no);
+    });
+  }
+  if (!trailing) hits.forEach((h, k) => {
     const nextOther = hits.slice(k + 1).find((x) => x.no !== h.no);
     const fwd = text.slice(h.end, Math.min(nextOther?.i ?? text.length, h.end + 400));
     const lineStart = text.lastIndexOf('\n', h.i) + 1;
@@ -135,20 +183,15 @@ export function parseFlightText(text: string, ref: string): Booking[] {
     const t2 = times[1];
     const date = dates.find((d) => !t1 || d.i < t1.i)?.ymd ?? findDates(back, ref).at(-1)?.ymd ?? null;
     let end = t1 && t2 ? dates.find((d) => d.i > t1.i && d.i < t2.i)?.ymd ?? null : null;
-    const ports: string[] = [];
-    for (const m of fwd.matchAll(/(?<![A-Za-z])([A-Z]{3})(?![A-Za-z])/g)) {
-      if (t2 && m.index! > t2.i) break;
-      if (AIRPORTS.has(m[1]) && ports.at(-1) !== m[1]) ports.push(m[1]);
-    }
+    const ports = portsIn(t2 ? fwd.slice(0, t2.i) : fwd);
     if (!date || !t1) return; // 편명처럼 생긴 글자일 뿐
     if (!end && t2) end = t2.hm < t1.hm ? nextDay(date) : date;
     const route = ports.length >= 2 ? ` ${airportName(ports[0])}→${airportName(ports[1])}` : '';
-    const b = blank({ kind: 'flight', title: `${h.no}${route}`, date, time: t1.hm, end, endTime: t2?.hm ?? null, code });
-    const same = out.findIndex((x) => x.title.split(' ')[0] === h.no && x.date === date);
-    const filled = (x: Booking) => [x.end, x.endTime, x.title.includes('→')].filter(Boolean).length;
-    if (same < 0) out.push(b);
-    else if (filled(b) > filled(out[same])) out[same] = b;
+    keep(blank({ kind: 'flight', title: `${h.no}${route}`, date, time: t1.hm, end, endTime: t2?.hm ?? null, code }), h.no);
   });
+  // 구간마다 예약번호가 다르면(나온 차례 = 편 차례) 하나씩 나눠 준다
+  out.sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`));
+  if (codes.length > 1 && codes.length === out.length) out.forEach((b, i) => { b.code = codes[i]; });
   return out;
 }
 

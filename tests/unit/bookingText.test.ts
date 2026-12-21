@@ -205,3 +205,76 @@ test('트립닷컴 바우처: 제목 줄 Check-in voucher에 속지 않고 숙�
   // 투숙객 이름·PIN은 어디에도 들어가지 않는다
   assert.ok(!JSON.stringify(s).includes('GILDONG') && !JSON.stringify(s).includes('1234 '));
 });
+
+// 트립닷컴 전자항공권 (12-21 사용자 PDF와 같은 줄 차례 — 이름·번호는 가짜). 편명이 출발·도착 줄 '뒤'에 오고,
+// 영문 쪽 시각은 ':' 대신 비슷한 글자 '∶'(U+2236), 구간마다 항공사 예약번호가 다르다
+const TRIP_TICKET = `전자항공권
+예약 정보
+트립닷컴 예약번호 1400000000000002
+서울 - 타이베이
+탑승객 이름 좌석 등급 e티켓 번호 항공사 예약번호
+(PNR)
+HONG (성) GILDONG (이름) 일반석 -- AB1CDE
+타이베이 - 서울
+탑승객 이름 좌석 등급 e티켓 번호 항공사 예약번호
+(PNR)
+HONG (성) GILDONG (이름) 일반석 U 180-0000000001 FG2HIJ
+항공편 정보
+서울 - 타이베이
+출발 2026년 12월 23일 11:10, 김포국제공항 I
+도착 2026년 12월 23일 13:05, 타이베이 쑹산공항 T1
+항공사 트리니티항공 TW667
+타이베이 - 서울
+출발 2026년 12월 26일 19:25, 타이완 타오위안국제공항 T1
+도착 2026년 12월 26일 22:55, 인천국제공항 T2
+1
+항공사 대한항공 KE2030
+수하물 허용량
+서울 - 타이베이
+HONG GILDONG (성인)
+위탁 수하물 1인당 15kg
+Itinerary
+Booking No. 1400000000000002
+Seoul - Taipei
+Name Class E-ticket No. Airline Booking
+Reference
+GILDONG (First
+name) HONG (Last name)
+Economy -- AB1CDE
+Taipei - Seoul
+Name Class E-ticket No. Airline Booking
+Reference
+GILDONG (First
+name) HONG (Last name)
+Economy U 180-0000000001 FG2HIJ
+Flight Information
+Seoul - Taipei
+Departure 11∶10 AM, December 23, 2026, Gimpo International Airport I
+Arrival 1∶05 PM, December 23, 2026, Taipei Songshan Airport T1
+Airline Trinity Airways TW667
+Taipei - Seoul
+4
+Departure 7∶25 PM, December 26, 2026, Taiwan Taoyuan International Airport T1
+Arrival 10∶55 PM, December 26, 2026, Incheon International Airport T2
+Airline Korean Air KE2030
+Baggage Allowance`;
+
+test('트립닷컴 전자항공권: 편명이 시각 뒤에 와도 가는 편·오는 편 둘 다, 구간마다 예약번호, 공항 이름으로 구간 (12-21 사용자: 오는 편만 읽힘)', () => {
+  const r = readBookingText(TRIP_TICKET, REF);
+  assert.equal(r.kind, 'flight');
+  assert.deepEqual(r.items.map((b) => [b.title, b.date, b.time, b.end, b.endTime, b.code]), [
+    ['TW667 김포→쑹산', '2026-12-23', '11:10', '2026-12-23', '13:05', 'AB1CDE'],
+    ['KE2030 타오위안→인천', '2026-12-26', '19:25', '2026-12-26', '22:55', 'FG2HIJ'],
+  ]);
+  const s = JSON.stringify(r);
+  assert.ok(!/GILDONG|HONG|180-0000000001|1400000000000002/.test(s));
+});
+
+test('영문 쪽만 있어도 (∶ 시각, 오전·오후, 날짜가 시각 뒤)', () => {
+  const en = TRIP_TICKET.slice(TRIP_TICKET.indexOf('Itinerary'));
+  const r = readBookingText(en, REF);
+  assert.deepEqual(r.items.map((b) => [b.title.split(' ')[0], b.date, b.time, b.endTime]), [
+    ['TW667', '2026-12-23', '11:10', '13:05'],
+    ['KE2030', '2026-12-26', '19:25', '22:55'],
+  ]);
+});
