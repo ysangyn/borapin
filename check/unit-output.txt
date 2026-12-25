@@ -6,463 +6,463 @@ TAP version 13
 # Subtest: 완전 중복: 같은 해시끼리 묶고, 보관처가 다른 것만 "안전한 사본"으로 센다
 ok 1 - 완전 중복: 같은 해시끼리 묶고, 보관처가 다른 것만 "안전한 사본"으로 센다
   ---
-  duration_ms: 1.860727
+  duration_ms: 1.910147
   type: 'test'
   ...
 # Subtest: 여행 대조: 날짜 여행은 그날 안이면, 달·해 여행은 느슨하게, 밖이면 없음
 ok 2 - 여행 대조: 날짜 여행은 그날 안이면, 달·해 여행은 느슨하게, 밖이면 없음
   ---
-  duration_ms: 1.558258
+  duration_ms: 0.803489
   type: 'test'
   ...
 # Subtest: 네 숫자와 CSV
 ok 3 - 네 숫자와 CSV
   ---
-  duration_ms: 0.989652
+  duration_ms: 1.041381
   type: 'test'
   ...
 # Subtest: HTML 보고서에 네 숫자와 표가 들어간다
 ok 4 - HTML 보고서에 네 숫자와 표가 들어간다
   ---
-  duration_ms: 16.016925
+  duration_ms: 17.300796
   type: 'test'
   ...
 # Subtest: 진짜 파일: EXIF → 파일명 → 수정시각 순으로 촬영 정보를 읽는다
 ok 5 - 진짜 파일: EXIF → 파일명 → 수정시각 순으로 촬영 정보를 읽는다
   ---
-  duration_ms: 20.560055
+  duration_ms: 43.758404
   type: 'test'
   ...
 # Subtest: 진짜 폴더: 훑기는 사진만 모으고 숨김·캐시 폴더는 건너뛴다, 해시는 같은 파일에 같게
 ok 6 - 진짜 폴더: 훑기는 사진만 모으고 숨김·캐시 폴더는 건너뛴다, 해시는 같은 파일에 같게
   ---
-  duration_ms: 8.102334
+  duration_ms: 13.555142
   type: 'test'
   ...
 # Subtest: 파일명에서 날짜·시각: 갤럭시·픽셀·아이폰·카톡·카메라 번호
 ok 7 - 파일명에서 날짜·시각: 갤럭시·픽셀·아이폰·카톡·카메라 번호
   ---
-  duration_ms: 2.30025
+  duration_ms: 1.897348
   type: 'test'
   ...
 # Subtest: 폴더 이름에서 날짜·여행 이름
 ok 8 - 폴더 이름에서 날짜·여행 이름
   ---
-  duration_ms: 1.148716
+  duration_ms: 1.001502
   type: 'test'
   ...
 # Subtest: 확장자 종류와 출처 힌트
 ok 9 - 확장자 종류와 출처 힌트
   ---
-  duration_ms: 0.525712
+  duration_ms: 0.441233
   type: 'test'
   ...
 # Subtest: 서랍 나무: 여행 → 날짜, 여행 아닌 사진 → 해 → 달, 자료, 모르는 사진, 중복, 보관처
 ok 10 - 서랍 나무: 여행 → 날짜, 여행 아닌 사진 → 해 → 달, 자료, 모르는 사진, 중복, 보관처
   ---
-  duration_ms: 10.23978
+  duration_ms: 12.882151
   type: 'test'
   ...
 # Subtest: 여행이 없으면 모두 "여행 아닌 사진"에 해·달로, 빈 서랍은 빠진다
 ok 11 - 여행이 없으면 모두 "여행 아닌 사진"에 해·달로, 빈 서랍은 빠진다
   ---
-  duration_ms: 0.369484
+  duration_ms: 0.374033
   type: 'test'
   ...
 # Subtest: 외교부·환율 자료는 번들에 없다: 받기 전엔 null이고 모든 조회가 null (화면·답은 그 줄을 뺀다)
 ok 12 - 외교부·환율 자료는 번들에 없다: 받기 전엔 null이고 모든 조회가 null (화면·답은 그 줄을 뺀다)
   ---
-  duration_ms: 1.094807
+  duration_ms: 3.108651
   type: 'test'
   ...
 # Subtest: 규칙형 FAQ: 자료가 없으면 손 메모(세계 도시 자료)로, 있으면 외교부 줄이 붙는다
 ok 13 - 규칙형 FAQ: 자료가 없으면 손 메모(세계 도시 자료)로, 있으면 외교부 줄이 붙는다
   ---
-  duration_ms: 43.124673
+  duration_ms: 44.853435
   type: 'test'
   ...
 # Subtest: 조회 글: 여행경보 단계·일부 지역, 무비자/비자 필요, 환율(1엔·1달러)
 ok 14 - 조회 글: 여행경보 단계·일부 지역, 무비자/비자 필요, 환율(1엔·1달러)
   ---
-  duration_ms: 25.212443
+  duration_ms: 16.302839
   type: 'test'
   ...
 # Subtest: 안드로이드: 앱으로 바로(없으면 웹), 좌표가 있으면 그 자리
 ok 15 - 안드로이드: 앱으로 바로(없으면 웹), 좌표가 있으면 그 자리
   ---
-  duration_ms: 1.184701
+  duration_ms: 1.235769
   type: 'test'
   ...
 # Subtest: 아이폰: 앱 주소를 먼저 열고, 안 열리면 웹
 ok 16 - 아이폰: 앱 주소를 먼저 열고, 안 열리면 웹
   ---
-  duration_ms: 2.270874
+  duration_ms: 0.165986
   type: 'test'
   ...
 # Subtest: PC: 웹 새 창, 네이버 공유 주소가 있으면 그 주소
 ok 17 - PC: 웹 새 창, 네이버 공유 주소가 있으면 그 주소
   ---
-  duration_ms: 0.21062
+  duration_ms: 0.186676
   type: 'test'
   ...
 # Subtest: 넘겨받기 신호가 안 와도 결국 새로 고친다
 ok 18 - 넘겨받기 신호가 안 와도 결국 새로 고친다
   ---
-  duration_ms: 1.029974
+  duration_ms: 1.042663
   type: 'test'
   ...
 # Subtest: 기다리는 새 워커가 있으면 넘겨받기를 직접 부탁한 뒤 새로 고친다
 ok 19 - 기다리는 새 워커가 있으면 넘겨받기를 직접 부탁한 뒤 새로 고친다
   ---
-  duration_ms: 0.220247
+  duration_ms: 0.174698
   type: 'test'
   ...
 # Subtest: 업데이트 함수가 실패해도 새로 고친다
 ok 20 - 업데이트 함수가 실패해도 새로 고친다
   ---
-  duration_ms: 0.244793
+  duration_ms: 0.17622
   type: 'test'
   ...
 # Subtest: 주소에서 구·동 읽기
 ok 21 - 주소에서 구·동 읽기
   ---
-  duration_ms: 1.826169
+  duration_ms: 1.907333
   type: 'test'
   ...
 # Subtest: 동네 묶음: 많은 순
 ok 22 - 동네 묶음: 많은 순
   ---
-  duration_ms: 8.489419
+  duration_ms: 6.750551
   type: 'test'
   ...
 # Subtest: 주소에서 지역 찾기
 ok 23 - 주소에서 지역 찾기
   ---
-  duration_ms: 133.672832
+  duration_ms: 141.321363
   type: 'test'
   ...
 # Subtest: 버그: 도로명만 있는 주소도 가게 자리(좌표)로 구·동을 찾는다 (고양시 옐로커피 · 동네 칩이 안 뜨던 것)
 ok 24 - 버그: 도로명만 있는 주소도 가게 자리(좌표)로 구·동을 찾는다 (고양시 옐로커피 · 동네 칩이 안 뜨던 것)
   ---
-  duration_ms: 6.731587
+  duration_ms: 9.603293
   type: 'test'
   ...
 # Subtest: 규칙형이 알아들은 짧은 질문은 규칙형으로 끝낸다
 ok 25 - 규칙형이 알아들은 짧은 질문은 규칙형으로 끝낸다
   ---
-  duration_ms: 0.779353
+  duration_ms: 1.112636
   type: 'test'
   ...
 # Subtest: 모르겠다·조건이 여럿·장소만 던진 긴 질문은 AI에게
 ok 26 - 모르겠다·조건이 여럿·장소만 던진 긴 질문은 AI에게
   ---
-  duration_ms: 0.119025
+  duration_ms: 0.185214
   type: 'test'
   ...
 # Subtest: 답에 사실에 없는 숫자가 있으면 지어낸 것으로 본다
 ok 27 - 답에 사실에 없는 숫자가 있으면 지어낸 것으로 본다
   ---
-  duration_ms: 0.277211
+  duration_ms: 0.408445
   type: 'test'
   ...
 # Subtest: 뒷단이 있으면 대화는 AI가: 이어지는 말·보통 질문은 AI, 되묻기·이동·지역 이름만은 규칙형
 ok 28 - 뒷단이 있으면 대화는 AI가: 이어지는 말·보통 질문은 AI, 되묻기·이동·지역 이름만은 규칙형
   ---
-  duration_ms: 0.439992
+  duration_ms: 0.639026
   type: 'test'
   ...
 # Subtest: 달·날짜(31 이하)와 질문에 나온 숫자는 지어낸 것으로 보지 않는다
 ok 29 - 달·날짜(31 이하)와 질문에 나온 숫자는 지어낸 것으로 보지 않는다
   ---
-  duration_ms: 0.091329
+  duration_ms: 0.154519
   type: 'test'
   ...
 # Subtest: 우리 기록 질문인데 AI가 도구를 빼먹으면 our_* 도구를 보탠다
 ok 30 - 우리 기록 질문인데 AI가 도구를 빼먹으면 our_* 도구를 보탠다
   ---
-  duration_ms: 1.270945
+  duration_ms: 1.808918
   type: 'test'
   ...
 # Subtest: 이미 들어 있으면 겹쳐 넣지 않고, 지명은 모델이 적은 것을 쓴다
 ok 31 - 이미 들어 있으면 겹쳐 넣지 않고, 지명은 모델이 적은 것을 쓴다
   ---
-  duration_ms: 0.380102
+  duration_ms: 0.477517
   type: 'test'
   ...
 # Subtest: 일반 여행정보 질문은 건드리지 않는다
 ok 32 - 일반 여행정보 질문은 건드리지 않는다
   ---
-  duration_ms: 0.180542
+  duration_ms: 0.477286
   type: 'test'
   ...
 # Subtest: 추천 도구에 질문의 테마·달·안 가본 곳을 채운다
 ok 33 - 추천 도구에 질문의 테마·달·안 가본 곳을 채운다
   ---
-  duration_ms: 0.794618
+  duration_ms: 1.041771
   type: 'test'
   ...
 # Subtest: 모델이 깨뜨린 인자를 손본다: 물음표 열쇠, 질문에 없는 지명·검색어
 ok 34 - 모델이 깨뜨린 인자를 손본다: 물음표 열쇠, 질문에 없는 지명·검색어
   ---
-  duration_ms: 0.356138
+  duration_ms: 0.486951
   type: 'test'
   ...
 # Subtest: 도구: 지명을 맞추고 여행정보·우리 기록·축제를 사실로 만든다 (단추는 id로)
 ok 35 - 도구: 지명을 맞추고 여행정보·우리 기록·축제를 사실로 만든다 (단추는 id로)
   ---
-  duration_ms: 60.401782
+  duration_ms: 73.544389
   type: 'test'
   ...
 # Subtest: 도구: 모르는 지명은 앞 대화 지역을 쓰고, 추천은 조건대로
 ok 36 - 도구: 모르는 지명은 앞 대화 지역을 쓰고, 추천은 조건대로
   ---
-  duration_ms: 1.5069
+  duration_ms: 1.262208
   type: 'test'
   ...
 # Subtest: 도구: 사진·일정도 사실로 만든다
 ok 37 - 도구: 사진·일정도 사실로 만든다
   ---
-  duration_ms: 3.661036
+  duration_ms: 3.722099
   type: 'test'
   ...
 # Subtest: 사전에 있는 주제 × 말투: 주제 곳에서만 고르고 제목에 주제가 나온다
 ok 38 - 사전에 있는 주제 × 말투: 주제 곳에서만 고르고 제목에 주제가 나온다
   ---
-  duration_ms: 4895.147543
+  duration_ms: 6278.132104
   type: 'test'
   ...
 # Subtest: 사전에 없는 활동 × 말투: 엉뚱한 추천을 자신 있게 내놓지 않는다
 ok 39 - 사전에 없는 활동 × 말투: 엉뚱한 추천을 자신 있게 내놓지 않는다
   ---
-  duration_ms: 2040.311976
+  duration_ms: 2505.127677
   type: 'test'
   ...
 # Subtest: cases.ts의 link 기대값: 단추 하나가 그 주소로 간다
 ok 40 - cases.ts의 link 기대값: 단추 하나가 그 주소로 간다
   ---
-  duration_ms: 64.014176
+  duration_ms: 85.873497
   type: 'test'
   ...
 # Subtest: 어떤 질문의 단추도 옛 계획 길(/record?status=planned)로 가지 않는다
 ok 41 - 어떤 질문의 단추도 옛 계획 길(/record?status=planned)로 가지 않는다
   ---
-  duration_ms: 1873.010478
+  duration_ms: 2091.009626
   type: 'test'
   ...
 # Subtest: '여행 만들기' 단추는 언제나 /plan, 짧은 이름 하나만 쓴다
 ok 42 - '여행 만들기' 단추는 언제나 /plan, 짧은 이름 하나만 쓴다
   ---
-  duration_ms: 1091.579389
+  duration_ms: 1672.439857
   type: 'test'
   ...
 # Subtest: 예정 여행이 없으면 다음 여행 질문은 여행 계획하기(/plan)로 이끈다
 ok 43 - 예정 여행이 없으면 다음 여행 질문은 여행 계획하기(/plan)로 이끈다
   ---
-  duration_ms: 3.493588
+  duration_ms: 4.171404
   type: 'test'
   ...
 # Subtest: 기록이 적으면 패턴 질문은 '기록 남기기'(/record)로
 ok 44 - 기록이 적으면 패턴 질문은 '기록 남기기'(/record)로
   ---
-  duration_ms: 0.266381
+  duration_ms: 0.437647
   type: 'test'
   ...
 # Subtest: 횟수는 우리말: '3번'이 아니라 '세 번'
 ok 45 - 횟수는 우리말: '3번'이 아니라 '세 번'
   ---
-  duration_ms: 0.349002
+  duration_ms: 0.482424
   type: 'test'
   ...
 # Subtest: 질문 은행: 번호가 겹치지 않고 모두 {place} 자리가 있다
 ok 46 - 질문 은행: 번호가 겹치지 않고 모두 {place} 자리가 있다
   ---
-  duration_ms: 0.954663
+  duration_ms: 1.028021
   type: 'test'
   ...
 # Subtest: 같은 날은 같은 질문, 60일 동안은 겹치지 않는다
 ok 47 - 같은 날은 같은 질문, 60일 동안은 겹치지 않는다
   ---
-  duration_ms: 0.655636
+  duration_ms: 0.649702
   type: 'test'
   ...
 # Subtest: 이튿날 질문은 어제와 다르다 (1년 내내)
 ok 48 - 이튿날 질문은 어제와 다르다 (1년 내내)
   ---
-  duration_ms: 0.892265
+  duration_ms: 1.009534
   type: 'test'
   ...
 # Subtest: 질문 글에 지역 이름이 들어간다
 ok 49 - 질문 글에 지역 이름이 들어간다
   ---
-  duration_ms: 0.402816
+  duration_ms: 0.393152
   type: 'test'
   ...
 # Subtest: 추천 질문에 모르는 핵심 낱말이 있으면 규칙형이 자신 있다고 하지 않는다 (엉뚱한 3곳 대신 AI로)
 ok 50 - 추천 질문에 모르는 핵심 낱말이 있으면 규칙형이 자신 있다고 하지 않는다 (엉뚱한 3곳 대신 AI로)
   ---
-  duration_ms: 171.82841
+  duration_ms: 219.095933
   type: 'test'
   ...
 # Subtest: 알아듣는 추천은 그대로 규칙형이 답한다
 ok 51 - 알아듣는 추천은 그대로 규칙형이 답한다
   ---
-  duration_ms: 74.761332
+  duration_ms: 113.190171
   type: 'test'
   ...
 # Subtest: 되묻기: 우리 집을 모르면 묻고, 시·군으로 답하면 그 근처로 처음 질문을 다시 푼다
 ok 52 - 되묻기: 우리 집을 모르면 묻고, 시·군으로 답하면 그 근처로 처음 질문을 다시 푼다
   ---
-  duration_ms: 49.989422
+  duration_ms: 67.439423
   type: 'test'
   ...
 # Subtest: Overpass 질의: ATM과 ATM 있는 은행만, 반경·자리
 ok 53 - Overpass 질의: ATM과 ATM 있는 은행만, 반경·자리
   ---
-  duration_ms: 0.654404
+  duration_ms: 1.049043
   type: 'test'
   ...
 # Subtest: 가까운 순, 겹친 것·자리 없는 것·멀리 있는 것은 뺀다
 ok 54 - 가까운 순, 겹친 것·자리 없는 것·멀리 있는 것은 뺀다
   ---
-  duration_ms: 1.033062
+  duration_ms: 1.597455
   type: 'test'
   ...
 # Subtest: 이름: 우리말·영어 이름을 같이, 없으면 운영사, 그것도 없으면 ATM
 ok 55 - 이름: 우리말·영어 이름을 같이, 없으면 운영사, 그것도 없으면 ATM
   ---
-  duration_ms: 0.332856
+  duration_ms: 0.512318
   type: 'test'
   ...
 # Subtest: 24시간·영업 시간·은행 안·편의점 안·받는 카드
 ok 56 - 24시간·영업 시간·은행 안·편의점 안·받는 카드
   ---
-  duration_ms: 0.230615
+  duration_ms: 0.415435
   type: 'test'
   ...
 # Subtest: 화면 글: 어디 있는지·받는 카드
 ok 57 - 화면 글: 어디 있는지·받는 카드
   ---
-  duration_ms: 0.188692
+  duration_ms: 0.347073
   type: 'test'
   ...
 # Subtest: 지도 링크: 자리가 있으면 그 둘레 ATM, 없으면 도시 이름으로
 ok 58 - 지도 링크: 자리가 있으면 그 둘레 ATM, 없으면 도시 이름으로
   ---
-  duration_ms: 0.100205
+  duration_ms: 0.170002
   type: 'test'
   ...
 # Subtest: 가리고 쓰기: 내 한 줄 평이 비어 있을 때만 상대 것을 가린다
 ok 59 - 가리고 쓰기: 내 한 줄 평이 비어 있을 때만 상대 것을 가린다
   ---
-  duration_ms: 0.794153
+  duration_ms: 0.788537
   type: 'test'
   ...
 # Subtest: 가이드북 쪽 차례: 표지 → 한눈에 → 입국 → 도착해서 → 하루씩 → 날짜 안 정한 곳 → 동네·근교 → 돈·교통 → 사 올 것 → 한마디 → 급할 때 → 준비물 → 메모 → 뒤표지
 ok 60 - 가이드북 쪽 차례: 표지 → 한눈에 → 입국 → 도착해서 → 하루씩 → 날짜 안 정한 곳 → 동네·근교 → 돈·교통 → 사 올 것 → 한마디 → 급할 때 → 준비물 → 메모 → 뒤표지
   ---
-  duration_ms: 7.782938
+  duration_ms: 12.639607
   type: 'test'
   ...
 # Subtest: 하루 쪽: 그날 일정을 시각 순으로, 비행기·숙소 시각이 그날 앞뒤에
 ok 61 - 하루 쪽: 그날 일정을 시각 순으로, 비행기·숙소 시각이 그날 앞뒤에
   ---
-  duration_ms: 0.544879
+  duration_ms: 0.951548
   type: 'test'
   ...
 # Subtest: 한눈에: 숙소 현지 주소와 예약번호, 돈·말·콘센트·시차
 ok 62 - 한눈에: 숙소 현지 주소와 예약번호, 돈·말·콘센트·시차
   ---
-  duration_ms: 0.415069
+  duration_ms: 0.690933
   type: 'test'
   ...
 # Subtest: 입국·급할 때는 손으로 정리한 자료 그대로 (기준 달 함께), 한마디는 12문장, 묶음마다 두 문장
 ok 63 - 입국·급할 때는 손으로 정리한 자료 그대로 (기준 달 함께), 한마디는 12문장, 묶음마다 두 문장
   ---
-  duration_ms: 0.369379
+  duration_ms: 0.653658
   type: 'test'
   ...
 # Subtest: 빈 자료는 쪽을 만들지 않는다 (국내·가이드 없는 도시)
 ok 64 - 빈 자료는 쪽을 만들지 않는다 (국내·가이드 없는 도시)
   ---
-  duration_ms: 0.205362
+  duration_ms: 0.352452
   type: 'test'
   ...
 # Subtest: 여권번호·만료일은 가이드북에 들어가지 않는다 (입력에 없음)
 ok 65 - 여권번호·만료일은 가이드북에 들어가지 않는다 (입력에 없음)
   ---
-  duration_ms: 0.474527
+  duration_ms: 0.751963
   type: 'test'
   ...
 # Subtest: 파일 이름: 글자·숫자·공백·._- 만
 ok 66 - 파일 이름: 글자·숫자·공백·._- 만
   ---
-  duration_ms: 1.124759
+  duration_ms: 1.777961
   type: 'test'
   ...
 # Subtest: 동선 지도 (12-21): 자리 있는 곳을 날마다 다른 색 번호로, 숙소는 집 표시, 인터넷 없이 그릴 수 있게 0~1 좌표로
 ok 67 - 동선 지도 (12-21): 자리 있는 곳을 날마다 다른 색 번호로, 숙소는 집 표시, 인터넷 없이 그릴 수 있게 0~1 좌표로
   ---
-  duration_ms: 0.556983
+  duration_ms: 0.837269
   type: 'test'
   ...
 # Subtest: 자리 있는 곳이 둘보다 적으면 지도 쪽은 없다
 ok 68 - 자리 있는 곳이 둘보다 적으면 지도 쪽은 없다
   ---
-  duration_ms: 0.445269
+  duration_ms: 0.647708
   type: 'test'
   ...
 # Subtest: 여행책 쪽 차례: 표지(사진) → 돌아보면 → 동선(간 곳) → 하루씩(한 일·이야기·사진) → 날짜 없는 이야기 → 메모 → 뒤표지
 ok 69 - 여행책 쪽 차례: 표지(사진) → 돌아보면 → 동선(간 곳) → 하루씩(한 일·이야기·사진) → 날짜 없는 이야기 → 메모 → 뒤표지
   ---
-  duration_ms: 1.215025
+  duration_ms: 2.855266
   type: 'test'
   ...
 # Subtest: 돌아보면: 한 줄 요약(숫자 카드 대신 문장), 떠나기 전 기대, 또 가고 싶은 곳, 아직 못 연 편지
 ok 70 - 돌아보면: 한 줄 요약(숫자 카드 대신 문장), 떠나기 전 기대, 또 가고 싶은 곳, 아직 못 연 편지
   ---
-  duration_ms: 1.955927
+  duration_ms: 1.405811
   type: 'test'
   ...
 # Subtest: 여행책 하루 쪽: 그날 간 곳(한 날 기준)·이야기·그날 찍은 사진(찍은 차례)
 ok 71 - 여행책 하루 쪽: 그날 간 곳(한 날 기준)·이야기·그날 찍은 사진(찍은 차례)
   ---
-  duration_ms: 0.46958
+  duration_ms: 0.757792
   type: 'test'
   ...
 # Subtest: 표지 사진 고르기: 여행 사진 → 없으면 그 도시 사진(출처 함께) → 없으면 없음
 ok 72 - 표지 사진 고르기: 여행 사진 → 없으면 그 도시 사진(출처 함께) → 없으면 없음
   ---
-  duration_ms: 0.207898
+  duration_ms: 0.39182
   type: 'test'
   ...
 # Subtest: 여행책: 우리 장소 기록(한 줄 평·또 갈래)도 간 곳으로 — 요약·또 가고 싶은 곳·우리 장소 쪽·동선
 ok 73 - 여행책: 우리 장소 기록(한 줄 평·또 갈래)도 간 곳으로 — 요약·또 가고 싶은 곳·우리 장소 쪽·동선
   ---
-  duration_ms: 0.629135
+  duration_ms: 1.075362
   type: 'test'
   ...
 # Subtest: 예약은 날짜·시각 순, 날짜 없는 것은 맨 뒤
 ok 74 - 예약은 날짜·시각 순, 날짜 없는 것은 맨 뒤
   ---
-  duration_ms: 6.219555
+  duration_ms: 10.019699
   type: 'test'
   ...
 # Subtest: 다음 예약: 지금 뒤 첫 것 (지난 것은 건너뜀)
 ok 75 - 다음 예약: 지금 뒤 첫 것 (지난 것은 건너뜀)
   ---
-  duration_ms: 0.348355
+  duration_ms: 0.583093
   type: 'test'
   ...
 # Subtest: 한 줄: 오늘·내일은 말로, 탈것은 출발, 숙소는 체크인, 예약번호
 ok 76 - 한 줄: 오늘·내일은 말로, 탈것은 출발, 숙소는 체크인, 예약번호
   ---
-  duration_ms: 0.287045
+  duration_ms: 0.480592
   type: 'test'
   ...
 # Subtest: 도착 시각·체크아웃 시각도 한 줄에
 ok 77 - 도착 시각·체크아웃 시각도 한 줄에
   ---
-  duration_ms: 0.110343
+  duration_ms: 0.2094
   type: 'test'
   ...
 # Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
@@ -473,2732 +473,2752 @@ ok 77 - 도착 시각·체크아웃 시각도 한 줄에
 # Subtest: PDF 전자항공권 → 두 편, 이름·항공권 번호는 없음
 ok 78 - PDF 전자항공권 → 두 편, 이름·항공권 번호는 없음
   ---
-  duration_ms: 1982.366406
+  duration_ms: 1003.973047
   type: 'test'
   ...
 # Subtest: PDF 숙소 예약증 → 숙소 하나
 ok 79 - PDF 숙소 예약증 → 숙소 하나
   ---
-  duration_ms: 5.431661
+  duration_ms: 10.905861
   type: 'test'
   ...
 # Subtest: 글자 없는 PDF(스캔) → empty
 ok 80 - 글자 없는 PDF(스캔) → empty
   ---
-  duration_ms: 2.181833
+  duration_ms: 3.79066
   type: 'test'
   ...
 # Subtest: 날짜: 여러 모양을 같은 YYYY-MM-DD로 (해가 없으면 여행 날 근처로)
 ok 81 - 날짜: 여러 모양을 같은 YYYY-MM-DD로 (해가 없으면 여행 날 근처로)
   ---
-  duration_ms: 4.666539
+  duration_ms: 3.432821
   type: 'test'
   ...
 # Subtest: 한글 전자항공권: 편명·구간·출발·도착·예약번호
 ok 82 - 한글 전자항공권: 편명·구간·출발·도착·예약번호
   ---
-  duration_ms: 15.883355
+  duration_ms: 11.324802
   type: 'test'
   ...
 # Subtest: 영문 표: 날짜가 편명 앞에 있어도, 다음 줄 날짜를 도착일로 잘못 잡지 않음
 ok 83 - 영문 표: 날짜가 편명 앞에 있어도, 다음 줄 날짜를 도착일로 잘못 잡지 않음
   ---
-  duration_ms: 2.061635
+  duration_ms: 1.609111
   type: 'test'
   ...
 # Subtest: 밤 비행: 도착 날짜가 없고 도착 시각이 더 이르면 다음 날 도착
 ok 84 - 밤 비행: 도착 날짜가 없고 도착 시각이 더 이르면 다음 날 도착
   ---
-  duration_ms: 0.576745
+  duration_ms: 0.472799
   type: 'test'
   ...
 # Subtest: 같은 편이 두 번 적혀도 하나로
 ok 85 - 같은 편이 두 번 적혀도 하나로
   ---
-  duration_ms: 0.914433
+  duration_ms: 0.695178
   type: 'test'
   ...
 # Subtest: 개인정보는 뽑지 않는다: 이름·항공권 번호·여권번호·전화·카드
 ok 86 - 개인정보는 뽑지 않는다: 이름·항공권 번호·여권번호·전화·카드
   ---
-  duration_ms: 4.056931
+  duration_ms: 3.336909
   type: 'test'
   ...
 # Subtest: 예약번호 자리에 항공권 번호(13자리)가 오면 버린다
 ok 87 - 예약번호 자리에 항공권 번호(13자리)가 오면 버린다
   ---
-  duration_ms: 0.324903
+  duration_ms: 0.327695
   type: 'test'
   ...
 # Subtest: 아고다식 영문 숙소: 이름·주소·체크인·체크아웃(오후 3시)·예약번호
 ok 88 - 아고다식 영문 숙소: 이름·주소·체크인·체크아웃(오후 3시)·예약번호
   ---
-  duration_ms: 0.148483
+  duration_ms: 0.195539
   type: 'test'
   ...
 # Subtest: 한글 숙소 예약증
 ok 89 - 한글 숙소 예약증
   ---
-  duration_ms: 0.278837
+  duration_ms: 0.411909
   type: 'test'
   ...
 # Subtest: 부킹닷컴식: 이름표가 없으면 첫 줄이 숙소 이름, PIN은 예약번호가 아님
 ok 90 - 부킹닷컴식: 이름표가 없으면 첫 줄이 숙소 이름, PIN은 예약번호가 아님
   ---
-  duration_ms: 0.422073
+  duration_ms: 0.455865
   type: 'test'
   ...
 # Subtest: 무엇인지 가린다: 항공권이면 비행기, 아니면 숙소, 글자가 없으면 empty
 ok 91 - 무엇인지 가린다: 항공권이면 비행기, 아니면 숙소, 글자가 없으면 empty
   ---
-  duration_ms: 0.413294
+  duration_ms: 0.463516
   type: 'test'
   ...
 # Subtest: pdf.js 글 조각을 줄로 잇기
 ok 92 - pdf.js 글 조각을 줄로 잇기
   ---
-  duration_ms: 0.169124
+  duration_ms: 0.181689
   type: 'test'
   ...
 # Subtest: 수하물 규정: 편명에서 항공사를 찾고, 공식 주소가 없으면 검색으로
 ok 93 - 수하물 규정: 편명에서 항공사를 찾고, 공식 주소가 없으면 검색으로
   ---
-  duration_ms: 0.320159
+  duration_ms: 0.31743
   type: 'test'
   ...
 # Subtest: airlines.json: 코드는 두 글자, 수하물 주소는 https, 공항 이름이 비지 않음
 ok 94 - airlines.json: 코드는 두 글자, 수하물 주소는 https, 공항 이름이 비지 않음
   ---
-  duration_ms: 0.586963
+  duration_ms: 0.648781
   type: 'test'
   ...
 # Subtest: 예약번호 칸 바로 뒤에 승객 이름(성/이름)이 오면 이름을 예약번호로 읽지 않는다 (12-21 사용자: HWANG)
 ok 95 - 예약번호 칸 바로 뒤에 승객 이름(성/이름)이 오면 이름을 예약번호로 읽지 않는다 (12-21 사용자: HWANG)
   ---
-  duration_ms: 0.449898
+  duration_ms: 0.483776
   type: 'test'
   ...
 # Subtest: 트립닷컴 바우처: 제목 줄 Check-in voucher에 속지 않고 숙소 이름, 다음 줄 After 3:00 PM 시각, 두 줄 주소
 ok 96 - 트립닷컴 바우처: 제목 줄 Check-in voucher에 속지 않고 숙소 이름, 다음 줄 After 3:00 PM 시각, 두 줄 주소
   ---
-  duration_ms: 0.347283
+  duration_ms: 0.391249
   type: 'test'
   ...
 # Subtest: 트립닷컴 전자항공권: 편명이 시각 뒤에 와도 가는 편·오는 편 둘 다, 구간마다 예약번호, 공항 이름으로 구간 (12-21 사용자: 오는 편만 읽힘)
 ok 97 - 트립닷컴 전자항공권: 편명이 시각 뒤에 와도 가는 편·오는 편 둘 다, 구간마다 예약번호, 공항 이름으로 구간 (12-21 사용자: 오는 편만 읽힘)
   ---
-  duration_ms: 0.894438
+  duration_ms: 0.920462
   type: 'test'
   ...
 # Subtest: 영문 쪽만 있어도 (∶ 시각, 오전·오후, 날짜가 시각 뒤)
 ok 98 - 영문 쪽만 있어도 (∶ 시각, 오전·오후, 날짜가 시각 뒤)
   ---
-  duration_ms: 1.110565
+  duration_ms: 1.327245
   type: 'test'
   ...
 # Subtest: 1년 뒤 같은 날, 윤년 2월 29일은 2월 28일
 ok 99 - 1년 뒤 같은 날, 윤년 2월 29일은 2월 28일
   ---
-  duration_ms: 0.97617
+  duration_ms: 1.055472
   type: 'test'
   ...
 # Subtest: 열리는 날 전엔 봉투, 그날부터 열림
 ok 100 - 열리는 날 전엔 봉투, 그날부터 열림
   ---
-  duration_ms: 0.223366
+  duration_ms: 0.256059
   type: 'test'
   ...
 # Subtest: 홈 봉투: 날이 지났고 안 연 것 중 가장 오래 기다린 것
 ok 101 - 홈 봉투: 날이 지났고 안 연 것 중 가장 오래 기다린 것
   ---
-  duration_ms: 7.922116
+  duration_ms: 8.577456
   type: 'test'
   ...
 # Subtest: 여행 표지 한 줄: 봉한 타임캡슐은 건너뛰고 열린 글 중 가장 최근 것
 ok 102 - 여행 표지 한 줄: 봉한 타임캡슐은 건너뛰고 열린 글 중 가장 최근 것
   ---
-  duration_ms: 0.508901
+  duration_ms: 0.647619
   type: 'test'
   ...
 # Subtest: 여러 시·군이 있는 도의 첫 칸이면 도 이름으로 축하
 ok 103 - 여러 시·군이 있는 도의 첫 칸이면 도 이름으로 축하
   ---
-  duration_ms: 1.556829
+  duration_ms: 1.726866
   type: 'test'
   ...
 # Subtest: 같은 도의 두 번째 칸이면 몇 번째 시·군
 ok 104 - 같은 도의 두 번째 칸이면 몇 번째 시·군
   ---
-  duration_ms: 1.247792
+  duration_ms: 1.03366
   type: 'test'
   ...
 # Subtest: 같은 가게를 묶는 열쇠: 가게 번호가 있으면 그것, 없으면 내 기록 번호
 ok 105 - 같은 가게를 묶는 열쇠: 가게 번호가 있으면 그것, 없으면 내 기록 번호
   ---
-  duration_ms: 1.127587
+  duration_ms: 1.122722
   type: 'test'
   ...
 # Subtest: 모임에 거는 사본: 내 한 줄 평만, 메모·함께 간 사람·주소·메일은 넣지 않는다
 ok 106 - 모임에 거는 사본: 내 한 줄 평만, 메모·함께 간 사람·주소·메일은 넣지 않는다
   ---
-  duration_ms: 1.194872
+  duration_ms: 0.948203
   type: 'test'
   ...
 # Subtest: 빈 칸은 만들지 않고, 길이는 규칙 한도에 맞춘다
 ok 107 - 빈 칸은 만들지 않고, 길이는 규칙 한도에 맞춘다
   ---
-  duration_ms: 0.475308
+  duration_ms: 0.247937
   type: 'test'
   ...
 # Subtest: 목록 정리: 내가 건 것 먼저, 그다음 새것 순
 ok 108 - 목록 정리: 내가 건 것 먼저, 그다음 새것 순
   ---
-  duration_ms: 0.361966
+  duration_ms: 0.244923
   type: 'test'
   ...
 # Subtest: 모임 이름표는 영문·숫자 20자, 한도 숫자
 ok 109 - 모임 이름표는 영문·숫자 20자, 한도 숫자
   ---
-  duration_ms: 1.200354
+  duration_ms: 4.20919
   type: 'test'
   ...
 # Subtest: 나라를 고르면 그 나라의 도시 목록 (자료에 적힌 순서 = 많이 가는 순)
 ok 110 - 나라를 고르면 그 나라의 도시 목록 (자료에 적힌 순서 = 많이 가는 순)
   ---
-  duration_ms: 0.860076
+  duration_ms: 1.33735
   type: 'test'
   ...
 # Subtest: 세계 도시 모두 자리가 있다
 ok 111 - 세계 도시 모두 자리가 있다
   ---
-  duration_ms: 1.058969
+  duration_ms: 1.098907
   type: 'test'
   ...
 # Subtest: 도시 자리가 다른 나라 안에 찍혀 있지 않다 (작은 섬은 경계 단순화로 바다일 수 있음)
 ok 112 - 도시 자리가 다른 나라 안에 찍혀 있지 않다 (작은 섬은 경계 단순화로 바다일 수 있음)
   ---
-  duration_ms: 108.597085
+  duration_ms: 101.904378
   type: 'test'
   ...
 # Subtest: 가까운 도시: 교토역 근처 → 교토, 오사카 난바 → 오사카, 일본 시골 한가운데 → 없음
 ok 113 - 가까운 도시: 교토역 근처 → 교토, 오사카 난바 → 오사카, 일본 시골 한가운데 → 없음
   ---
-  duration_ms: 0.357949
+  duration_ms: 0.388735
   type: 'test'
   ...
 # Subtest: 공통 준비: 모든 묶음이 같은 틀(설명·알아 둘 것·공식 링크)이고 가격 숫자가 없다
 ok 114 - 공통 준비: 모든 묶음이 같은 틀(설명·알아 둘 것·공식 링크)이고 가격 숫자가 없다
   ---
-  duration_ms: 2.07617
+  duration_ms: 2.298442
   type: 'test'
   ...
 # Subtest: 틀이 무너지면 잡아낸다: http 링크, 가격 숫자, 빈 알아 둘 것, 겹친 이름, 전화 모양
 ok 115 - 틀이 무너지면 잡아낸다: http 링크, 가격 숫자, 빈 알아 둘 것, 겹친 이름, 전화 모양
   ---
-  duration_ms: 0.495356
+  duration_ms: 0.437087
   type: 'test'
   ...
 # Subtest: 가격·한도 숫자는 달러·원·%·횟수 어느 모양이든 막는다 (바뀌기 쉬워서)
 ok 116 - 가격·한도 숫자는 달러·원·%·횟수 어느 모양이든 막는다 (바뀌기 쉬워서)
   ---
-  duration_ms: 0.664675
+  duration_ms: 0.714437
   type: 'test'
   ...
 # Subtest: 공식 주소 (12-17 대조): 통신 3사 로밍, 트래블카드, 인천공항 환전소
 ok 117 - 공식 주소 (12-17 대조): 통신 3사 로밍, 트래블카드, 인천공항 환전소
   ---
-  duration_ms: 0.448548
+  duration_ms: 0.489965
   type: 'test'
   ...
 # Subtest: 준비 탭 자주 묻는 것: 해외·국내가 다르고, faq.json에 있는 것만
 ok 118 - 준비 탭 자주 묻는 것: 해외·국내가 다르고, faq.json에 있는 것만
   ---
-  duration_ms: 0.229027
+  duration_ms: 0.309859
   type: 'test'
   ...
-# 지난 자료를 두었어요 → /tmp/borapin-seed-C1xL1L/festivals.json, /tmp/borapin-seed-C1xL1L/public-copy.json
+# 지난 자료를 두었어요 → /tmp/borapin-seed-osFMBy/festivals.json, /tmp/borapin-seed-osFMBy/public-copy.json
 # Subtest: 해외 자료: 저장소의 자리표시({note})는 내용 없음, 여행경보 나라 30곳 넘어야 내용 있음
 ok 119 - 해외 자료: 저장소의 자리표시({note})는 내용 없음, 여행경보 나라 30곳 넘어야 내용 있음
   ---
-  duration_ms: 1.083549
+  duration_ms: 1.07405
   type: 'test'
   ...
 # Subtest: 축제: cells가 0~1곳이면 자리표시, 2곳 넘으면 내용 있음
 ok 120 - 축제: cells가 0~1곳이면 자리표시, 2곳 넘으면 내용 있음
   ---
-  duration_ms: 0.217021
+  duration_ms: 0.161829
   type: 'test'
   ...
 # Subtest: 관광공사: 시·군 100곳 넘어야 내용 있음
 ok 121 - 관광공사: 시·군 100곳 넘어야 내용 있음
   ---
-  duration_ms: 0.238659
+  duration_ms: 0.234788
   type: 'test'
   ...
 # Subtest: 지난 자료 고르기: 내용 있는 로컬 파일이 먼저, 로컬이 자리표시면 실제 주소 것, 둘 다 없으면 null
 ok 122 - 지난 자료 고르기: 내용 있는 로컬 파일이 먼저, 로컬이 자리표시면 실제 주소 것, 둘 다 없으면 null
   ---
-  duration_ms: 0.651656
+  duration_ms: 0.479359
   type: 'test'
   ...
 # Subtest: 저장소에 든 파일: 세 파일 모두 JSON으로 읽히고, tour.json은 실제 자료다 (abroad·festivals는 자리표시일 수 있다)
 ok 123 - 저장소에 든 파일: 세 파일 모두 JSON으로 읽히고, tour.json은 실제 자료다 (abroad·festivals는 자리표시일 수 있다)
   ---
-  duration_ms: 2.049378
+  duration_ms: 1.668369
   type: 'test'
   ...
 # Subtest: 자리에 두기: 자리표시·없는 파일에만 지난 자료를 쓰고, 내용 있는 파일은 건드리지 않는다
 ok 124 - 자리에 두기: 자리표시·없는 파일에만 지난 자료를 쓰고, 내용 있는 파일은 건드리지 않는다
   ---
-  duration_ms: 3.180211
+  duration_ms: 7.180798
   type: 'test'
   ...
 # Subtest: 여행정보 글에 작업용 꼬리표([요청] 같은)가 남아 있지 않다
 ok 125 - 여행정보 글에 작업용 꼬리표([요청] 같은)가 남아 있지 않다
   ---
-  duration_ms: 8.649659
+  duration_ms: 6.692606
   type: 'test'
   ...
 # Subtest: 대략 적은 예정 여행은 그 기간이 끝날 때까지 다가오는 여행이다
 ok 126 - 대략 적은 예정 여행은 그 기간이 끝날 때까지 다가오는 여행이다
   ---
-  duration_ms: 0.859152
+  duration_ms: 0.971688
   type: 'test'
   ...
 # Subtest: 내가 안 바꾼 칸은 보내지 않는다 (상대가 그사이 고친 칸이 내 옛 값으로 덮이지 않게)
 ok 127 - 내가 안 바꾼 칸은 보내지 않는다 (상대가 그사이 고친 칸이 내 옛 값으로 덮이지 않게)
   ---
-  duration_ms: 1.595247
+  duration_ms: 1.70939
   type: 'test'
   ...
 # Subtest: 상대 한 줄 평은 지워지지 않는다: 바뀐 이름 칸만 점 경로로, 지우는 건 내 칸뿐
 ok 128 - 상대 한 줄 평은 지워지지 않는다: 바뀐 이름 칸만 점 경로로, 지우는 건 내 칸뿐
   ---
-  duration_ms: 0.417694
+  duration_ms: 0.454713
   type: 'test'
   ...
 # Subtest: 되돌리기: createdAt(Timestamp)은 그대로 두고 undefined 칸만 뺀다
 ok 129 - 되돌리기: createdAt(Timestamp)은 그대로 두고 undefined 칸만 뺀다
   ---
-  duration_ms: 0.383254
+  duration_ms: 0.389737
   type: 'test'
   ...
 # Subtest: 볼거리 카드: 보라핀이 고른 이름 먼저, 관광공사 사진이 같은 곳이면 사진을 빌린다, 나머지 관광공사 곳은 사진 있는 것만 뒤에
 ok 130 - 볼거리 카드: 보라핀이 고른 이름 먼저, 관광공사 사진이 같은 곳이면 사진을 빌린다, 나머지 관광공사 곳은 사진 있는 것만 뒤에
   ---
-  duration_ms: 1.624422
+  duration_ms: 1.708338
   type: 'test'
   ...
 # Subtest: 후기·영상 검색 주소
 ok 131 - 후기·영상 검색 주소
   ---
-  duration_ms: 0.302842
+  duration_ms: 0.260516
   type: 'test'
   ...
 # Subtest: 여행 상식: 예시 질문마다 그 답이 나온다
 ok 132 - 여행 상식: 예시 질문마다 그 답이 나온다
   ---
-  duration_ms: 47.680092
+  duration_ms: 69.745055
   type: 'test'
   ...
 # Subtest: 바뀌기 쉬운 규정은 공식 링크나 확인 안내가 있고, 지명 질문을 빼앗지 않는다
 ok 133 - 바뀌기 쉬운 규정은 공식 링크나 확인 안내가 있고, 지명 질문을 빼앗지 않는다
   ---
-  duration_ms: 6.099641
+  duration_ms: 9.619898
   type: 'test'
   ...
 # Subtest: 같은 사람이 같은 여행에 같은 날 올린 사진은 한 묶음, 최신 것이 먼저
 ok 134 - 같은 사람이 같은 여행에 같은 날 올린 사진은 한 묶음, 최신 것이 먼저
   ---
-  duration_ms: 2.792882
+  duration_ms: 1.867344
   type: 'test'
   ...
 # Subtest: 시각이 없는 기록은 피드에 안 나온다
 ok 135 - 시각이 없는 기록은 피드에 안 나온다
   ---
-  duration_ms: 0.24442
+  duration_ms: 0.120018
   type: 'test'
   ...
 # Subtest: 얼마 전: 방금·분·시간·어제·일·날짜
 ok 136 - 얼마 전: 방금·분·시간·어제·일·날짜
   ---
-  duration_ms: 0.409107
+  duration_ms: 0.275908
   type: 'test'
   ...
 # Subtest: 안 본 소식 수: 마지막으로 본 뒤에 남이 남긴 것만
 ok 137 - 안 본 소식 수: 마지막으로 본 뒤에 남이 남긴 것만
   ---
-  duration_ms: 0.412106
+  duration_ms: 0.244933
   type: 'test'
   ...
 # Subtest: 잇따라 담은 가고 싶은 곳은 한 묶음, 날짜 머리글
 ok 138 - 잇따라 담은 가고 싶은 곳은 한 묶음, 날짜 머리글
   ---
-  duration_ms: 0.781548
+  duration_ms: 0.471628
   type: 'test'
   ...
 # Subtest: 피드 날짜 띠: 요일까지, 이번 주 한 줄, 달력 칸
 ok 139 - 피드 날짜 띠: 요일까지, 이번 주 한 줄, 달력 칸
   ---
-  duration_ms: 1.254729
+  duration_ms: 0.741768
   type: 'test'
   ...
 # Subtest: 기간 표기: 같은 달은 끝 날짜만, 달이 바뀌면 달까지, 하루짜리는 하루
 ok 140 - 기간 표기: 같은 달은 끝 날짜만, 달이 바뀌면 달까지, 하루짜리는 하루
   ---
-  duration_ms: 0.759455
+  duration_ms: 0.870248
   type: 'test'
   ...
 # Subtest: 다가오는 축제: 끝난 건 빼고, 가까운 순서로, 정해진 날 수 안에서만
 ok 141 - 다가오는 축제: 끝난 건 빼고, 가까운 순서로, 정해진 날 수 안에서만
   ---
-  duration_ms: 8.605129
+  duration_ms: 9.138005
   type: 'test'
   ...
 # Subtest: 진행 중인 축제도 다가오는 축제에 들어간다
 ok 142 - 진행 중인 축제도 다가오는 축제에 들어간다
   ---
-  duration_ms: 0.148723
+  duration_ms: 0.194127
   type: 'test'
   ...
 # Subtest: 축제가 있는 달 (해마다 비슷하다고 보고 지난 1년 자료로)
 ok 143 - 축제가 있는 달 (해마다 비슷하다고 보고 지난 1년 자료로)
   ---
-  duration_ms: 0.180355
+  duration_ms: 0.214587
   type: 'test'
   ...
 # Subtest: '보통 이렇게 다녀요' 자료: 모든 도시가 세계 도시 자료에 있고, 2박 3일은 3일·4박 5일은 5일, 꼭 알 것이 있다
 ok 144 - '보통 이렇게 다녀요' 자료: 모든 도시가 세계 도시 자료에 있고, 2박 3일은 3일·4박 5일은 5일, 꼭 알 것이 있다
   ---
-  duration_ms: 1.485844
+  duration_ms: 1.588832
   type: 'test'
   ...
 # Subtest: 브루나이: 나라만 골라도 대표 도시의 일정이 나온다
 ok 145 - 브루나이: 나라만 골라도 대표 도시의 일정이 나온다
   ---
-  duration_ms: 0.382744
+  duration_ms: 0.394134
   type: 'test'
   ...
 # Subtest: 도시를 고르면 그 도시, 손으로 쓴 일정이 없는 도시는 plan 없이 도시 자료만, 국내는 null
 ok 146 - 도시를 고르면 그 도시, 손으로 쓴 일정이 없는 도시는 plan 없이 도시 자료만, 국내는 null
   ---
-  duration_ms: 0.166886
+  duration_ms: 0.19577
   type: 'test'
   ...
 # Subtest: 손으로 쓴 일정이 없으면 도시 자료의 볼거리·먹을 것으로만 뼈대를 짠다 (지어낸 곳 없음)
 ok 147 - 손으로 쓴 일정이 없으면 도시 자료의 볼거리·먹을 것으로만 뼈대를 짠다 (지어낸 곳 없음)
   ---
-  duration_ms: 0.703624
+  duration_ms: 0.733315
   type: 'test'
   ...
 # Subtest: 이 일정으로 계획하기: 곳마다 일정 하나, 날짜는 떠나는 날부터, 공항은 빼고
 ok 148 - 이 일정으로 계획하기: 곳마다 일정 하나, 날짜는 떠나는 날부터, 공항은 빼고
   ---
-  duration_ms: 1.450642
+  duration_ms: 3.633898
   type: 'test'
   ...
 # Subtest: 위키백과 꽃 칸 → 첫 꽃 이름
 ok 149 - 위키백과 꽃 칸 → 첫 꽃 이름
   ---
-  duration_ms: 0.692231
+  duration_ms: 0.757731
   type: 'test'
   ...
 # Subtest: 꽃 이름 → 그림 종류 (다른 이름도), 모르면 들꽃
 ok 150 - 꽃 이름 → 그림 종류 (다른 이름도), 모르면 들꽃
   ---
-  duration_ms: 0.190774
+  duration_ms: 0.183592
   type: 'test'
   ...
 # Subtest: 모든 그림 종류에 그림 파일 세 벌이 있다
 ok 151 - 모든 그림 종류에 그림 파일 세 벌이 있다
   ---
-  duration_ms: 0.348725
+  duration_ms: 0.481022
   type: 'test'
   ...
 # Subtest: 꽃 자료가 있으면 국내 대부분을 덮고, 그림 종류가 모두 있는 것
 ok 152 - 꽃 자료가 있으면 국내 대부분을 덮고, 그림 종류가 모두 있는 것
   ---
-  duration_ms: 0.691651
+  duration_ms: 0.834205
   type: 'test'
   ...
 # Subtest: 낱자로 풀기: 겹모음·겹받침도 푼다
 ok 153 - 낱자로 풀기: 겹모음·겹받침도 푼다
   ---
-  duration_ms: 0.707937
+  duration_ms: 0.803649
   type: 'test'
   ...
 # Subtest: '대회'와 '대화'는 낱자 하나 차이
 ok 154 - '대회'와 '대화'는 낱자 하나 차이
   ---
-  duration_ms: 0.158302
+  duration_ms: 0.166696
   type: 'test'
   ...
 # Subtest: 역 이름은 '역'을 떼고 비교
 ok 155 - 역 이름은 '역'을 떼고 비교
   ---
-  duration_ms: 0.162293
+  duration_ms: 0.156802
   type: 'test'
   ...
 # Subtest: 오타 보정: '대회역' → 대화가 맨 앞
 ok 156 - 오타 보정: '대회역' → 대화가 맨 앞
   ---
-  duration_ms: 0.321621
+  duration_ms: 0.379752
   type: 'test'
   ...
 # Subtest: 자동완성: 앞부분만 쳐도 (짧은 이름 먼저)
 ok 157 - 자동완성: 앞부분만 쳐도 (짧은 이름 먼저)
   ---
-  duration_ms: 0.660823
+  duration_ms: 0.933181
   type: 'test'
   ...
 # Subtest: 치는 중인 마지막 글자(받침 전)도 자동완성: 정바 → 정발산
 ok 158 - 치는 중인 마지막 글자(받침 전)도 자동완성: 정바 → 정발산
   ---
-  duration_ms: 0.16001
+  duration_ms: 0.298712
   type: 'test'
   ...
 # Subtest: 한 글자는 오타 보정 없이 자동완성만
 ok 159 - 한 글자는 오타 보정 없이 자동완성만
   ---
-  duration_ms: 0.172967
+  duration_ms: 0.244162
   type: 'test'
   ...
 # Subtest: 전혀 다른 이름은 안 나온다
 ok 160 - 전혀 다른 이름은 안 나온다
   ---
-  duration_ms: 0.162701
+  duration_ms: 0.296068
   type: 'test'
   ...
 # Subtest: 가격 읽기: 쉼표·곱하기·더하기, 곱셈 먼저
 ok 161 - 가격 읽기: 쉼표·곱하기·더하기, 곱셈 먼저
   ---
-  duration_ms: 0.856548
+  duration_ms: 1.297651
   type: 'test'
   ...
 # Subtest: 치는 중(끝이 연산자)이면 그 앞까지만
 ok 162 - 치는 중(끝이 연산자)이면 그 앞까지만
   ---
-  duration_ms: 0.118658
+  duration_ms: 0.140108
   type: 'test'
   ...
 # Subtest: 못 읽는 것: 빈칸·글자·0으로 나누기·음수
 ok 163 - 못 읽는 것: 빈칸·글자·0으로 나누기·음수
   ---
-  duration_ms: 0.076886
+  duration_ms: 0.130413
   type: 'test'
   ...
 # Subtest: 환산: 대만 달러 350 × 43.5원 = 15,225원 → 15,200원, 카드 수수료 2%면 15,500원
 ok 164 - 환산: 대만 달러 350 × 43.5원 = 15,225원 → 15,200원, 카드 수수료 2%면 15,500원
   ---
-  duration_ms: 10.981643
+  duration_ms: 15.608922
   type: 'test'
   ...
 # Subtest: 거꾸로: 5만 원은 대만 달러 약 1,149
 ok 165 - 거꾸로: 5만 원은 대만 달러 약 1,149
   ---
-  duration_ms: 0.219114
+  duration_ms: 0.321897
   type: 'test'
   ...
 # Subtest: 원화 어림: 작은 돈 10원, 중간 100원, 큰돈 1,000원 단위
 ok 166 - 원화 어림: 작은 돈 10원, 중간 100원, 큰돈 1,000원 단위
   ---
-  duration_ms: 0.063956
+  duration_ms: 0.105006
   type: 'test'
   ...
 # Subtest: 돈 이름 풀기
 ok 167 - 돈 이름 풀기
   ---
-  duration_ms: 0.603902
+  duration_ms: 0.860143
   type: 'test'
   ...
 # Subtest: 핀만 꽂으면 씨앗, 예정 여행은 심지 않는다
 ok 168 - 핀만 꽂으면 씨앗, 예정 여행은 심지 않는다
   ---
-  duration_ms: 1.005384
+  duration_ms: 1.162881
   type: 'test'
   ...
 # Subtest: 한 사람의 한 줄 평이면 그 사람의 새싹, 둘 다면 꽃
 ok 169 - 한 사람의 한 줄 평이면 그 사람의 새싹, 둘 다면 꽃
   ---
-  duration_ms: 0.816685
+  duration_ms: 0.903708
   type: 'test'
   ...
 # Subtest: 혼자 쓰는 공간도 꽃이 핀다: 한 줄 평 + 메모
 ok 170 - 혼자 쓰는 공간도 꽃이 핀다: 한 줄 평 + 메모
   ---
-  duration_ms: 0.175629
+  duration_ms: 0.211703
   type: 'test'
   ...
 # Subtest: 빈 한 줄 평은 마음이 아니다, 장소만 남겨도 새싹
 ok 171 - 빈 한 줄 평은 마음이 아니다, 장소만 남겨도 새싹
   ---
-  duration_ms: 0.292138
+  duration_ms: 0.345441
   type: 'test'
   ...
 # Subtest: 두 번 이상 가면 촘촘한 무늬, 나이테는 해마다
 ok 172 - 두 번 이상 가면 촘촘한 무늬, 나이테는 해마다
   ---
-  duration_ms: 2.10965
+  duration_ms: 0.908494
   type: 'test'
   ...
 # Subtest: 남보라 단색: 어떤 꽃이든 보라 범위, 마음을 남길수록 진하게
 ok 173 - 남보라 단색: 어떤 꽃이든 보라 범위, 마음을 남길수록 진하게
   ---
-  duration_ms: 28.704645
+  duration_ms: 33.450866
   type: 'test'
   ...
 # Subtest: 사진 3장 이상·글 하나도 마음으로 센다
 ok 174 - 사진 3장 이상·글 하나도 마음으로 센다
   ---
-  duration_ms: 0.192985
+  duration_ms: 3.548512
   type: 'test'
   ...
 # Subtest: 청도를 치면 국내 청도군이 먼저, 중국 칭다오도 뜬다
 ok 175 - 청도를 치면 국내 청도군이 먼저, 중국 칭다오도 뜬다
   ---
-  duration_ms: 26.216676
+  duration_ms: 45.836417
   type: 'test'
   ...
 # Subtest: 도시 본 이름(오사카·다낭)과 영문(osaka)으로도 찾는다
 ok 176 - 도시 본 이름(오사카·다낭)과 영문(osaka)으로도 찾는다
   ---
-  duration_ms: 45.022771
+  duration_ms: 62.968309
   type: 'test'
   ...
 # Subtest: 가이드 키는 도시 목록에 있는 나라:도시
 ok 177 - 가이드 키는 도시 목록에 있는 나라:도시
   ---
-  duration_ms: 0.907697
+  duration_ms: 1.077044
   type: 'test'
   ...
 # Subtest: 가이드 모양: 기준 달, 빈 칸 없음, 가격 숫자 없음
 ok 178 - 가이드 모양: 기준 달, 빈 칸 없음, 가격 숫자 없음
   ---
-  duration_ms: 1.038378
+  duration_ms: 0.962765
   type: 'test'
   ...
 # Subtest: 찾기: 나라:도시로만
 ok 179 - 찾기: 나라:도시로만
   ---
-  duration_ms: 0.182828
+  duration_ms: 0.219395
   type: 'test'
   ...
 # Subtest: 일본어 Tōkyō → 도쿄
 ok 180 - 일본어 Tōkyō → 도쿄
   ---
-  duration_ms: 1.813166
+  duration_ms: 1.888936
   type: 'test'
   ...
 # Subtest: 일본어 Kyōto → 교토
 ok 181 - 일본어 Kyōto → 교토
   ---
-  duration_ms: 0.267738
+  duration_ms: 0.262719
   type: 'test'
   ...
 # Subtest: 일본어 Ōsaka → 오사카
 ok 182 - 일본어 Ōsaka → 오사카
   ---
-  duration_ms: 0.220249
+  duration_ms: 0.139386
   type: 'test'
   ...
 # Subtest: 일본어 Nagoya → 나고야
 ok 183 - 일본어 Nagoya → 나고야
   ---
-  duration_ms: 0.139444
+  duration_ms: 0.191243
   type: 'test'
   ...
 # Subtest: 일본어 Hokkaidō → 홋카이도
 ok 184 - 일본어 Hokkaidō → 홋카이도
   ---
-  duration_ms: 0.236846
+  duration_ms: 0.273225
   type: 'test'
   ...
 # Subtest: 일본어 Sapporo → 삿포로
 ok 185 - 일본어 Sapporo → 삿포로
   ---
-  duration_ms: 0.11915
+  duration_ms: 0.162791
   type: 'test'
   ...
 # Subtest: 일본어 Kōbe → 고베
 ok 186 - 일본어 Kōbe → 고베
   ---
-  duration_ms: 0.171198
+  duration_ms: 0.168169
   type: 'test'
   ...
 # Subtest: 일본어 Beppu → 벳푸
 ok 187 - 일본어 Beppu → 벳푸
   ---
-  duration_ms: 0.102954
+  duration_ms: 0.131044
   type: 'test'
   ...
 # Subtest: 일본어 Nikkō → 닛코
 ok 188 - 일본어 Nikkō → 닛코
   ---
-  duration_ms: 0.293978
+  duration_ms: 0.355035
   type: 'test'
   ...
 # Subtest: 일본어 Chūbu → 주부
 ok 189 - 일본어 Chūbu → 주부
   ---
-  duration_ms: 0.321913
+  duration_ms: 0.380984
   type: 'test'
   ...
 # Subtest: 일본어 Kyūshū → 규슈
 ok 190 - 일본어 Kyūshū → 규슈
   ---
-  duration_ms: 0.127194
+  duration_ms: 0.144594
   type: 'test'
   ...
 # Subtest: 일본어 Atsuta → 아쓰타
 ok 191 - 일본어 Atsuta → 아쓰타
   ---
-  duration_ms: 0.0674
+  duration_ms: 0.10774
   type: 'test'
   ...
 # Subtest: 일본어 Tsukiji → 쓰키지
 ok 192 - 일본어 Tsukiji → 쓰키지
   ---
-  duration_ms: 0.051548
+  duration_ms: 0.091485
   type: 'test'
   ...
 # Subtest: 일본어 Shinjuku → 신주쿠
 ok 193 - 일본어 Shinjuku → 신주쿠
   ---
-  duration_ms: 0.052836
+  duration_ms: 0.092567
   type: 'test'
   ...
 # Subtest: 일본어 Namba → 난바
 ok 194 - 일본어 Namba → 난바
   ---
-  duration_ms: 0.074783
+  duration_ms: 0.11505
   type: 'test'
   ...
 # Subtest: 일본어 Ōsu → 오스
 ok 195 - 일본어 Ōsu → 오스
   ---
-  duration_ms: 0.049466
+  duration_ms: 0.08786
   type: 'test'
   ...
 # Subtest: 일본어 Tōshōdai-ji → 도쇼다이지
 ok 196 - 일본어 Tōshōdai-ji → 도쇼다이지
   ---
-  duration_ms: 0.052654
+  duration_ms: 0.091426
   type: 'test'
   ...
 # Subtest: 일본어 Kōfuku-ji → 고후쿠지
 ok 197 - 일본어 Kōfuku-ji → 고후쿠지
   ---
-  duration_ms: 0.04752
+  duration_ms: 0.091085
   type: 'test'
   ...
 # Subtest: 일본어 Dōtonbori → 도톤보리
 ok 198 - 일본어 Dōtonbori → 도톤보리
   ---
-  duration_ms: 0.0501
+  duration_ms: 0.110804
   type: 'test'
   ...
 # Subtest: 일본어 Sannomiya → 산노미야
 ok 199 - 일본어 Sannomiya → 산노미야
   ---
-  duration_ms: 0.071781
+  duration_ms: 0.111134
   type: 'test'
   ...
 # Subtest: 일본어 Shin-Ōsaka → 신오사카
 ok 200 - 일본어 Shin-Ōsaka → 신오사카
   ---
-  duration_ms: 0.089093
+  duration_ms: 0.112767
   type: 'test'
   ...
 # Subtest: 일본어 Kinkaku-ji → 긴카쿠지
 ok 201 - 일본어 Kinkaku-ji → 긴카쿠지
   ---
-  duration_ms: 0.042624
+  duration_ms: 0.084966
   type: 'test'
   ...
 # Subtest: 일본어 Tenjin → 덴진
 ok 202 - 일본어 Tenjin → 덴진
   ---
-  duration_ms: 0.062515
+  duration_ms: 0.074571
   type: 'test'
   ...
 # Subtest: 일본어 Gion → 기온
 ok 203 - 일본어 Gion → 기온
   ---
-  duration_ms: 0.030079
+  duration_ms: 0.086448
   type: 'test'
   ...
 # Subtest: 일본어 Kasuga Taisha → 가스가 다이샤
 ok 204 - 일본어 Kasuga Taisha → 가스가 다이샤
   ---
-  duration_ms: 0.036259
+  duration_ms: 0.093909
   type: 'test'
   ...
 # Subtest: 일본어 Kiyomizu-dera → 기요미즈데라
 ok 205 - 일본어 Kiyomizu-dera → 기요미즈데라
   ---
-  duration_ms: 0.035467
+  duration_ms: 0.091646
   type: 'test'
   ...
 # Subtest: 일본어 Arashiyama → 아라시야마
 ok 206 - 일본어 Arashiyama → 아라시야마
   ---
-  duration_ms: 0.031216
+  duration_ms: 0.103854
   type: 'test'
   ...
 # Subtest: 일본어 Hakodate → 하코다테
 ok 207 - 일본어 Hakodate → 하코다테
   ---
-  duration_ms: 0.030541
+  duration_ms: 0.087259
   type: 'test'
   ...
 # Subtest: 일본어 Fukuoka → 후쿠오카
 ok 208 - 일본어 Fukuoka → 후쿠오카
   ---
-  duration_ms: 0.029783
+  duration_ms: 0.078927
   type: 'test'
   ...
 # Subtest: 일본어 Chatan → 자탄
 ok 209 - 일본어 Chatan → 자탄
   ---
-  duration_ms: 0.027319
+  duration_ms: 0.079368
   type: 'test'
   ...
 # Subtest: 일본어 Matcha → 맛차
 ok 210 - 일본어 Matcha → 맛차
   ---
-  duration_ms: 0.041198
+  duration_ms: 0.599378
   type: 'test'
   ...
 # Subtest: 일본어: 로마자가 아니면(영어 낱말) null
 ok 211 - 일본어: 로마자가 아니면(영어 낱말) null
   ---
-  duration_ms: 0.062897
+  duration_ms: 0.150233
   type: 'test'
   ...
 # Subtest: 가나에서 온 로마자(장음을 ou·oo로 씀)도 같은 결과
 ok 212 - 가나에서 온 로마자(장음을 ou·oo로 씀)도 같은 결과
   ---
-  duration_ms: 0.083741
+  duration_ms: 0.198123
   type: 'test'
   ...
 # Subtest: 중국어 bei jing → 베이징
 ok 213 - 중국어 bei jing → 베이징
   ---
-  duration_ms: 0.175994
+  duration_ms: 0.295087
   type: 'test'
   ...
 # Subtest: 중국어 shang hai → 상하이
 ok 214 - 중국어 shang hai → 상하이
   ---
-  duration_ms: 0.0775
+  duration_ms: 0.153627
   type: 'test'
   ...
 # Subtest: 중국어 qing dao → 칭다오
 ok 215 - 중국어 qing dao → 칭다오
   ---
-  duration_ms: 0.065069
+  duration_ms: 1.644184
   type: 'test'
   ...
 # Subtest: 중국어 guang zhou → 광저우
 ok 216 - 중국어 guang zhou → 광저우
   ---
-  duration_ms: 0.048232
+  duration_ms: 0.096803
   type: 'test'
   ...
 # Subtest: 중국어 chong qing → 충칭
 ok 217 - 중국어 chong qing → 충칭
   ---
-  duration_ms: 1.125425
+  duration_ms: 2.153297
   type: 'test'
   ...
 # Subtest: 중국어 hang zhou → 항저우
 ok 218 - 중국어 hang zhou → 항저우
   ---
-  duration_ms: 0.089942
+  duration_ms: 0.109953
   type: 'test'
   ...
 # Subtest: 중국어 su zhou → 쑤저우
 ok 219 - 중국어 su zhou → 쑤저우
   ---
-  duration_ms: 0.059135
+  duration_ms: 0.109512
   type: 'test'
   ...
 # Subtest: 중국어 shen zhen → 선전
 ok 220 - 중국어 shen zhen → 선전
   ---
-  duration_ms: 0.048862
+  duration_ms: 0.090184
   type: 'test'
   ...
 # Subtest: 중국어 xia men → 샤먼
 ok 221 - 중국어 xia men → 샤먼
   ---
-  duration_ms: 0.111043
+  duration_ms: 0.908114
   type: 'test'
   ...
 # Subtest: 중국어 cheng du → 청두
 ok 222 - 중국어 cheng du → 청두
   ---
-  duration_ms: 0.06465
+  duration_ms: 0.119066
   type: 'test'
   ...
 # Subtest: 중국어 tian jin → 톈진
 ok 223 - 중국어 tian jin → 톈진
   ---
-  duration_ms: 0.049072
+  duration_ms: 0.089182
   type: 'test'
   ...
 # Subtest: 중국어 gui lin → 구이린
 ok 224 - 중국어 gui lin → 구이린
   ---
-  duration_ms: 0.04062
+  duration_ms: 0.084695
   type: 'test'
   ...
 # Subtest: 중국어 ha er bin → 하얼빈
 ok 225 - 중국어 ha er bin → 하얼빈
   ---
-  duration_ms: 0.040496
+  duration_ms: 0.086778
   type: 'test'
   ...
 # Subtest: 중국어 li jiang → 리장
 ok 226 - 중국어 li jiang → 리장
   ---
-  duration_ms: 0.046547
+  duration_ms: 0.082342
   type: 'test'
   ...
 # Subtest: 중국어 gao xiong → 가오슝
 ok 227 - 중국어 gao xiong → 가오슝
   ---
-  duration_ms: 0.040083
+  duration_ms: 0.082292
   type: 'test'
   ...
 # Subtest: 중국어 tai zhong → 타이중
 ok 228 - 중국어 tai zhong → 타이중
   ---
-  duration_ms: 0.041592
+  duration_ms: 0.083033
   type: 'test'
   ...
 # Subtest: 중국어 hua lian → 화롄
 ok 229 - 중국어 hua lian → 화롄
   ---
-  duration_ms: 0.042576
+  duration_ms: 0.103574
   type: 'test'
   ...
 # Subtest: 중국어 jiu fen → 주펀
 ok 230 - 중국어 jiu fen → 주펀
   ---
-  duration_ms: 0.057915
+  duration_ms: 0.082552
   type: 'test'
   ...
 # Subtest: 중국어 dan shui → 단수이
 ok 231 - 중국어 dan shui → 단수이
   ---
-  duration_ms: 0.041022
+  duration_ms: 0.081941
   type: 'test'
   ...
 # Subtest: 중국어 shi lin → 스린
 ok 232 - 중국어 shi lin → 스린
   ---
-  duration_ms: 0.042008
+  duration_ms: 0.89197
   type: 'test'
   ...
 # Subtest: 중국어 xi men ding → 시먼딩
 ok 233 - 중국어 xi men ding → 시먼딩
   ---
-  duration_ms: 0.045436
+  duration_ms: 0.0944
   type: 'test'
   ...
 # Subtest: 중국어 long shan → 룽산
 ok 234 - 중국어 long shan → 룽산
   ---
-  duration_ms: 0.037533
+  duration_ms: 0.081871
   type: 'test'
   ...
 # Subtest: 중국어 yu yuan → 위위안
 ok 235 - 중국어 yu yuan → 위위안
   ---
-  duration_ms: 0.034953
+  duration_ms: 0.072337
   type: 'test'
   ...
 # Subtest: 중국어 wai tan → 와이탄
 ok 236 - 중국어 wai tan → 와이탄
   ---
-  duration_ms: 0.034981
+  duration_ms: 0.072878
   type: 'test'
   ...
 # Subtest: 중국어 zhan qiao → 잔차오
 ok 237 - 중국어 zhan qiao → 잔차오
   ---
-  duration_ms: 0.038447
+  duration_ms: 0.078406
   type: 'test'
   ...
 # Subtest: 중국어 ba da guan → 바다관
 ok 238 - 중국어 ba da guan → 바다관
   ---
-  duration_ms: 0.042593
+  duration_ms: 0.078106
   type: 'test'
   ...
 # Subtest: 중국어 lu xun → 루쉰
 ok 239 - 중국어 lu xun → 루쉰
   ---
-  duration_ms: 0.040034
+  duration_ms: 0.068492
   type: 'test'
   ...
 # Subtest: 중국어 mao ze dong → 마오쩌둥
 ok 240 - 중국어 mao ze dong → 마오쩌둥
   ---
-  duration_ms: 0.043059
+  duration_ms: 0.067681
   type: 'test'
   ...
 # Subtest: 중국어 zhang jia jie → 장자제
 ok 241 - 중국어 zhang jia jie → 장자제
   ---
-  duration_ms: 0.0425
+  duration_ms: 0.087409
   type: 'test'
   ...
 # Subtest: 중국어 lv dao → 뤼다오
 ok 242 - 중국어 lv dao → 뤼다오
   ---
-  duration_ms: 0.04036
+  duration_ms: 0.059087
   type: 'test'
   ...
 # Subtest: 중국어 xue → 쉐
 ok 243 - 중국어 xue → 쉐
   ---
-  duration_ms: 0.037504
+  duration_ms: 0.053459
   type: 'test'
   ...
 # Subtest: 중국어 yue → 웨
 ok 244 - 중국어 yue → 웨
   ---
-  duration_ms: 0.033875
+  duration_ms: 0.085817
   type: 'test'
   ...
 # Subtest: 중국어 wei → 웨이
 ok 245 - 중국어 wei → 웨이
   ---
-  duration_ms: 0.034761
+  duration_ms: 0.072978
   type: 'test'
   ...
 # Subtest: 중국어 wen → 원
 ok 246 - 중국어 wen → 원
   ---
-  duration_ms: 0.035498
+  duration_ms: 0.064836
   type: 'test'
   ...
 # Subtest: 중국어 you → 유
 ok 247 - 중국어 you → 유
   ---
-  duration_ms: 0.034112
+  duration_ms: 0.091836
   type: 'test'
   ...
 # Subtest: 중국어 er → 얼
 ok 248 - 중국어 er → 얼
   ---
-  duration_ms: 0.035623
+  duration_ms: 0.075382
   type: 'test'
   ...
 # Subtest: 중국어 zi → 쯔
 ok 249 - 중국어 zi → 쯔
   ---
-  duration_ms: 0.043389
+  duration_ms: 0.082171
   type: 'test'
   ...
 # Subtest: 중국어 ci → 츠
 ok 250 - 중국어 ci → 츠
   ---
-  duration_ms: 0.459859
+  duration_ms: 0.078516
   type: 'test'
   ...
 # Subtest: 중국어 si → 쓰
 ok 251 - 중국어 si → 쓰
   ---
-  duration_ms: 0.06512
+  duration_ms: 0.075061
   type: 'test'
   ...
 # Subtest: 중국어 ri → 르
 ok 252 - 중국어 ri → 르
   ---
-  duration_ms: 0.040962
+  duration_ms: 0.070774
   type: 'test'
   ...
 # Subtest: 중국어 chun → 춘
 ok 253 - 중국어 chun → 춘
   ---
-  duration_ms: 0.043318
+  duration_ms: 0.075983
   type: 'test'
   ...
 # Subtest: 중국어 shuo → 숴
 ok 254 - 중국어 shuo → 숴
   ---
-  duration_ms: 0.03851
+  duration_ms: 0.074911
   type: 'test'
   ...
 # Subtest: 중국어 nian → 녠
 ok 255 - 중국어 nian → 녠
   ---
-  duration_ms: 0.027053
+  duration_ms: 0.068471
   type: 'test'
   ...
 # Subtest: 중국어 die → 뎨
 ok 256 - 중국어 die → 뎨
   ---
-  duration_ms: 0.024672
+  duration_ms: 0.065026
   type: 'test'
   ...
 # Subtest: 중국어 xiong → 슝
 ok 257 - 중국어 xiong → 슝
   ---
-  duration_ms: 0.024314
+  duration_ms: 0.058056
   type: 'test'
   ...
 # Subtest: 중국어 jiong → 중
 ok 258 - 중국어 jiong → 중
   ---
-  duration_ms: 0.024882
+  duration_ms: 0.068471
   type: 'test'
   ...
 # Subtest: 중국어 이름: 고유한 부분은 소리대로, 흔한 꼬리말은 우리말로
 ok 259 - 중국어 이름: 고유한 부분은 소리대로, 흔한 꼬리말은 우리말로
   ---
-  duration_ms: 2.089739
+  duration_ms: 2.813213
   type: 'test'
   ...
 # Subtest: 일본 장소 이름: 영어 꼬리말은 우리말로, 나머지는 로마자 표기
 ok 260 - 일본 장소 이름: 영어 꼬리말은 우리말로, 나머지는 로마자 표기
   ---
-  duration_ms: 0.754644
+  duration_ms: 0.757472
   type: 'test'
   ...
 # Subtest: 일본 장소 이름: 영어 낱말이 남으면 만들지 않는다
 ok 261 - 일본 장소 이름: 영어 낱말이 남으면 만들지 않는다
   ---
-  duration_ms: 0.19647
+  duration_ms: 0.277721
   type: 'test'
   ...
 # Subtest: 영어 낱말을 로마자로 잘못 읽지 않는다 (훈령식 ti·tu·hu는 받지 않음)
 ok 262 - 영어 낱말을 로마자로 잘못 읽지 않는다 (훈령식 ti·tu·hu는 받지 않음)
   ---
-  duration_ms: 0.140672
+  duration_ms: 0.188018
   type: 'test'
   ...
 # Subtest: 이름에 이미 절·신사·정원 뜻이 있으면 꼬리말을 겹쳐 쓰지 않는다
 ok 263 - 이름에 이미 절·신사·정원 뜻이 있으면 꼬리말을 겹쳐 쓰지 않는다
   ---
-  duration_ms: 0.190674
+  duration_ms: 0.312713
   type: 'test'
   ...
 # Subtest: 중국어: 위키보이저 이름이 그 한자의 소리와 닮을 때만 짓는다
 ok 264 - 중국어: 위키보이저 이름이 그 한자의 소리와 닮을 때만 짓는다
   ---
-  duration_ms: 0.277237
+  duration_ms: 0.435715
   type: 'test'
   ...
 # Subtest: 중국어: 고유한 부분이 다섯 글자를 넘으면(기관 이름) 짓지 않는다
 ok 265 - 중국어: 고유한 부분이 다섯 글자를 넘으면(기관 이름) 짓지 않는다
   ---
-  duration_ms: 0.057749
+  duration_ms: 0.115261
   type: 'test'
   ...
 # Subtest: 베트남어 Hà Nội → 하노이
 ok 266 - 베트남어 Hà Nội → 하노이
   ---
-  duration_ms: 3.695715
+  duration_ms: 5.967993
   type: 'test'
   ...
 # Subtest: 베트남어 Hồ Chí Minh → 호찌민
 ok 267 - 베트남어 Hồ Chí Minh → 호찌민
   ---
-  duration_ms: 0.281677
+  duration_ms: 0.265223
   type: 'test'
   ...
 # Subtest: 베트남어 Đà Nẵng → 다낭
 ok 268 - 베트남어 Đà Nẵng → 다낭
   ---
-  duration_ms: 0.185592
+  duration_ms: 0.751352
   type: 'test'
   ...
 # Subtest: 베트남어 Huế → 후에
 ok 269 - 베트남어 Huế → 후에
   ---
-  duration_ms: 0.190349
+  duration_ms: 0.191484
   type: 'test'
   ...
 # Subtest: 베트남어 Nha Trang → 냐짱
 ok 270 - 베트남어 Nha Trang → 냐짱
   ---
-  duration_ms: 0.14471
+  duration_ms: 0.176181
   type: 'test'
   ...
 # Subtest: 베트남어 Hội An → 호이안
 ok 271 - 베트남어 Hội An → 호이안
   ---
-  duration_ms: 0.097997
+  duration_ms: 0.132486
   type: 'test'
   ...
 # Subtest: 베트남어 Phú Quốc → 푸꾸옥
 ok 272 - 베트남어 Phú Quốc → 푸꾸옥
   ---
-  duration_ms: 0.192992
+  duration_ms: 0.217212
   type: 'test'
   ...
 # Subtest: 베트남어 Đà Lạt → 달랏
 ok 273 - 베트남어 Đà Lạt → 달랏
   ---
-  duration_ms: 0.115445
+  duration_ms: 0.118556
   type: 'test'
   ...
 # Subtest: 베트남어 Quảng Ninh → 꽝닌
 ok 274 - 베트남어 Quảng Ninh → 꽝닌
   ---
-  duration_ms: 0.320641
+  duration_ms: 0.42565
   type: 'test'
   ...
 # Subtest: 베트남어 Thanh Hóa → 타인호아
 ok 275 - 베트남어 Thanh Hóa → 타인호아
   ---
-  duration_ms: 0.39294
+  duration_ms: 0.405089
   type: 'test'
   ...
 # Subtest: 베트남어 Bến Thành → 벤타인
 ok 276 - 베트남어 Bến Thành → 벤타인
   ---
-  duration_ms: 0.10321
+  duration_ms: 0.118145
   type: 'test'
   ...
 # Subtest: 베트남어 Hoàn Kiếm → 호안끼엠
 ok 277 - 베트남어 Hoàn Kiếm → 호안끼엠
   ---
-  duration_ms: 0.067746
+  duration_ms: 0.091195
   type: 'test'
   ...
 # Subtest: 베트남어 Mỹ Tho → 미토
 ok 278 - 베트남어 Mỹ Tho → 미토
   ---
-  duration_ms: 0.056649
+  duration_ms: 0.093588
   type: 'test'
   ...
 # Subtest: 베트남어 Cần Thơ → 껀터
 ok 279 - 베트남어 Cần Thơ → 껀터
   ---
-  duration_ms: 0.055124
+  duration_ms: 0.089993
   type: 'test'
   ...
 # Subtest: 베트남어 Vũng Tàu → 붕따우
 ok 280 - 베트남어 Vũng Tàu → 붕따우
   ---
-  duration_ms: 0.055944
+  duration_ms: 0.084716
   type: 'test'
   ...
 # Subtest: 베트남어 Hải Phòng → 하이퐁
 ok 281 - 베트남어 Hải Phòng → 하이퐁
   ---
-  duration_ms: 0.07887
+  duration_ms: 0.076723
   type: 'test'
   ...
 # Subtest: 베트남어 Ninh Bình → 닌빈
 ok 282 - 베트남어 Ninh Bình → 닌빈
   ---
-  duration_ms: 0.048559
+  duration_ms: 0.074009
   type: 'test'
   ...
 # Subtest: 베트남어 Trưng → 쯩
 ok 283 - 베트남어 Trưng → 쯩
   ---
-  duration_ms: 0.044281
+  duration_ms: 0.067119
   type: 'test'
   ...
 # Subtest: 베트남어 Quy Nhơn → 꾸이년
 ok 284 - 베트남어 Quy Nhơn → 꾸이년
   ---
-  duration_ms: 0.049519
+  duration_ms: 0.075302
   type: 'test'
   ...
 # Subtest: 스페인어 Madrid → 마드리드
 ok 285 - 스페인어 Madrid → 마드리드
   ---
-  duration_ms: 0.563816
+  duration_ms: 0.655911
   type: 'test'
   ...
 # Subtest: 스페인어 Barcelona → 바르셀로나
 ok 286 - 스페인어 Barcelona → 바르셀로나
   ---
-  duration_ms: 0.291975
+  duration_ms: 0.362226
   type: 'test'
   ...
 # Subtest: 스페인어 Sevilla → 세비야
 ok 287 - 스페인어 Sevilla → 세비야
   ---
-  duration_ms: 0.112023
+  duration_ms: 0.145035
   type: 'test'
   ...
 # Subtest: 스페인어 Granada → 그라나다
 ok 288 - 스페인어 Granada → 그라나다
   ---
-  duration_ms: 0.068538
+  duration_ms: 0.102872
   type: 'test'
   ...
 # Subtest: 스페인어 Toledo → 톨레도
 ok 289 - 스페인어 Toledo → 톨레도
   ---
-  duration_ms: 0.066013
+  duration_ms: 0.120658
   type: 'test'
   ...
 # Subtest: 스페인어 Córdoba → 코르도바
 ok 290 - 스페인어 Córdoba → 코르도바
   ---
-  duration_ms: 0.147488
+  duration_ms: 0.192425
   type: 'test'
   ...
 # Subtest: 스페인어 Málaga → 말라가
 ok 291 - 스페인어 Málaga → 말라가
   ---
-  duration_ms: 0.066185
+  duration_ms: 0.100969
   type: 'test'
   ...
 # Subtest: 스페인어 Valencia → 발렌시아
 ok 292 - 스페인어 Valencia → 발렌시아
   ---
-  duration_ms: 0.060603
+  duration_ms: 0.091666
   type: 'test'
   ...
 # Subtest: 스페인어 Segovia → 세고비아
 ok 293 - 스페인어 Segovia → 세고비아
   ---
-  duration_ms: 0.048973
+  duration_ms: 0.079047
   type: 'test'
   ...
 # Subtest: 스페인어 Salamanca → 살라망카
 ok 294 - 스페인어 Salamanca → 살라망카
   ---
-  duration_ms: 0.066262
+  duration_ms: 0.095391
   type: 'test'
   ...
 # Subtest: 스페인어 Bilbao → 빌바오
 ok 295 - 스페인어 Bilbao → 빌바오
   ---
-  duration_ms: 0.050933
+  duration_ms: 0.077565
   type: 'test'
   ...
 # Subtest: 스페인어 Zaragoza → 사라고사
 ok 296 - 스페인어 Zaragoza → 사라고사
   ---
-  duration_ms: 0.0752
+  duration_ms: 0.098776
   type: 'test'
   ...
 # Subtest: 스페인어 Ibiza → 이비사
 ok 297 - 스페인어 Ibiza → 이비사
   ---
-  duration_ms: 0.04756
+  duration_ms: 0.084715
   type: 'test'
   ...
 # Subtest: 스페인어 Mallorca → 마요르카
 ok 298 - 스페인어 Mallorca → 마요르카
   ---
-  duration_ms: 0.05031
+  duration_ms: 0.075121
   type: 'test'
   ...
 # Subtest: 스페인어 Alhambra → 알람브라
 ok 299 - 스페인어 Alhambra → 알람브라
   ---
-  duration_ms: 0.05062
+  duration_ms: 0.082352
   type: 'test'
   ...
 # Subtest: 스페인어 Guadalajara → 과달라하라
 ok 300 - 스페인어 Guadalajara → 과달라하라
   ---
-  duration_ms: 0.30167
+  duration_ms: 0.160888
   type: 'test'
   ...
 # Subtest: 스페인어 Oaxaca → 오악사카
 ok 301 - 스페인어 Oaxaca → 오악사카
   ---
-  duration_ms: 0.123628
+  duration_ms: 0.093348
   type: 'test'
   ...
 # Subtest: 스페인어 México → 멕시코
 ok 302 - 스페인어 México → 멕시코
   ---
-  duration_ms: 0.057722
+  duration_ms: 0.091856
   type: 'test'
   ...
 # Subtest: 스페인어 Buenos Aires → 부에노스 아이레스
 ok 303 - 스페인어 Buenos Aires → 부에노스 아이레스
   ---
-  duration_ms: 0.055761
+  duration_ms: 0.079938
   type: 'test'
   ...
 # Subtest: 스페인어 Mendoza → 멘도사
 ok 304 - 스페인어 Mendoza → 멘도사
   ---
-  duration_ms: 0.046296
+  duration_ms: 0.071616
   type: 'test'
   ...
 # Subtest: 스페인어 Santiago → 산티아고
 ok 305 - 스페인어 Santiago → 산티아고
   ---
-  duration_ms: 0.046395
+  duration_ms: 0.085496
   type: 'test'
   ...
 # Subtest: 스페인어 Valparaíso → 발파라이소
 ok 306 - 스페인어 Valparaíso → 발파라이소
   ---
-  duration_ms: 0.04933
+  duration_ms: 0.080899
   type: 'test'
   ...
 # Subtest: 스페인어 Cusco → 쿠스코
 ok 307 - 스페인어 Cusco → 쿠스코
   ---
-  duration_ms: 0.041266
+  duration_ms: 0.063324
   type: 'test'
   ...
 # Subtest: 스페인어 Machu Picchu → 마추 픽추
 ok 308 - 스페인어 Machu Picchu → 마추 픽추
   ---
-  duration_ms: 0.046367
+  duration_ms: 0.081931
   type: 'test'
   ...
 # Subtest: 스페인어 Sagrada Familia → 사그라다 파밀리아
 ok 309 - 스페인어 Sagrada Familia → 사그라다 파밀리아
   ---
-  duration_ms: 0.056567
+  duration_ms: 0.090023
   type: 'test'
   ...
 # Subtest: 스페인어 Güell → 구엘
 ok 310 - 스페인어 Güell → 구엘
   ---
-  duration_ms: 0.046229
+  duration_ms: 0.075422
   type: 'test'
   ...
 # Subtest: 스페인어 Prado → 프라도
 ok 311 - 스페인어 Prado → 프라도
   ---
-  duration_ms: 0.044289
+  duration_ms: 0.066488
   type: 'test'
   ...
 # Subtest: 스페인어 Retiro → 레티로
 ok 312 - 스페인어 Retiro → 레티로
   ---
-  duration_ms: 0.159789
+  duration_ms: 0.064795
   type: 'test'
   ...
 # Subtest: 스페인어 Mayor → 마요르
 ok 313 - 스페인어 Mayor → 마요르
   ---
-  duration_ms: 0.056381
+  duration_ms: 0.070033
   type: 'test'
   ...
 # Subtest: 스페인어 Cádiz → 카디스
 ok 314 - 스페인어 Cádiz → 카디스
   ---
-  duration_ms: 0.044474
+  duration_ms: 0.063784
   type: 'test'
   ...
 # Subtest: 스페인어 Alcázar → 알카사르
 ok 315 - 스페인어 Alcázar → 알카사르
   ---
-  duration_ms: 0.051197
+  duration_ms: 0.062652
   type: 'test'
   ...
 # Subtest: 스페인어 Gaudí → 가우디
 ok 316 - 스페인어 Gaudí → 가우디
   ---
-  duration_ms: 0.123978
+  duration_ms: 0.103043
   type: 'test'
   ...
 # Subtest: 스페인어 España → 에스파냐
 ok 317 - 스페인어 España → 에스파냐
   ---
-  duration_ms: 0.06857
+  duration_ms: 0.080549
   type: 'test'
   ...
 # Subtest: 스페인어 Puebla → 푸에블라
 ok 318 - 스페인어 Puebla → 푸에블라
   ---
-  duration_ms: 0.055457
+  duration_ms: 1.623993
   type: 'test'
   ...
 # Subtest: 이탈리아어 Firenze → 피렌체
 ok 319 - 이탈리아어 Firenze → 피렌체
   ---
-  duration_ms: 0.416125
+  duration_ms: 0.431018
   type: 'test'
   ...
 # Subtest: 이탈리아어 Venezia → 베네치아
 ok 320 - 이탈리아어 Venezia → 베네치아
   ---
-  duration_ms: 0.183921
+  duration_ms: 0.244942
   type: 'test'
   ...
 # Subtest: 이탈리아어 Milano → 밀라노
 ok 321 - 이탈리아어 Milano → 밀라노
   ---
-  duration_ms: 0.056451
+  duration_ms: 0.093799
   type: 'test'
   ...
 # Subtest: 이탈리아어 Roma → 로마
 ok 322 - 이탈리아어 Roma → 로마
   ---
-  duration_ms: 0.043076
+  duration_ms: 0.076002
   type: 'test'
   ...
 # Subtest: 이탈리아어 Napoli → 나폴리
 ok 323 - 이탈리아어 Napoli → 나폴리
   ---
-  duration_ms: 0.040227
+  duration_ms: 0.073229
   type: 'test'
   ...
 # Subtest: 이탈리아어 Colosseo → 콜로세오
 ok 324 - 이탈리아어 Colosseo → 콜로세오
   ---
-  duration_ms: 0.075962
+  duration_ms: 0.101581
   type: 'test'
   ...
 # Subtest: 이탈리아어 Pisa → 피사
 ok 325 - 이탈리아어 Pisa → 피사
   ---
-  duration_ms: 0.040452
+  duration_ms: 0.106428
   type: 'test'
   ...
 # Subtest: 이탈리아어 Siena → 시에나
 ok 326 - 이탈리아어 Siena → 시에나
   ---
-  duration_ms: 0.040159
+  duration_ms: 0.073348
   type: 'test'
   ...
 # Subtest: 이탈리아어 Verona → 베로나
 ok 327 - 이탈리아어 Verona → 베로나
   ---
-  duration_ms: 0.041292
+  duration_ms: 0.071315
   type: 'test'
   ...
 # Subtest: 이탈리아어 Bologna → 볼로냐
 ok 328 - 이탈리아어 Bologna → 볼로냐
   ---
-  duration_ms: 0.046109
+  duration_ms: 0.09457
   type: 'test'
   ...
 # Subtest: 이탈리아어 Cinque Terre → 친퀘 테레
 ok 329 - 이탈리아어 Cinque Terre → 친퀘 테레
   ---
-  duration_ms: 0.051625
+  duration_ms: 0.087289
   type: 'test'
   ...
 # Subtest: 이탈리아어 Amalfi → 아말피
 ok 330 - 이탈리아어 Amalfi → 아말피
   ---
-  duration_ms: 0.039633
+  duration_ms: 0.070645
   type: 'test'
   ...
 # Subtest: 이탈리아어 Sorrento → 소렌토
 ok 331 - 이탈리아어 Sorrento → 소렌토
   ---
-  duration_ms: 0.045557
+  duration_ms: 0.067379
   type: 'test'
   ...
 # Subtest: 이탈리아어 Pompei → 폼페이
 ok 332 - 이탈리아어 Pompei → 폼페이
   ---
-  duration_ms: 0.067248
+  duration_ms: 0.065577
   type: 'test'
   ...
 # Subtest: 이탈리아어 Capri → 카프리
 ok 333 - 이탈리아어 Capri → 카프리
   ---
-  duration_ms: 0.044687
+  duration_ms: 0.064445
   type: 'test'
   ...
 # Subtest: 이탈리아어 Torino → 토리노
 ok 334 - 이탈리아어 Torino → 토리노
   ---
-  duration_ms: 0.042416
+  duration_ms: 0.064175
   type: 'test'
   ...
 # Subtest: 이탈리아어 Genova → 제노바
 ok 335 - 이탈리아어 Genova → 제노바
   ---
-  duration_ms: 0.044128
+  duration_ms: 0.093569
   type: 'test'
   ...
 # Subtest: 이탈리아어 Vecchio → 베키오
 ok 336 - 이탈리아어 Vecchio → 베키오
   ---
-  duration_ms: 0.041521
+  duration_ms: 0.077985
   type: 'test'
   ...
 # Subtest: 이탈리아어 Uffizi → 우피치
 ok 337 - 이탈리아어 Uffizi → 우피치
   ---
-  duration_ms: 0.041351
+  duration_ms: 0.063614
   type: 'test'
   ...
 # Subtest: 이탈리아어 Trevi → 트레비
 ok 338 - 이탈리아어 Trevi → 트레비
   ---
-  duration_ms: 0.041322
+  duration_ms: 0.062803
   type: 'test'
   ...
 # Subtest: 이탈리아어 Duomo → 두오모
 ok 339 - 이탈리아어 Duomo → 두오모
   ---
-  duration_ms: 0.042199
+  duration_ms: 0.062352
   type: 'test'
   ...
 # Subtest: 이탈리아어 Navona → 나보나
 ok 340 - 이탈리아어 Navona → 나보나
   ---
-  duration_ms: 0.068144
+  duration_ms: 0.092577
   type: 'test'
   ...
 # Subtest: 이탈리아어 Borghese → 보르게세
 ok 341 - 이탈리아어 Borghese → 보르게세
   ---
-  duration_ms: 0.044541
+  duration_ms: 0.073178
   type: 'test'
   ...
 # Subtest: 이탈리아어 Vaticano → 바티카노
 ok 342 - 이탈리아어 Vaticano → 바티카노
   ---
-  duration_ms: 0.044471
+  duration_ms: 0.066929
   type: 'test'
   ...
 # Subtest: 이탈리아어 Sforzesco → 스포르체스코
 ok 343 - 이탈리아어 Sforzesco → 스포르체스코
   ---
-  duration_ms: 0.052433
+  duration_ms: 0.069282
   type: 'test'
   ...
 # Subtest: 이탈리아어 Puglia → 풀리아
 ok 344 - 이탈리아어 Puglia → 풀리아
   ---
-  duration_ms: 0.049848
+  duration_ms: 0.071556
   type: 'test'
   ...
 # Subtest: 이탈리아어 Giorgio → 조르조
 ok 345 - 이탈리아어 Giorgio → 조르조
   ---
-  duration_ms: 0.048482
+  duration_ms: 0.069323
   type: 'test'
   ...
 # Subtest: 말레이·인도네시아어 Bali → 발리
 ok 346 - 말레이·인도네시아어 Bali → 발리
   ---
-  duration_ms: 0.325683
+  duration_ms: 0.347074
   type: 'test'
   ...
 # Subtest: 말레이·인도네시아어 Kuta → 쿠타
 ok 347 - 말레이·인도네시아어 Kuta → 쿠타
   ---
-  duration_ms: 0.161905
+  duration_ms: 0.178323
   type: 'test'
   ...
 # Subtest: 말레이·인도네시아어 Ubud → 우붓
 ok 348 - 말레이·인도네시아어 Ubud → 우붓
   ---
-  duration_ms: 0.115823
+  duration_ms: 0.105907
   type: 'test'
   ...
 # Subtest: 말레이·인도네시아어 Jakarta → 자카르타
 ok 349 - 말레이·인도네시아어 Jakarta → 자카르타
   ---
-  duration_ms: 0.081118
+  duration_ms: 0.107709
   type: 'test'
   ...
 # Subtest: 말레이·인도네시아어 Bandung → 반둥
 ok 350 - 말레이·인도네시아어 Bandung → 반둥
   ---
-  duration_ms: 0.052279
+  duration_ms: 0.093188
   type: 'test'
   ...
 # Subtest: 말레이·인도네시아어 Denpasar → 덴파사르
 ok 351 - 말레이·인도네시아어 Denpasar → 덴파사르
   ---
-  duration_ms: 0.058874
+  duration_ms: 0.087149
   type: 'test'
   ...
 # Subtest: 말레이·인도네시아어 Uluwatu → 울루와투
 ok 352 - 말레이·인도네시아어 Uluwatu → 울루와투
   ---
-  duration_ms: 0.047852
+  duration_ms: 0.087619
   type: 'test'
   ...
 # Subtest: 말레이·인도네시아어 Tanah Lot → 타나 롯
 ok 353 - 말레이·인도네시아어 Tanah Lot → 타나 롯
   ---
-  duration_ms: 0.058225
+  duration_ms: 0.090244
   type: 'test'
   ...
 # Subtest: 말레이·인도네시아어 Kuala Lumpur → 쿠알라 룸푸르
 ok 354 - 말레이·인도네시아어 Kuala Lumpur → 쿠알라 룸푸르
   ---
-  duration_ms: 0.05375
+  duration_ms: 0.083042
   type: 'test'
   ...
 # Subtest: 말레이·인도네시아어 Penang → 페낭
 ok 355 - 말레이·인도네시아어 Penang → 페낭
   ---
-  duration_ms: 0.047563
+  duration_ms: 0.079067
   type: 'test'
   ...
 # Subtest: 말레이·인도네시아어 Langkawi → 랑카위
 ok 356 - 말레이·인도네시아어 Langkawi → 랑카위
   ---
-  duration_ms: 0.099661
+  duration_ms: 0.099948
   type: 'test'
   ...
 # Subtest: 말레이·인도네시아어 Putrajaya → 푸트라자야
 ok 357 - 말레이·인도네시아어 Putrajaya → 푸트라자야
   ---
-  duration_ms: 0.052544
+  duration_ms: 0.083804
   type: 'test'
   ...
 # Subtest: 말레이·인도네시아어 Seminyak → 세미냑
 ok 358 - 말레이·인도네시아어 Seminyak → 세미냑
   ---
-  duration_ms: 0.046509
+  duration_ms: 0.072617
   type: 'test'
   ...
 # Subtest: 말레이·인도네시아어 Borobudur → 보로부두르
 ok 359 - 말레이·인도네시아어 Borobudur → 보로부두르
   ---
-  duration_ms: 0.049202
+  duration_ms: 0.069753
   type: 'test'
   ...
 # Subtest: 말레이·인도네시아어 Lombok → 롬복
 ok 360 - 말레이·인도네시아어 Lombok → 롬복
   ---
-  duration_ms: 0.046232
+  duration_ms: 0.064746
   type: 'test'
   ...
 # Subtest: 말레이·인도네시아어 Komodo → 코모도
 ok 361 - 말레이·인도네시아어 Komodo → 코모도
   ---
-  duration_ms: 0.042409
+  duration_ms: 0.061271
   type: 'test'
   ...
 # Subtest: 현지 이름 → 한글: 꼬리말(앞에 오는 것)은 우리말로 뒤에
 ok 362 - 현지 이름 → 한글: 꼬리말(앞에 오는 것)은 우리말로 뒤에
   ---
-  duration_ms: 1.950608
+  duration_ms: 2.179336
   type: 'test'
   ...
 # Subtest: 현지 이름 → 한글: 확신 없으면 짓지 않는다
 ok 363 - 현지 이름 → 한글: 확신 없으면 짓지 않는다
   ---
-  duration_ms: 0.504557
+  duration_ms: 0.59428
   type: 'test'
   ...
 # Subtest: 현지 이름 → 한글: 훑어보다 나온 엉터리 막기 (12-05)
 ok 364 - 현지 이름 → 한글: 훑어보다 나온 엉터리 막기 (12-05)
   ---
-  duration_ms: 1.058968
+  duration_ms: 1.265483
   type: 'test'
   ...
 # Subtest: 현지 이름 → 한글: 두 번째 훑기 (12-05)
 ok 365 - 현지 이름 → 한글: 두 번째 훑기 (12-05)
   ---
-  duration_ms: 0.749299
+  duration_ms: 0.983426
   type: 'test'
   ...
 # Subtest: 지금 여기 종류 짐작: 담기 화면과 같은 종류·꼬리표로 (이름이 먼저, 그다음 근처 목록 종류, 둘 다 없으면 맛집)
 ok 366 - 지금 여기 종류 짐작: 담기 화면과 같은 종류·꼬리표로 (이름이 먼저, 그다음 근처 목록 종류, 둘 다 없으면 맛집)
   ---
-  duration_ms: 1.642491
+  duration_ms: 1.853253
   type: 'test'
   ...
 # Subtest: 카카오 분류 이름도 함께 보면 이름에 티가 안 나는 가게도 맞힌다
 ok 367 - 카카오 분류 이름도 함께 보면 이름에 티가 안 나는 가게도 맞힌다
   ---
-  duration_ms: 0.200174
+  duration_ms: 0.265743
   type: 'test'
   ...
 # Subtest: 짐작한 종류·꼬리표는 늘 담기 화면에 있는 것
 ok 368 - 짐작한 종류·꼬리표는 늘 담기 화면에 있는 것
   ---
-  duration_ms: 0.221874
+  duration_ms: 0.305562
   type: 'test'
   ...
 # Subtest: 카카오에서 고른 곳: 카카오 주소·좌표는 남기지 않고, 내 폰 위치와 카카오 장소 번호만
 ok 369 - 카카오에서 고른 곳: 카카오 주소·좌표는 남기지 않고, 내 폰 위치와 카카오 장소 번호만
   ---
-  duration_ms: 1.520058
+  duration_ms: 1.241508
   type: 'test'
   ...
 # Subtest: 카카오에서 고른 곳: 상가정보와 맞으면 이름·주소·자리는 상가정보 값으로
 ok 370 - 카카오에서 고른 곳: 상가정보와 맞으면 이름·주소·자리는 상가정보 값으로
   ---
-  duration_ms: 0.267764
+  duration_ms: 0.200757
   type: 'test'
   ...
 # Subtest: 카카오에서 고른 곳: 상가정보와 안 맞고 카카오 이름을 못 쓰게 하면 이름 칸은 비운다 (사용자가 직접 적기)
 ok 371 - 카카오에서 고른 곳: 상가정보와 안 맞고 카카오 이름을 못 쓰게 하면 이름 칸은 비운다 (사용자가 직접 적기)
   ---
-  duration_ms: 0.116056
+  duration_ms: 0.09508
   type: 'test'
   ...
 # Subtest: 관광공사 목록(공공데이터)은 그대로 남겨도 된다
 ok 372 - 관광공사 목록(공공데이터)은 그대로 남겨도 된다
   ---
-  duration_ms: 0.243887
+  duration_ms: 0.221798
   type: 'test'
   ...
 # Subtest: 해외 오픈스트리트맵 목록(ODbL)은 이름·주소·자리를 남겨도 된다 (출처 표시)
 ok 373 - 해외 오픈스트리트맵 목록(ODbL)은 이름·주소·자리를 남겨도 된다 (출처 표시)
   ---
-  duration_ms: 0.331155
+  duration_ms: 0.252013
   type: 'test'
   ...
 # Subtest: 뒷단에 카카오 이름·좌표로 상가정보를 찾는 길(/match)이 없다
 ok 374 - 뒷단에 카카오 이름·좌표로 상가정보를 찾는 길(/match)이 없다
   ---
-  duration_ms: 0.854972
+  duration_ms: 0.957477
   type: 'test'
   ...
 # Subtest: 상가정보는 내 폰 위치만으로 받는다 (/stores?lat&lng, 이름 없음)
 ok 375 - 상가정보는 내 폰 위치만으로 받는다 (/stores?lat&lng, 이름 없음)
   ---
-  duration_ms: 0.243985
+  duration_ms: 0.271512
   type: 'test'
   ...
 # Subtest: 지금 여기: 상가정보를 카카오 목록보다 먼저 부른다
 ok 376 - 지금 여기: 상가정보를 카카오 목록보다 먼저 부른다
   ---
-  duration_ms: 0.155369
+  duration_ms: 0.162039
   type: 'test'
   ...
 # Subtest: 출처 표기는 '카카오맵 오픈 API'
 ok 377 - 출처 표기는 '카카오맵 오픈 API'
   ---
-  duration_ms: 0.228287
+  duration_ms: 0.254026
   type: 'test'
   ...
 # Subtest: 카카오에서 고른 곳은 폰 안에서 비교만: 맞으면 상가정보 값, 카카오 번호만 남김
 ok 378 - 카카오에서 고른 곳은 폰 안에서 비교만: 맞으면 상가정보 값, 카카오 번호만 남김
   ---
-  duration_ms: 1.303536
+  duration_ms: 1.346383
   type: 'test'
   ...
 # Subtest: 못 맞추면 이름은 비우고 자리는 내 폰 위치 (카카오 이름·좌표는 남기지 않음)
 ok 379 - 못 맞추면 이름은 비우고 자리는 내 폰 위치 (카카오 이름·좌표는 남기지 않음)
   ---
-  duration_ms: 0.303605
+  duration_ms: 0.29749
   type: 'test'
   ...
 # Subtest: 횟수는 열 번까지 우리말로
 ok 380 - 횟수는 열 번까지 우리말로
   ---
-  duration_ms: 1.820025
+  duration_ms: 1.823594
   type: 'test'
   ...
 # Subtest: '로/으로'는 영어 메일 주소도 읽는 소리대로
 ok 381 - '로/으로'는 영어 메일 주소도 읽는 소리대로
   ---
-  duration_ms: 0.467573
+  duration_ms: 0.527741
   type: 'test'
   ...
 # Subtest: 계절만 아는 날짜는 "2022년 여름"
 ok 382 - 계절만 아는 날짜는 "2022년 여름"
   ---
-  duration_ms: 0.188323
+  duration_ms: 0.209781
   type: 'test'
   ...
 # Subtest: '이/가' 같은 조사도 받침대로, 영어 이름은 읽는 소리대로 (Planner '○○이(가)' 대신)
 ok 383 - '이/가' 같은 조사도 받침대로, 영어 이름은 읽는 소리대로 (Planner '○○이(가)' 대신)
   ---
-  duration_ms: 0.553527
+  duration_ms: 0.663492
   type: 'test'
   ...
 # Subtest: '로/으로'만 떼어 쓰기 (이름을 굵게 쓰고 조사만 이어 붙일 때)
 ok 384 - '로/으로'만 떼어 쓰기 (이름을 굵게 쓰고 조사만 이어 붙일 때)
   ---
-  duration_ms: 0.189332
+  duration_ms: 0.204212
   type: 'test'
   ...
 # Subtest: 이에요/예요
 ok 385 - 이에요/예요
   ---
-  duration_ms: 0.353007
+  duration_ms: 0.366403
   type: 'test'
   ...
 # Subtest: 폰 뒤로 가기(POP)에서만, 쓰던 게 있을 때만 묻는다
 ok 386 - 폰 뒤로 가기(POP)에서만, 쓰던 게 있을 때만 묻는다
   ---
-  duration_ms: 0.733416
+  duration_ms: 0.789148
   type: 'test'
   ...
 # Subtest: 앱이 스스로 뒤로 갈 때(저장 뒤·뒤로 단추)는 잠깐 묻지 않는다
 ok 387 - 앱이 스스로 뒤로 갈 때(저장 뒤·뒤로 단추)는 잠깐 묻지 않는다
   ---
-  duration_ms: 0.133049
+  duration_ms: 0.172545
   type: 'test'
   ...
 # Subtest: 셋 다 아직 없고 오류도 없으면 불러오는 중
 ok 388 - 셋 다 아직 없고 오류도 없으면 불러오는 중
   ---
-  duration_ms: 7.041387
+  duration_ms: 0.789148
   type: 'test'
   ...
 # Subtest: 구독이 실패해 기록이 하나도 안 왔으면 실패 (화면은 영원히 불러오는 중 대신 다시 시도)
 ok 389 - 구독이 실패해 기록이 하나도 안 왔으면 실패 (화면은 영원히 불러오는 중 대신 다시 시도)
   ---
-  duration_ms: 0.170915
+  duration_ms: 0.167207
   type: 'test'
   ...
 # Subtest: 기록이 이미 와 있는데 나중에 오류가 나면 화면은 그대로 두고 띠만 (ready)
 ok 390 - 기록이 이미 와 있는데 나중에 오류가 나면 화면은 그대로 두고 띠만 (ready)
   ---
-  duration_ms: 1.752314
+  duration_ms: 0.127238
   type: 'test'
   ...
 # Subtest: 초대 목록이 있고 내 메일이 들어 있으면 들어간다, 없으면 막는다
 ok 391 - 초대 목록이 있고 내 메일이 들어 있으면 들어간다, 없으면 막는다
   ---
-  duration_ms: 0.238785
+  duration_ms: 0.247847
   type: 'test'
   ...
 # Subtest: 문서가 없다고 서버가 말하면 막지만, 캐시에서 온 "없음"(오프라인 첫 실행)은 연결을 기다린다
 ok 392 - 문서가 없다고 서버가 말하면 막지만, 캐시에서 온 "없음"(오프라인 첫 실행)은 연결을 기다린다
   ---
-  duration_ms: 0.217701
+  duration_ms: 0.272683
   type: 'test'
   ...
 # Subtest: 주인 계정은 목록이 아직 없어도 들어간다 (처음 설정을 만들어야 하니)
 ok 393 - 주인 계정은 목록이 아직 없어도 들어간다 (처음 설정을 만들어야 하니)
   ---
-  duration_ms: 0.119558
+  duration_ms: 6.19581
   type: 'test'
   ...
 # Subtest: media.json엔 흐린 미리보기가 없다 (목록·크기·출처만, 첫 묶음을 가볍게)
 ok 394 - media.json엔 흐린 미리보기가 없다 (목록·크기·출처만, 첫 묶음을 가볍게)
   ---
-  duration_ms: 0.95912
+  duration_ms: 1.184303
   type: 'test'
   ...
 # Subtest: media-blur.json의 키가 media.json과 정확히 맞는다 (빠진 것도 남은 것도 없음)
 ok 395 - media-blur.json의 키가 media.json과 정확히 맞는다 (빠진 것도 남은 것도 없음)
   ---
-  duration_ms: 1.352969
+  duration_ms: 1.646437
   type: 'test'
   ...
 # Subtest: lqip은 미리보기를 받기 전엔 빈 글자, 받은 뒤엔 같은 객체에서 바로 읽힌다
 ok 396 - lqip은 미리보기를 받기 전엔 빈 글자, 받은 뒤엔 같은 객체에서 바로 읽힌다
   ---
-  duration_ms: 4.588541
+  duration_ms: 2.258152
   type: 'test'
   ...
 # Subtest: 혼자면 내 이름만, 둘이면 A & B (누가 들어와도 같은 가나다 순서)
 ok 397 - 혼자면 내 이름만, 둘이면 A & B (누가 들어와도 같은 가나다 순서)
   ---
-  duration_ms: 17.56981
+  duration_ms: 9.687999
   type: 'test'
   ...
 # Subtest: 셋 이상이면 두 사람 이름과 나머지 수
 ok 398 - 셋 이상이면 두 사람 이름과 나머지 수
   ---
-  duration_ms: 1.330275
+  duration_ms: 0.190772
   type: 'test'
   ...
 # Subtest: 모두 원해요는 멤버가 둘 이상이고 모두 골랐을 때만
 ok 399 - 모두 원해요는 멤버가 둘 이상이고 모두 골랐을 때만
   ---
-  duration_ms: 0.231302
+  duration_ms: 0.255418
   type: 'test'
   ...
 # Subtest: 같은 이름이 두 번 들어오면 한 번만
 ok 400 - 같은 이름이 두 번 들어오면 한 번만
   ---
-  duration_ms: 0.107768
+  duration_ms: 0.140528
   type: 'test'
   ...
 # Subtest: 옛 목록의 사람을 구성원 문서로: 역할은 옛 관리자 목록을 따른다
 ok 401 - 옛 목록의 사람을 구성원 문서로: 역할은 옛 관리자 목록을 따른다
   ---
-  duration_ms: 2.387567
+  duration_ms: 2.257316
   type: 'test'
   ...
 # Subtest: 관계가 없으면 칸을 만들지 않고, 이름은 20자까지·비면 "나"
 ok 402 - 관계가 없으면 칸을 만들지 않고, 이름은 20자까지·비면 "나"
   ---
-  duration_ms: 0.166862
+  duration_ms: 0.173907
   type: 'test'
   ...
 # Subtest: 바뀐 게 없으면 다시 쓰지 않게: 같은 내용은 같은 표시, 이름·역할이 바뀌면 다른 표시
 ok 403 - 바뀐 게 없으면 다시 쓰지 않게: 같은 내용은 같은 표시, 이름·역할이 바뀌면 다른 표시
   ---
-  duration_ms: 0.173839
+  duration_ms: 0.20952
   type: 'test'
   ...
 # Subtest: 별명 문서의 처음 값: 별명은 10자까지, 메일은 넣지 않는다
 ok 404 - 별명 문서의 처음 값: 별명은 10자까지, 메일은 넣지 않는다
   ---
-  duration_ms: 0.137979
+  duration_ms: 0.181719
   type: 'test'
   ...
 # Subtest: 같은 날 기록이 있으면 "n년 전 오늘"
 ok 405 - 같은 날 기록이 있으면 "n년 전 오늘"
   ---
-  duration_ms: 0.834711
+  duration_ms: 1.311301
   type: 'test'
   ...
 # Subtest: 장소가 빈 옛 기록은 추억으로 고르지 않는다 (홈 카드가 첫 장소 이름을 쓰므로)
 ok 406 - 장소가 빈 옛 기록은 추억으로 고르지 않는다 (홈 카드가 첫 장소 이름을 쓰므로)
   ---
-  duration_ms: 0.224567
+  duration_ms: 0.288617
   type: 'test'
   ...
 # Subtest: 장소가 빈 기록은 건너뛰고 장소가 있는 기록을 고른다 (어느 단계에서든)
 ok 407 - 장소가 빈 기록은 건너뛰고 장소가 있는 기록을 고른다 (어느 단계에서든)
   ---
-  duration_ms: 0.459292
+  duration_ms: 0.52025
   type: 'test'
   ...
 # Subtest: 추억 카드의 한 줄 평: 그 여행 것 중 가장 짧은 것, 없으면 null
 ok 408 - 추억 카드의 한 줄 평: 그 여행 것 중 가장 짧은 것, 없으면 null
   ---
-  duration_ms: 1.120888
+  duration_ms: 1.295857
   type: 'test'
   ...
 # Subtest: 공개 지도엔 '별로'를 싣지 않는다 (순서는 그대로)
 ok 409 - 공개 지도엔 '별로'를 싣지 않는다 (순서는 그대로)
   ---
-  duration_ms: 1.43152
+  duration_ms: 1.417689
   type: 'test'
   ...
 # Subtest: 겹치는 핀은 한 묶음 (가까운 것끼리, 묶음 자리는 가운데)
 ok 410 - 겹치는 핀은 한 묶음 (가까운 것끼리, 묶음 자리는 가운데)
   ---
-  duration_ms: 0.415643
+  duration_ms: 0.377729
   type: 'test'
   ...
 # Subtest: 스토리 카드: 좌표를 상자 안에 비율 그대로 (하나뿐이면 가운데)
 ok 411 - 스토리 카드: 좌표를 상자 안에 비율 그대로 (하나뿐이면 가운데)
   ---
-  duration_ms: 0.325112
+  duration_ms: 0.305572
   type: 'test'
   ...
 # Subtest: 받은 지도 한꺼번에 담기: 그 지역 가고 싶은 곳에 이어 담고, 이미 있는 이름은 건너뛴다
 ok 412 - 받은 지도 한꺼번에 담기: 그 지역 가고 싶은 곳에 이어 담고, 이미 있는 이름은 건너뛴다
   ---
-  duration_ms: 0.650226
+  duration_ms: 0.643572
   type: 'test'
   ...
 # Subtest: 한 칸에 50개까지만 (넘치면 over)
 ok 413 - 한 칸에 50개까지만 (넘치면 over)
   ---
-  duration_ms: 0.253863
+  duration_ms: 0.292713
   type: 'test'
   ...
 # Subtest: 여행 소식 거르기: 축제·명소는 남기고 사건·재난·정치·경제는 뺀다
 ok 414 - 여행 소식 거르기: 축제·명소는 남기고 사건·재난·정치·경제는 뺀다
   ---
-  duration_ms: 1.201238
+  duration_ms: 2.7502
   type: 'test'
   ...
 # Subtest: 점수: 여행 준비에 쓰이는 말·지역 이름·최근일수록 높고, 30일 넘으면 뺀다
 ok 415 - 점수: 여행 준비에 쓰이는 말·지역 이름·최근일수록 높고, 30일 넘으면 뺀다
   ---
-  duration_ms: 1.03605
+  duration_ms: 1.422094
   type: 'test'
   ...
 # Subtest: 합치기: 같은 보도는 하나만, 점수순, 낮은 점수는 버린다
 ok 416 - 합치기: 같은 보도는 하나만, 점수순, 낮은 점수는 버린다
   ---
-  duration_ms: 0.930599
+  duration_ms: 1.241447
   type: 'test'
   ...
 # Subtest: 검색어: 군·시를 떼고 찾고, 이름이 겹치는 곳은 도 이름을 붙인다
 ok 417 - 검색어: 군·시를 떼고 찾고, 이름이 겹치는 곳은 도 이름을 붙인다
   ---
-  duration_ms: 1.23453
+  duration_ms: 1.448003
   type: 'test'
   ...
 # Subtest: 소식 탭: 새 소식 있는 곳부터 최근 순, 빈 곳은 뒤로
 ok 418 - 소식 탭: 새 소식 있는 곳부터 최근 순, 빈 곳은 뒤로
   ---
-  duration_ms: 7.729287
+  duration_ms: 9.467243
   type: 'test'
   ...
 # Subtest: 대형 언론사 먼저: 같은 보도면 대형지 것을 남기고, 이틀까지는 앞에 둔다
 ok 419 - 대형 언론사 먼저: 같은 보도면 대형지 것을 남기고, 이틀까지는 앞에 둔다
   ---
-  duration_ms: 0.365355
+  duration_ms: 0.347905
   type: 'test'
   ...
 # Subtest: 집이 없으면 아무것도 보이지 않는다
 ok 420 - 집이 없으면 아무것도 보이지 않는다
   ---
-  duration_ms: 0.729481
+  duration_ms: 0.668559
   type: 'test'
   ...
 # Subtest: 집 칸은 빼고 가장 가까운 안 가 본 칸
 ok 421 - 집 칸은 빼고 가장 가까운 안 가 본 칸
   ---
-  duration_ms: 0.357073
+  duration_ms: 0.292192
   type: 'test'
   ...
 # Subtest: 다녀온 칸과 계획된 칸은 건너뛴다
 ok 422 - 다녀온 칸과 계획된 칸은 건너뛴다
   ---
-  duration_ms: 0.283974
+  duration_ms: 0.225303
   type: 'test'
   ...
 # Subtest: 다 채우면 null
 ok 423 - 다 채우면 null
   ---
-  duration_ms: 0.115829
+  duration_ms: 0.106498
   type: 'test'
   ...
 # Subtest: 시간 글
 ok 424 - 시간 글
   ---
-  duration_ms: 0.112236
+  duration_ms: 0.110704
   type: 'test'
   ...
 # Subtest: 받은 지도에서 ♡: 지도마다 한 묶음, 다시 누르면 빠진다
 ok 425 - 받은 지도에서 ♡: 지도마다 한 묶음, 다시 누르면 빠진다
   ---
-  duration_ms: 1.293746
+  duration_ms: 1.245894
   type: 'test'
   ...
 # Subtest: 전부 담기: 겹치는 이름은 한 번만, 개수
 ok 426 - 전부 담기: 겹치는 이름은 한 번만, 개수
   ---
-  duration_ms: 0.213842
+  duration_ms: 0.28363
   type: 'test'
   ...
 # Subtest: 지역별 사진첩: 여행의 지역마다 사진이 모이고, 여러 번 간 지역은 한 앨범 · 사진 많은 지역부터 · 여행 없는 사진은 빠짐
 ok 427 - 지역별 사진첩: 여행의 지역마다 사진이 모이고, 여러 번 간 지역은 한 앨범 · 사진 많은 지역부터 · 여행 없는 사진은 빠짐
   ---
-  duration_ms: 1.473513
+  duration_ms: 1.525267
   type: 'test'
   ...
 # Subtest: 현지어 표현: 말마다 30문장, 묶음 이름이 맞고, 칸이 비지 않는다
 ok 428 - 현지어 표현: 말마다 30문장, 묶음 이름이 맞고, 칸이 비지 않는다
   ---
-  duration_ms: 3.075932
+  duration_ms: 2.643463
   type: 'test'
   ...
 # Subtest: 도시 자료의 말에서 표현 묶음을 고른다 (영어권은 en, 없는 말은 null)
 ok 429 - 도시 자료의 말에서 표현 묶음을 고른다 (영어권은 en, 없는 말은 null)
   ---
-  duration_ms: 3.430096
+  duration_ms: 0.624614
   type: 'test'
   ...
 # Subtest: 대만 한마디: 번체 글자, 대만에서 쓰는 말, 대만 발음으로 읽는다
 ok 430 - 대만 한마디: 번체 글자, 대만에서 쓰는 말, 대만 발음으로 읽는다
   ---
-  duration_ms: 0.86336
+  duration_ms: 0.971588
   type: 'test'
   ...
 # Subtest: 지도 링크: 네이버·카카오만 따라가고 그 밖은 열지 않는다
 ok 431 - 지도 링크: 네이버·카카오만 따라가고 그 밖은 열지 않는다
   ---
-  duration_ms: 1.142089
+  duration_ms: 1.173657
   type: 'test'
   ...
 # Subtest: 장소 번호와 좌표 뽑기
 ok 432 - 장소 번호와 좌표 뽑기
   ---
-  duration_ms: 1.333294
+  duration_ms: 7.374255
   type: 'test'
   ...
 # Subtest: 네이버 장소 페이지에서 이름·사진·주소·종류·좌표
 ok 433 - 네이버 장소 페이지에서 이름·사진·주소·종류·좌표
   ---
-  duration_ms: 1.121325
+  duration_ms: 2.961814
   type: 'test'
   ...
 # Subtest: 카카오 장소 페이지(og)
 ok 434 - 카카오 장소 페이지(og)
   ---
-  duration_ms: 0.574449
+  duration_ms: 3.143813
   type: 'test'
   ...
 # Subtest: 업종 → 종류, 지도 앱 주소
 ok 435 - 업종 → 종류, 지도 앱 주소
   ---
-  duration_ms: 1.510708
+  duration_ms: 1.899231
   type: 'test'
   ...
 # Subtest: 우리 집: 기본은 500m쯤 흐리게, 길찾기 주소는 출발·도착이 채워진다
 ok 436 - 우리 집: 기본은 500m쯤 흐리게, 길찾기 주소는 출발·도착이 채워진다
   ---
-  duration_ms: 0.530776
+  duration_ms: 4.578487
   type: 'test'
   ...
 # Subtest: 차 경유: 고양 → 문경, 덜 돌아가는 안 가본 곳을 고르고 집 근처·너무 가까운 길은 뺀다
 ok 437 - 차 경유: 고양 → 문경, 덜 돌아가는 안 가본 곳을 고르고 집 근처·너무 가까운 길은 뺀다
   ---
-  duration_ms: 26.416648
+  duration_ms: 43.586051
   type: 'test'
   ...
 # Subtest: 내 지도는 지역×주제로 묶이고, 많은 순 · 꼬리표가 있으면 꼬리표가 주제
 ok 438 - 내 지도는 지역×주제로 묶이고, 많은 순 · 꼬리표가 있으면 꼬리표가 주제
   ---
-  duration_ms: 1.143101
+  duration_ms: 4.24289
   type: 'test'
   ...
 # Subtest: 주제 순서: 맛집·카페가 먼저, 그다음 내 꼬리표, 나머지 종류
 ok 439 - 주제 순서: 맛집·카페가 먼저, 그다음 내 꼬리표, 나머지 종류
   ---
-  duration_ms: 5.044841
+  duration_ms: 8.866122
   type: 'test'
   ...
 # Subtest: 순위 끼워 넣기: 가운데와 비교해 최대 3번, 건너뛰면 지금 자리에
 ok 440 - 순위 끼워 넣기: 가운데와 비교해 최대 3번, 건너뛰면 지금 자리에
   ---
-  duration_ms: 0.374376
+  duration_ms: 0.618164
   type: 'test'
   ...
 # Subtest: 순위 목록: 순서에 있는 것 먼저, 없는 것(아직 안 물은 것)은 최근 것부터 뒤에
 ok 441 - 순위 목록: 순서에 있는 것 먼저, 없는 것(아직 안 물은 것)은 최근 것부터 뒤에
   ---
-  duration_ms: 0.146439
+  duration_ms: 0.249229
   type: 'test'
   ...
 # Subtest: 지금 근처: 2km 안, 가까운 순, 자리 없는 곳은 뺌
 ok 442 - 지금 근처: 2km 안, 가까운 순, 자리 없는 곳은 뺌
   ---
-  duration_ms: 0.203289
+  duration_ms: 0.299343
   type: 'test'
   ...
 # Subtest: 카카오 근처 목록의 id(k + 번호)에서 가게 번호를 얻는다
 ok 443 - 카카오 근처 목록의 id(k + 번호)에서 가게 번호를 얻는다
   ---
-  duration_ms: 1.382191
+  duration_ms: 1.494512
   type: 'test'
   ...
 # Subtest: 네이버 지도 주소에서 장소 번호를 얻는다
 ok 444 - 네이버 지도 주소에서 장소 번호를 얻는다
   ---
-  duration_ms: 0.299235
+  duration_ms: 0.343839
   type: 'test'
   ...
 # Subtest: 같은 가게를 묶는 열쇠: 저장된 번호가 먼저, 없으면 네이버 주소에서, 손으로 적은 가게는 없음
 ok 445 - 같은 가게를 묶는 열쇠: 저장된 번호가 먼저, 없으면 네이버 주소에서, 손으로 적은 가게는 없음
   ---
-  duration_ms: 0.16125
+  duration_ms: 0.187958
   type: 'test'
   ...
 # Subtest: 2026년 11월: 1일은 일요일, 지난 날·좋은 달·축제·고른 기간
 ok 446 - 2026년 11월: 1일은 일요일, 지난 날·좋은 달·축제·고른 기간
   ---
-  duration_ms: 1.795596
+  duration_ms: 1.994232
   type: 'test'
   ...
 # Subtest: 달 앞쪽 빈칸 (2026년 12월 1일은 화요일)
 ok 447 - 달 앞쪽 빈칸 (2026년 12월 1일은 화요일)
   ---
-  duration_ms: 0.216605
+  duration_ms: 0.252814
   type: 'test'
   ...
 # Subtest: 고른 기간의 축제, 없으면 그달 가까운 것
 ok 448 - 고른 기간의 축제, 없으면 그달 가까운 것
   ---
-  duration_ms: 0.771147
+  duration_ms: 0.217402
   type: 'test'
   ...
 # Subtest: YYYY-MM-DD는 그 기기 날짜로 읽는다 (미주 같은 마이너스 시간대에서 하루 당겨지지 않게)
 ok 449 - YYYY-MM-DD는 그 기기 날짜로 읽는다 (미주 같은 마이너스 시간대에서 하루 당겨지지 않게)
   ---
-  duration_ms: 0.396681
+  duration_ms: 0.39205
   type: 'test'
   ...
 # Subtest: 거리: 중정기념당 ~ 타이베이 101은 4km 남짓
 ok 450 - 거리: 중정기념당 ~ 타이베이 101은 4km 남짓
   ---
-  duration_ms: 0.865477
+  duration_ms: 0.918109
   type: 'test'
   ...
 # Subtest: 가까운 곳 잇기: 지우펀과 스펀은 붙어 있고, 중정기념당과 융캉제도 붙어 있다
 ok 451 - 가까운 곳 잇기: 지우펀과 스펀은 붙어 있고, 중정기념당과 융캉제도 붙어 있다
   ---
-  duration_ms: 0.315969
+  duration_ms: 0.328135
   type: 'test'
   ...
 # Subtest: 가까운 곳끼리 날짜 나누기: 사흘이면 하루 두 곳, 지우펀·스펀은 같은 날
 ok 452 - 가까운 곳끼리 날짜 나누기: 사흘이면 하루 두 곳, 지우펀·스펀은 같은 날
   ---
-  duration_ms: 0.32076
+  duration_ms: 0.356808
   type: 'test'
   ...
 # Subtest: 날짜가 없거나 곳이 없으면 아무것도 안 바꾼다
 ok 453 - 날짜가 없거나 곳이 없으면 아무것도 안 바꾼다
   ---
-  duration_ms: 0.593561
+  duration_ms: 0.600149
   type: 'test'
   ...
 # Subtest: 화살표: 같은 날 안에서는 옆 곳과 차례·시간을 바꾼다
 ok 454 - 화살표: 같은 날 안에서는 옆 곳과 차례·시간을 바꾼다
   ---
-  duration_ms: 0.317446
+  duration_ms: 0.316739
   type: 'test'
   ...
 # Subtest: 화살표: 그날 맨 아래에서 ↓면 다음 날 맨 앞으로, 맨 위에서 ↑면 앞 날 맨 뒤로
 ok 455 - 화살표: 그날 맨 아래에서 ↓면 다음 날 맨 앞으로, 맨 위에서 ↑면 앞 날 맨 뒤로
   ---
-  duration_ms: 0.269753
+  duration_ms: 0.294235
   type: 'test'
   ...
 # Subtest: 화살표: 더 갈 데가 없으면 그대로
 ok 456 - 화살표: 더 갈 데가 없으면 그대로
   ---
-  duration_ms: 0.172705
+  duration_ms: 0.174669
   type: 'test'
   ...
 # Subtest: 화살표: 차례 번호가 같아도 확실히 바뀐다
 ok 457 - 화살표: 차례 번호가 같아도 확실히 바뀐다
   ---
-  duration_ms: 0.124245
+  duration_ms: 0.126527
   type: 'test'
   ...
 # Subtest: 국내: 볼거리·관광지(사진·자리)·먹거리·살 것·축제를 한 목록으로, 같은 이름은 하나로
 ok 458 - 국내: 볼거리·관광지(사진·자리)·먹거리·살 것·축제를 한 목록으로, 같은 이름은 하나로
   ---
-  duration_ms: 2.086527
+  duration_ms: 2.057345
   type: 'test'
   ...
 # Subtest: 해외: 세계 도시 자료의 볼거리·먹거리
 ok 459 - 해외: 세계 도시 자료의 볼거리·먹거리
   ---
-  duration_ms: 0.29279
+  duration_ms: 0.322047
   type: 'test'
   ...
 # Subtest: 국내: 관광공사 음식점·쇼핑(사진·자리)이 먹을 것·살 것 칸에 가게로 들어간다
 ok 460 - 국내: 관광공사 음식점·쇼핑(사진·자리)이 먹을 것·살 것 칸에 가게로 들어간다
   ---
-  duration_ms: 0.243646
+  duration_ms: 0.203842
   type: 'test'
   ...
 # Subtest: 날짜: 이번 주말은 오늘(토), 다음 주말은 24일, 다음 달은 11월 첫 토요일, 1박이면 다음 날까지
 ok 461 - 날짜: 이번 주말은 오늘(토), 다음 주말은 24일, 다음 달은 11월 첫 토요일, 1박이면 다음 날까지
   ---
-  duration_ms: 1.941811
+  duration_ms: 1.989866
   type: 'test'
   ...
 # Subtest: 후보: 둘 다 원하는 곳이 1순위, 한 명만은 그다음, 3곳, 축제가 겹치면 이유에 나온다
 ok 462 - 후보: 둘 다 원하는 곳이 1순위, 한 명만은 그다음, 3곳, 축제가 겹치면 이유에 나온다
   ---
-  duration_ms: 10.807251
+  duration_ms: 8.730772
   type: 'test'
   ...
 # Subtest: 당일치기는 수도권 근처만, 제주는 1박부터, 다시 고르면 겹치지 않는다
 ok 463 - 당일치기는 수도권 근처만, 제주는 1박부터, 다시 고르면 겹치지 않는다
   ---
-  duration_ms: 1.650673
+  duration_ms: 2.201278
   type: 'test'
   ...
 # Subtest: 해외: 2박이면 가까운 도시(비행 4.5시간 안)만
 ok 464 - 해외: 2박이면 가까운 도시(비행 4.5시간 안)만
   ---
-  duration_ms: 0.514855
+  duration_ms: 0.701158
   type: 'test'
   ...
 # Subtest: 뼈대: 1박 2일이면 날짜 둘, 첫날 출발·오전·점심·오후·저녁, 마지막 날 집으로, 또 갈래요 맛집이 먼저
 ok 465 - 뼈대: 1박 2일이면 날짜 둘, 첫날 출발·오전·점심·오후·저녁, 마지막 날 집으로, 또 갈래요 맛집이 먼저
   ---
-  duration_ms: 0.889511
+  duration_ms: 1.059658
   type: 'test'
   ...
 # Subtest: 후보: 다녀왔지만 담아 둔 곳이 남은 가고 싶은 곳은 "다시 가고 싶은 곳"으로, 다 가 봤으면 빠진다
 ok 466 - 후보: 다녀왔지만 담아 둔 곳이 남은 가고 싶은 곳은 "다시 가고 싶은 곳"으로, 다 가 봤으면 빠진다
   ---
-  duration_ms: 3.444825
+  duration_ms: 5.083304
   type: 'test'
   ...
 # Subtest: 버그(써 보기 360px 캡처): 이유 글 조사 — "영상가 가고 싶다고 한 곳" → "영상이", "보라가"는 그대로
 ok 467 - 버그(써 보기 360px 캡처): 이유 글 조사 — "영상가 가고 싶다고 한 곳" → "영상이", "보라가"는 그대로
   ---
-  duration_ms: 0.92605
+  duration_ms: 0.897799
   type: 'test'
   ...
 # Subtest: 어느 날에 골라도 후보는 3곳 (CI 44916350581: 11-22 일요일에 다음 주말 1박 국내 → 1곳만 나왔다)
-ok 468 - 어느 날에 골라도 후보는 3곳 (CI 44916350581: 11-22 일요일에 다음 주말 1박 국내 → 1곳만 나왔다)
+not ok 468 - 어느 날에 골라도 후보는 3곳 (CI 44916350581: 11-22 일요일에 다음 주말 1박 국내 → 1곳만 나왔다)
   ---
-  duration_ms: 1.480688
+  duration_ms: 5.990476
   type: 'test'
+  location: '/home/runner/work/borapin/borapin/tests/unit/planner.test.ts:1:6065'
+  failureType: 'testCodeFailure'
+  error: |-
+    Sun Feb 07 2027: 진도군,대구
+    
+    2 !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/runner/work/borapin/borapin/tests/unit/planner.test.ts:88:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: 달력 한 장: 2026년 11월은 일요일 시작이라 빈칸 없이 30칸, 2027년 1월은 금요일 시작이라 빈칸 5개
 ok 469 - 달력 한 장: 2026년 11월은 일요일 시작이라 빈칸 없이 30칸, 2027년 1월은 금요일 시작이라 빈칸 5개
   ---
-  duration_ms: 10.14516
+  duration_ms: 11.578407
   type: 'test'
   ...
 # Subtest: 달력 두 날 → 몇 박: 같은 날 당일, 12-23 ~ 12-26은 3박, 해 넘김도
 ok 470 - 달력 두 날 → 몇 박: 같은 날 당일, 12-23 ~ 12-26은 3박, 해 넘김도
   ---
-  duration_ms: 0.71826
+  duration_ms: 0.719105
   type: 'test'
   ...
 # Subtest: 채운 나라는 모든 칸이 있고, 공식 링크·기준 달이 있고, 가격 숫자가 없다
 ok 471 - 채운 나라는 모든 칸이 있고, 공식 링크·기준 달이 있고, 가격 숫자가 없다
   ---
-  duration_ms: 3.229991
+  duration_ms: 3.010987
   type: 'test'
   ...
 # Subtest: 빠진 칸을 잡아낸다 (틀이 무너지지 않게)
 ok 472 - 빠진 칸을 잡아낸다 (틀이 무너지지 않게)
   ---
-  duration_ms: 2.686716
+  duration_ms: 0.363418
   type: 'test'
   ...
 # Subtest: 대만: 입국신고서는 공식 주소·도착 7일 전부터, 여권은 입국일 기준 6개월 (12-17 공식 자료 대조)
 ok 473 - 대만: 입국신고서는 공식 주소·도착 7일 전부터, 여권은 입국일 기준 6개월 (12-17 공식 자료 대조)
   ---
-  duration_ms: 0.245103
+  duration_ms: 0.273214
   type: 'test'
   ...
 # Subtest: 작성할 수 있는 때: 도착 7일 전부터
 ok 474 - 작성할 수 있는 때: 도착 7일 전부터
   ---
-  duration_ms: 0.423367
+  duration_ms: 0.437047
   type: 'test'
   ...
 # Subtest: 여권 남은 기간: 입국일 기준 6개월
 ok 475 - 여권 남은 기간: 입국일 기준 6개월
   ---
-  duration_ms: 0.312731
+  duration_ms: 0.370548
   type: 'test'
   ...
 # Subtest: 채움 보고: 세계 도시의 나라 중 몇 곳을 채웠나, 다음 차례
 ok 476 - 채움 보고: 세계 도시의 나라 중 몇 곳을 채웠나, 다음 차례
   ---
-  duration_ms: 0.171008
+  duration_ms: 0.230581
   type: 'test'
   ...
 # Subtest: 묶음 1 (12-18 공식 자료 대조): 일본·베트남·태국·필리핀·중국·홍콩·마카오가 대만과 같은 틀로 채워져 있다
 ok 477 - 묶음 1 (12-18 공식 자료 대조): 일본·베트남·태국·필리핀·중국·홍콩·마카오가 대만과 같은 틀로 채워져 있다
   ---
-  duration_ms: 0.40557
+  duration_ms: 0.513971
   type: 'test'
   ...
 # Subtest: 묶음 2 (12-18 공식 자료 대조): 싱가포르·말레이시아·인도네시아·괌·사이판·미국·호주가 대만과 같은 틀로 채워져 있다
 ok 478 - 묶음 2 (12-18 공식 자료 대조): 싱가포르·말레이시아·인도네시아·괌·사이판·미국·호주가 대만과 같은 틀로 채워져 있다
   ---
-  duration_ms: 0.49843
+  duration_ms: 0.712855
   type: 'test'
   ...
 # Subtest: 여권: 떠나는 날 뒤로 세는 나라 (홍콩 1개월·마카오 3개월)
 ok 479 - 여권: 떠나는 날 뒤로 세는 나라 (홍콩 1개월·마카오 3개월)
   ---
-  duration_ms: 1.845761
+  duration_ms: 0.447061
   type: 'test'
   ...
 # Subtest: 지역 공관 전화도 +국가번호 모양이어야 한다
 ok 480 - 지역 공관 전화도 +국가번호 모양이어야 한다
   ---
-  duration_ms: 3.431442
+  duration_ms: 0.565848
   type: 'test'
   ...
 # Subtest: 떠나기 전 할 일 (대만): 지금(여권·예약·돈·데이터·어댑터·앱·준비물) → 떠나기 가까이(입국신고서·가방 점검·가이드북) → 돌아올 때
 ok 481 - 떠나기 전 할 일 (대만): 지금(여권·예약·돈·데이터·어댑터·앱·준비물) → 떠나기 가까이(입국신고서·가방 점검·가이드북) → 돌아올 때
   ---
-  duration_ms: 1.614591
+  duration_ms: 4.496505
   type: 'test'
   ...
 # Subtest: 입국신고서: 아직 열리기 전이면 언제부터인지, 열리면 지금 할 일
 ok 482 - 입국신고서: 아직 열리기 전이면 언제부터인지, 열리면 지금 할 일
   ---
-  duration_ms: 0.359439
+  duration_ms: 3.582452
   type: 'test'
   ...
 # Subtest: 저절로 아는 것은 체크 없이: 예약·여권·준비물
 ok 483 - 저절로 아는 것은 체크 없이: 예약·여권·준비물
   ---
-  duration_ms: 0.662625
+  duration_ms: 0.92565
   type: 'test'
   ...
 # Subtest: 나라에 맞춰: 어댑터는 콘센트가 다를 때만, 가방 점검은 반입 금지가 있을 때만, 국내 여행은 해외 칸 없이
 ok 484 - 나라에 맞춰: 어댑터는 콘센트가 다를 때만, 가방 점검은 반입 금지가 있을 때만, 국내 여행은 해외 칸 없이
   ---
-  duration_ms: 0.252436
+  duration_ms: 0.369998
   type: 'test'
   ...
 # Subtest: 진행: 끝낸 것 / 전체, 아직 열리지 않은 칸도 셈에 든다
 ok 485 - 진행: 끝낸 것 / 전체, 아직 열리지 않은 칸도 셈에 든다
   ---
-  duration_ms: 0.128308
+  duration_ms: 0.198103
   type: 'test'
   ...
 # Subtest: 공항에서 숙소 가는 길·여행자보험·모바일 체크인 (12-21 사용자)
 ok 486 - 공항에서 숙소 가는 길·여행자보험·모바일 체크인 (12-21 사용자)
   ---
-  duration_ms: 0.258398
+  duration_ms: 3.421174
   type: 'test'
   ...
 # Subtest: 공개할 수 있는지: 다녀온 곳, 또 갈래요·한 번이면 충분, 가게 번호가 있어야
 ok 487 - 공개할 수 있는지: 다녀온 곳, 또 갈래요·한 번이면 충분, 가게 번호가 있어야
   ---
-  duration_ms: 1.062352
+  duration_ms: 1.200587
   type: 'test'
   ...
 # Subtest: 내 한 줄만: 이름이 같아도 쓴 사람 uid가 나여야
 ok 488 - 내 한 줄만: 이름이 같아도 쓴 사람 uid가 나여야
   ---
-  duration_ms: 0.163757
+  duration_ms: 0.151845
   type: 'test'
   ...
 # Subtest: 카카오 이름이 들어 있을 수 있는 옛 기록(11-22 전 카카오 번호)은 이름을 다시 적게 한다
 ok 489 - 카카오 이름이 들어 있을 수 있는 옛 기록(11-22 전 카카오 번호)은 이름을 다시 적게 한다
   ---
-  duration_ms: 0.15006
+  duration_ms: 0.18219
   type: 'test'
   ...
 # Subtest: 달까지만: 여행 달이 먼저, 없으면 남긴 달
 ok 490 - 달까지만: 여행 달이 먼저, 없으면 남긴 달
   ---
-  duration_ms: 0.301053
+  duration_ms: 0.343678
   type: 'test'
   ...
 # Subtest: 공개 사본: 메모·자리·주소·함께 간 사람은 빠지고, 시각 칸도 없다
 ok 491 - 공개 사본: 메모·자리·주소·함께 간 사람은 빠지고, 시각 칸도 없다
   ---
-  duration_ms: 0.834615
+  duration_ms: 0.956616
   type: 'test'
   ...
 # Subtest: 가게별 모아 보기: 또 갈래요·한 번이면 충분 수 (가린 사람 평은 뺀다)
 ok 492 - 가게별 모아 보기: 또 갈래요·한 번이면 충분 수 (가린 사람 평은 뺀다)
   ---
-  duration_ms: 0.147356
+  duration_ms: 0.200898
   type: 'test'
   ...
 # Subtest: 공개 사진 칸: 평 이름_0 · _1 둘뿐, 빈 칸부터
 ok 493 - 공개 사진 칸: 평 이름_0 · _1 둘뿐, 빈 칸부터
   ---
-  duration_ms: 0.360932
+  duration_ms: 0.557565
   type: 'test'
   ...
 # Subtest: 지금 여기 '또 갈래요' 세기: 내 것·한 번이면 충분·안 보기 사람은 빼고 가게별로
 ok 494 - 지금 여기 '또 갈래요' 세기: 내 것·한 번이면 충분·안 보기 사람은 빼고 가게별로
   ---
-  duration_ms: 0.258391
+  duration_ms: 0.370678
   type: 'test'
   ...
 # Subtest: 여행 하나의 사진 수는 서버 집계 1번으로 센다 — 사진 문서를 한 장도 받지 않는다
 ok 495 - 여행 하나의 사진 수는 서버 집계 1번으로 센다 — 사진 문서를 한 장도 받지 않는다
   ---
-  duration_ms: 6.601277
+  duration_ms: 10.144104
   type: 'test'
   ...
 # Subtest: 글 수도 집계 1번. 오프라인이면 기기 캐시에서 세고(읽기 0), 캐시도 못 쓰면 null
 ok 496 - 글 수도 집계 1번. 오프라인이면 기기 캐시에서 세고(읽기 0), 캐시도 못 쓰면 null
   ---
-  duration_ms: 0.639636
+  duration_ms: 1.334385
   type: 'test'
   ...
 # Subtest: 새 소식 점용 하트 구독은 최근 50개만 (at 내림차순 + limit)
 ok 497 - 새 소식 점용 하트 구독은 최근 50개만 (at 내림차순 + limit)
   ---
-  duration_ms: 0.68439
+  duration_ms: 1.091555
   type: 'test'
   ...
 # Subtest: 남이 누른 하트 중 마지막으로 본 뒤의 것만 센다 (최근 50개 안에서)
 ok 498 - 남이 누른 하트 중 마지막으로 본 뒤의 것만 센다 (최근 50개 안에서)
   ---
-  duration_ms: 0.427389
+  duration_ms: 0.639967
   type: 'test'
   ...
 # Subtest: 물어보기 자료(사진·글·일정)는 구독이 아니라 한 번 읽기로, 사진은 촬영 순
 ok 499 - 물어보기 자료(사진·글·일정)는 구독이 아니라 한 번 읽기로, 사진은 촬영 순
   ---
-  duration_ms: 0.936405
+  duration_ms: 1.553299
   type: 'test'
   ...
 # Subtest: 이름으로 종류 짐작
 ok 500 - 이름으로 종류 짐작
   ---
-  duration_ms: 1.068285
+  duration_ms: 1.24974
   type: 'test'
   ...
 # Subtest: 체크 후보: 가고 싶어요 가게 먼저, 글 줄은 가게로 이미 있으면 뺀다
 ok 501 - 체크 후보: 가고 싶어요 가게 먼저, 글 줄은 가게로 이미 있으면 뺀다
   ---
-  duration_ms: 0.959636
+  duration_ms: 1.095982
   type: 'test'
   ...
 # Subtest: 지역 한 장 요약: 가고 싶어요·다녀왔어요(옛 기록은 다녀왔어요), 여행은 최근순, 계획은 가까운 순
 ok 502 - 지역 한 장 요약: 가고 싶어요·다녀왔어요(옛 기록은 다녀왔어요), 여행은 최근순, 계획은 가까운 순
   ---
-  duration_ms: 1.250519
+  duration_ms: 1.542032
   type: 'test'
   ...
 # Subtest: 처음 열 탭: 주소가 이김
 ok 503 - 처음 열 탭: 주소가 이김
   ---
-  duration_ms: 0.146545
+  duration_ms: 0.20214
   type: 'test'
   ...
 # Subtest: 나라만 꽂은 여행(일본)은 하코다테 화면에 "다녀옴"으로 세지 않는다. 도시 여행은 나라 화면에 센다 (사용자 의견 11-22)
 ok 504 - 나라만 꽂은 여행(일본)은 하코다테 화면에 "다녀옴"으로 세지 않는다. 도시 여행은 나라 화면에 센다 (사용자 의견 11-22)
   ---
-  duration_ms: 1.526098
+  duration_ms: 1.6149
   type: 'test'
   ...
 # Subtest: 내 한 줄 평을 쓰면 쓴 사람 uid도 함께 보낸다
 ok 505 - 내 한 줄 평을 쓰면 쓴 사람 uid도 함께 보낸다
   ---
-  duration_ms: 0.998567
+  duration_ms: 1.457557
   type: 'test'
   ...
 # Subtest: 남의 칸만 바뀌었거나 내 평을 지울 땐 보내지 않는다
 ok 506 - 남의 칸만 바뀌었거나 내 평을 지울 땐 보내지 않는다
   ---
-  duration_ms: 0.169775
+  duration_ms: 0.212264
   type: 'test'
   ...
 # Subtest: 로그인 정보가 없으면 그대로
 ok 507 - 로그인 정보가 없으면 그대로
   ---
-  duration_ms: 0.068485
+  duration_ms: 0.111475
   type: 'test'
   ...
 # Subtest: 편집 저장은 폼에 없는 가게 번호·쓴 사람 칸을 지우지 않는다
 ok 508 - 편집 저장은 폼에 없는 가게 번호·쓴 사람 칸을 지우지 않는다
   ---
-  duration_ms: 0.141133
+  duration_ms: 0.239765
   type: 'test'
   ...
 # Subtest: 가까운 것끼리 날짜로 묶는다 (북쪽 둘은 같은 날, 남쪽 둘은 같은 날)
 ok 509 - 가까운 것끼리 날짜로 묶는다 (북쪽 둘은 같은 날, 남쪽 둘은 같은 날)
   ---
-  duration_ms: 1.700465
+  duration_ms: 1.15577
   type: 'test'
   ...
 # Subtest: 하루 수가 한쪽으로 쏠리지 않는다 (±1)
 ok 510 - 하루 수가 한쪽으로 쏠리지 않는다 (±1)
   ---
-  duration_ms: 0.338868
+  duration_ms: 0.260936
   type: 'test'
   ...
 # Subtest: 시간이 적힌 곳은 그 날에 남고, 자리 없는 곳은 마지막 날 끝에
 ok 511 - 시간이 적힌 곳은 그 날에 남고, 자리 없는 곳은 마지막 날 끝에
   ---
-  duration_ms: 0.351062
+  duration_ms: 0.288437
   type: 'test'
   ...
 # Subtest: 날짜가 없으면 순서만
 ok 512 - 날짜가 없으면 순서만
   ---
-  duration_ms: 0.620486
+  duration_ms: 0.521011
   type: 'test'
   ...
 # Subtest: 하루 이동 거리
 ok 513 - 하루 이동 거리
   ---
-  duration_ms: 0.219751
+  duration_ms: 0.153277
   type: 'test'
   ...
 # Subtest: 자리(좌표)를 모르는 곳은 마지막 날에 몰지 않고 빈 날부터 고르게 나눈다 (12-21 사용자 화면: 4곳이 다 4일째)
 ok 514 - 자리(좌표)를 모르는 곳은 마지막 날에 몰지 않고 빈 날부터 고르게 나눈다 (12-21 사용자 화면: 4곳이 다 4일째)
   ---
-  duration_ms: 0.285363
+  duration_ms: 0.296569
   type: 'test'
   ...
 # Subtest: 구글 뉴스 RSS: 제목 끝 언론사를 떼고 날짜를 맞춘다
 ok 515 - 구글 뉴스 RSS: 제목 끝 언론사를 떼고 날짜를 맞춘다
   ---
-  duration_ms: 1.559605
+  duration_ms: 1.171755
   type: 'test'
   ...
 # Subtest: 빙 뉴스 RSS: 진짜 기사 주소와 언론사
 ok 516 - 빙 뉴스 RSS: 진짜 기사 주소와 언론사
   ---
-  duration_ms: 0.633338
+  duration_ms: 0.471588
   type: 'test'
   ...
 # Subtest: 구글 뉴스도 http(s) 주소가 아닌 링크는 버린다 (앱이 그대로 <a href>에 넣으므로)
 ok 517 - 구글 뉴스도 http(s) 주소가 아닌 링크는 버린다 (앱이 그대로 <a href>에 넣으므로)
   ---
-  duration_ms: 0.899099
+  duration_ms: 0.694297
   type: 'test'
   ...
 # Subtest: 숫자로 쓴 글자(&\#183; 등)도 풀어 쓴다
 ok 518 - 숫자로 쓴 글자(&\#183; 등)도 풀어 쓴다
   ---
-  duration_ms: 0.303867
+  duration_ms: 0.246996
   type: 'test'
   ...
 # Subtest: 해 뜨고 지는 시각: 타이베이 12월 23일은 6시 반쯤 뜨고 5시 10분쯤 진다 (UTC+8)
 ok 519 - 해 뜨고 지는 시각: 타이베이 12월 23일은 6시 반쯤 뜨고 5시 10분쯤 진다 (UTC+8)
   ---
-  duration_ms: 0.892427
+  duration_ms: 1.179226
   type: 'test'
   ...
 # Subtest: 해 시각: 서울 6월 21일은 5시 10분쯤 뜨고 7시 57분쯤 진다
 ok 520 - 해 시각: 서울 6월 21일은 5시 10분쯤 뜨고 7시 57분쯤 진다
   ---
-  duration_ms: 0.147978
+  duration_ms: 0.1689
   type: 'test'
   ...
 # Subtest: 해 시각: 한겨울 북극권은 해가 안 뜬다
 ok 521 - 해 시각: 한겨울 북극권은 해가 안 뜬다
   ---
-  duration_ms: 0.110048
+  duration_ms: 0.203711
   type: 'test'
   ...
 # Subtest: 이동 어림: 가까우면 걸어서, 멀면 탈것으로
 ok 522 - 이동 어림: 가까우면 걸어서, 멀면 탈것으로
   ---
-  duration_ms: 0.317791
+  duration_ms: 0.380293
   type: 'test'
   ...
 # Subtest: 여행 날짜에 걸린 공휴일
 ok 523 - 여행 날짜에 걸린 공휴일
   ---
-  duration_ms: 0.658421
+  duration_ms: 0.84424
   type: 'test'
   ...
 # Subtest: 콘센트: C·F형이 없으면 어댑터
 ok 524 - 콘센트: C·F형이 없으면 어댑터
   ---
-  duration_ms: 0.313462
+  duration_ms: 0.33763
   type: 'test'
   ...
 # Subtest: 날씨·콘센트로 챙길 것: 비 잦은 겨울, 더운 우기
 ok 525 - 날씨·콘센트로 챙길 것: 비 잦은 겨울, 더운 우기
   ---
-  duration_ms: 0.312971
+  duration_ms: 0.347365
   type: 'test'
   ...
 # Subtest: 가기 좋은 달: 선선하고 덜 젖는 달, 이어진 달은 묶어서
 ok 526 - 가기 좋은 달: 선선하고 덜 젖는 달, 이어진 달은 묶어서
   ---
-  duration_ms: 0.618678
+  duration_ms: 0.744852
   type: 'test'
   ...
 # Subtest: 자료가 없으면 아무것도 없다
 ok 527 - 자료가 없으면 아무것도 없다
   ---
-  duration_ms: 0.786936
+  duration_ms: 0.882516
   type: 'test'
   ...
 # Subtest: 공지는 14일 안, 경보 조정은 30일 안의 가장 새것
 ok 528 - 공지는 14일 안, 경보 조정은 30일 안의 가장 새것
   ---
-  duration_ms: 0.844221
+  duration_ms: 0.887153
   type: 'test'
   ...
 # Subtest: 앞의 나라(예정 여행)가 먼저, 오래된 것만 있으면 다음 나라
 ok 529 - 앞의 나라(예정 여행)가 먼저, 오래된 것만 있으면 다음 나라
   ---
-  duration_ms: 0.193124
+  duration_ms: 0.191484
   type: 'test'
   ...
 # Subtest: 이어진 달은 물결(~), 떨어진 묶음은 쉼표로
 ok 530 - 이어진 달은 물결(~), 떨어진 묶음은 쉼표로
   ---
-  duration_ms: 0.820911
+  duration_ms: 0.91897
   type: 'test'
   ...
 # Subtest: 겨울처럼 12월에서 1월로 넘어가는 달은 한 묶음으로
 ok 531 - 겨울처럼 12월에서 1월로 넘어가는 달은 한 묶음으로
   ---
-  duration_ms: 0.268576
+  duration_ms: 0.359112
   type: 'test'
   ...
 # Subtest: 열두 달 모두면 언제든
 ok 532 - 열두 달 모두면 언제든
   ---
-  duration_ms: 0.127569
+  duration_ms: 0.1282
   type: 'test'
   ...
 # 공유 사본 갱신 실패 Error: write failed: shares/tok1
@@ -3215,1365 +3235,1365 @@ ok 532 - 열두 달 모두면 언제든
 # Subtest: 가짜 Firestore가 src/lib와 같은 인스턴스를 본다 (바꿔 끼우기 확인)
 ok 533 - 가짜 Firestore가 src/lib와 같은 인스턴스를 본다 (바꿔 끼우기 확인)
   ---
-  duration_ms: 7.159092
+  duration_ms: 10.550446
   type: 'test'
   ...
 # Subtest: 사본에는 제목·날짜·장소·사진(앞 60장, 설명 있는 것만 caption)·들른 곳만 들어가고 메모·동행은 없다
 ok 534 - 사본에는 제목·날짜·장소·사진(앞 60장, 설명 있는 것만 caption)·들른 곳만 들어가고 메모·동행은 없다
   ---
-  duration_ms: 1.291699
+  duration_ms: 1.922635
   type: 'test'
   ...
 # Subtest: 사진·장소를 다른 순서로 넘겨도 사본은 같다 — 화면과 저장 뒤 갱신이 서로 덮어쓰지 않게
 ok 535 - 사진·장소를 다른 순서로 넘겨도 사본은 같다 — 화면과 저장 뒤 갱신이 서로 덮어쓰지 않게
   ---
-  duration_ms: 0.67235
+  duration_ms: 1.705269
   type: 'test'
   ...
 # Subtest: 바뀐 게 없으면 사본을 쓰지 않는다 (읽기 1·쓰기 0)
 ok 536 - 바뀐 게 없으면 사본을 쓰지 않는다 (읽기 1·쓰기 0)
   ---
-  duration_ms: 0.774464
+  duration_ms: 0.797821
   type: 'test'
   ...
 # Subtest: 사진 설명을 저장하면(슬라이드쇼 등 어느 화면이든) 공개 중인 여행의 사본이 따라온다
 ok 537 - 사진 설명을 저장하면(슬라이드쇼 등 어느 화면이든) 공개 중인 여행의 사본이 따라온다
   ---
-  duration_ms: 2.311382
+  duration_ms: 2.781417
   type: 'test'
   ...
 # Subtest: 공개하지 않은 여행의 사진 설명은 사본도, 사진 전체 읽기도 건드리지 않는다
 ok 538 - 공개하지 않은 여행의 사진 설명은 사본도, 사진 전체 읽기도 건드리지 않는다
   ---
-  duration_ms: 0.49805
+  duration_ms: 0.551716
   type: 'test'
   ...
 # Subtest: 들른 곳(우리 장소)을 고치거나 새로 남기면 사본의 들른 곳이 따라온다
 ok 539 - 들른 곳(우리 장소)을 고치거나 새로 남기면 사본의 들른 곳이 따라온다
   ---
-  duration_ms: 2.212728
+  duration_ms: 2.724372
   type: 'test'
   ...
 # Subtest: 여행 고치기(제목)와 일부 고치기(장소)도 사본에 반영된다
 ok 540 - 여행 고치기(제목)와 일부 고치기(장소)도 사본에 반영된다
   ---
-  duration_ms: 1.357946
+  duration_ms: 1.784331
   type: 'test'
   ...
 # Subtest: 사본 갱신이 실패해도 원래 저장은 성공한 채로 조용히 넘어간다
 ok 541 - 사본 갱신이 실패해도 원래 저장은 성공한 채로 조용히 넘어간다
   ---
-  duration_ms: 9.241115
+  duration_ms: 10.815177
   type: 'test'
   ...
 # Subtest: 볼 곳: 나라+도시로 찾는다
 ok 542 - 볼 곳: 나라+도시로 찾는다
   ---
-  duration_ms: 0.656849
+  duration_ms: 0.894714
   type: 'test'
   ...
 # Subtest: 볼 곳: 도시가 없거나 국내면 없음
 ok 543 - 볼 곳: 도시가 없거나 국내면 없음
   ---
-  duration_ms: 0.129413
+  duration_ms: 0.178224
   type: 'test'
   ...
 # Subtest: 볼 곳: 대표 볼거리에 이미 있는 이름은 한 번만 (띄어쓰기 달라도)
 ok 544 - 볼 곳: 대표 볼거리에 이미 있는 이름은 한 번만 (띄어쓰기 달라도)
   ---
-  duration_ms: 0.984494
+  duration_ms: 1.185584
   type: 'test'
   ...
 # Subtest: 볼 곳 갈래 글씨: 이름에 이미 그 뜻이 있으면 숨긴다
 ok 545 - 볼 곳 갈래 글씨: 이름에 이미 그 뜻이 있으면 숨긴다
   ---
-  duration_ms: 0.358855
+  duration_ms: 0.438789
   type: 'test'
   ...
 # Subtest: 볼 곳 이름 다듬기: 괄호 꼬리와 뒤에 붙은 원어를 뗀다
 ok 546 - 볼 곳 이름 다듬기: 괄호 꼬리와 뒤에 붙은 원어를 뗀다
   ---
-  duration_ms: 3.938061
+  duration_ms: 1.329608
   type: 'test'
   ...
 # Subtest: 볼 곳 이름 다듬기: 약자(TV·JR·HMS)는 둔다
 ok 547 - 볼 곳 이름 다듬기: 약자(TV·JR·HMS)는 둔다
   ---
-  duration_ms: 0.127811
+  duration_ms: 0.499089
   type: 'test'
   ...
 # Subtest: 볼 곳 이름 다듬기: 한글이 없으면 버린다
 ok 548 - 볼 곳 이름 다듬기: 한글이 없으면 버린다
   ---
-  duration_ms: 0.109239
+  duration_ms: 0.211873
   type: 'test'
   ...
 # Subtest: 합치기: 도시마다 더 많이 받은 쪽, 같은 이름은 하나만
 ok 549 - 합치기: 도시마다 더 많이 받은 쪽, 같은 이름은 하나만
   ---
-  duration_ms: 0.69235
+  duration_ms: 2.372111
   type: 'test'
   ...
 # Subtest: 합치기: 도시 이름과 똑같은 이름은 뺀다 (교토역이 "교토"로 잡힌 경우)
 ok 550 - 합치기: 도시 이름과 똑같은 이름은 뺀다 (교토역이 "교토"로 잡힌 경우)
   ---
-  duration_ms: 0.122284
+  duration_ms: 0.243069
   type: 'test'
   ...
 # Subtest: 합치기 갈아 끼우기: replace로 준 파일은 그 도시를 통째로 바꾼다 (규칙을 조인 뒤 다시 받은 결과가 적어도)
 ok 551 - 합치기 갈아 끼우기: replace로 준 파일은 그 도시를 통째로 바꾼다 (규칙을 조인 뒤 다시 받은 결과가 적어도)
   ---
-  duration_ms: 7.532968
+  duration_ms: 8.244473
   type: 'test'
   ...
 # Subtest: 이름 다듬기: 한 글자 "크·스" 조각이 든 이름은 버린다
 ok 552 - 이름 다듬기: 한 글자 "크·스" 조각이 든 이름은 버린다
   ---
-  duration_ms: 0.170976
+  duration_ms: 0.153297
   type: 'test'
   ...
 # Subtest: 합치기: 손 목록(deny)에 적은 이름은 뺀다
 ok 553 - 합치기: 손 목록(deny)에 적은 이름은 뺀다
   ---
-  duration_ms: 0.258766
+  duration_ms: 0.258533
   type: 'test'
   ...
 # Subtest: 혼자 쓰는 공간: 구성원이 한 명일 때만 혼자 말투
 ok 554 - 혼자 쓰는 공간: 구성원이 한 명일 때만 혼자 말투
   ---
-  duration_ms: 9.990203
+  duration_ms: 7.775989
   type: 'test'
   ...
 # Subtest: 언젠가 갈 곳: 예정인데 해(年)조차 정하지 않은 여행
 ok 555 - 언젠가 갈 곳: 예정인데 해(年)조차 정하지 않은 여행
   ---
-  duration_ms: 3.860135
+  duration_ms: 0.791671
   type: 'test'
   ...
 # Subtest: 목록 표시: 날짜 없는 예정은 '언젠가', 날짜 있는 예정은 D-n(없으면 예정), 다녀온 여행은 없음
 ok 556 - 목록 표시: 날짜 없는 예정은 '언젠가', 날짜 있는 예정은 D-n(없으면 예정), 다녀온 여행은 없음
   ---
-  duration_ms: 0.189374
+  duration_ms: 0.191113
   type: 'test'
   ...
 # Subtest: 언젠가 갈 곳 → 가고 싶은 곳: 장소마다 하나, 이미 담은 곳은 건너뜀, 메모·누가 원하는지 옮김
 ok 557 - 언젠가 갈 곳 → 가고 싶은 곳: 장소마다 하나, 이미 담은 곳은 건너뜀, 메모·누가 원하는지 옮김
   ---
-  duration_ms: 1.103473
+  duration_ms: 1.16874
   type: 'test'
   ...
 # Subtest: 다른 공간의 구성원 문서들 → 화면이 쓰는 함께 쓰는 사람 목록 (관리자 먼저, 이름·관계·uid)
 ok 558 - 다른 공간의 구성원 문서들 → 화면이 쓰는 함께 쓰는 사람 목록 (관리자 먼저, 이름·관계·uid)
   ---
-  duration_ms: 1.402311
+  duration_ms: 1.136162
   type: 'test'
   ...
 # Subtest: 폰 저장 열쇠: 우리 공간은 예전 그대로, 다른 공간은 공간 이름표를 붙인다
 ok 559 - 폰 저장 열쇠: 우리 공간은 예전 그대로, 다른 공간은 공간 이름표를 붙인다
   ---
-  duration_ms: 0.182875
+  duration_ms: 0.127579
   type: 'test'
   ...
 # Subtest: 새 공간 이름표: 영문·숫자 20자 (규칙과 같은 모양), 매번 다르다
 ok 560 - 새 공간 이름표: 영문·숫자 20자 (규칙과 같은 모양), 매번 다르다
   ---
-  duration_ms: 0.96371
+  duration_ms: 0.754387
   type: 'test'
   ...
 # Subtest: 뒷단: 우리 공간이 아니면 별명 문서가 가리키는 공간의 내 구성원 문서로 확인한다
 ok 561 - 뒷단: 우리 공간이 아니면 별명 문서가 가리키는 공간의 내 구성원 문서로 확인한다
   ---
-  duration_ms: 0.250091
+  duration_ms: 0.174378
   type: 'test'
   ...
 # Subtest: 읽어 주기가 안 될 때 이유: 카톡 안 브라우저·아이폰 무음·그 밖
 ok 562 - 읽어 주기가 안 될 때 이유: 카톡 안 브라우저·아이폰 무음·그 밖
   ---
-  duration_ms: 1.160778
+  duration_ms: 1.149541
   type: 'test'
   ...
 # Subtest: 꼬리표·줄바꿈 표시를 걷어 낸다
 ok 563 - 꼬리표·줄바꿈 표시를 걷어 낸다
   ---
-  duration_ms: 0.985776
+  duration_ms: 1.086078
   type: 'test'
   ...
 # Subtest: 한 줄 소개는 첫 문장
 ok 564 - 한 줄 소개는 첫 문장
   ---
-  duration_ms: 0.254519
+  duration_ms: 0.260406
   type: 'test'
   ...
 # Subtest: 첫 문장이 길면 끊고 …
 ok 565 - 첫 문장이 길면 끊고 …
   ---
-  duration_ms: 0.26352
+  duration_ms: 0.254387
   type: 'test'
   ...
 # Subtest: 본문이 한 줄 소개와 거의 같으면 본문은 비운다
 ok 566 - 본문이 한 줄 소개와 거의 같으면 본문은 비운다
   ---
-  duration_ms: 0.207302
+  duration_ms: 0.205765
   type: 'test'
   ...
 # Subtest: 칩 값은 첫 덩어리만 짧게
 ok 567 - 칩 값은 첫 덩어리만 짧게
   ---
-  duration_ms: 0.305666
+  duration_ms: 0.33092
   type: 'test'
   ...
 # Subtest: 문장 은행은 첫 묶음에 없다: 받기 전엔 비어 있고, loadBank()로 채워진다 (같은 배열을 채운다)
 ok 568 - 문장 은행은 첫 묶음에 없다: 받기 전엔 비어 있고, loadBank()로 채워진다 (같은 배열을 채운다)
   ---
-  duration_ms: 43.230365
+  duration_ms: 26.436084
   type: 'test'
   ...
 # Subtest: 문장 은행: 300문장 이상, 주제 30개, 빠진 칸 없음
 ok 569 - 문장 은행: 300문장 이상, 주제 30개, 빠진 칸 없음
   ---
-  duration_ms: 0.470084
+  duration_ms: 0.471548
   type: 'test'
   ...
 # Subtest: 오늘 묶음: 처음엔 새 문장 3개(주제 안 겹침), 같은 날엔 같은 묶음, 더 보기로 3개씩 추가
 ok 570 - 오늘 묶음: 처음엔 새 문장 3개(주제 안 겹침), 같은 날엔 같은 묶음, 더 보기로 3개씩 추가
   ---
-  duration_ms: 6.709759
+  duration_ms: 2.582092
   type: 'test'
   ...
 # Subtest: 간격 반복: 맞으면 1→3→7일 뒤, 틀리면 두 상자 내려감, 복습이 새 것보다 먼저
 ok 571 - 간격 반복: 맞으면 1→3→7일 뒤, 틀리면 두 상자 내려감, 복습이 새 것보다 먼저
   ---
-  duration_ms: 1.009848
+  duration_ms: 0.848846
   type: 'test'
   ...
 # Subtest: 4지선다는 정답 포함 4개, 빈칸은 핵심 단어 자리
 ok 572 - 4지선다는 정답 포함 4개, 빈칸은 핵심 단어 자리
   ---
-  duration_ms: 1.728778
+  duration_ms: 0.54718
   type: 'test'
   ...
 # Subtest: 말하기 채점과 요약(연속 학습일)
 ok 573 - 말하기 채점과 요약(연속 학습일)
   ---
-  duration_ms: 0.648975
+  duration_ms: 0.586919
   type: 'test'
   ...
 # Subtest: 떠나기 전(14일 안): D-4
 ok 574 - 떠나기 전(14일 안): D-4
   ---
-  duration_ms: 1.232924
+  duration_ms: 1.356137
   type: 'test'
   ...
 # Subtest: 여행 중: 2일째
 ok 575 - 여행 중: 2일째
   ---
-  duration_ms: 0.182785
+  duration_ms: 0.161489
   type: 'test'
   ...
 # Subtest: 막 다녀옴(7일 안, 다녀온 것으로 바꾼 여행)
 ok 576 - 막 다녀옴(7일 안, 다녀온 것으로 바꾼 여행)
   ---
-  duration_ms: 0.151488
+  duration_ms: 0.217032
   type: 'test'
   ...
 # Subtest: 먼 예정·오래된 기록·날짜 모르는 기록은 없음
 ok 577 - 먼 예정·오래된 기록·날짜 모르는 기록은 없음
   ---
-  duration_ms: 0.179621
+  duration_ms: 0.242108
   type: 'test'
   ...
 # Subtest: 여행 중이 곧 떠남보다 먼저
 ok 578 - 여행 중이 곧 떠남보다 먼저
   ---
-  duration_ms: 0.13032
+  duration_ms: 0.167689
   type: 'test'
   ...
 # Subtest: 떠나기 전 단추는 준비 탭, 여행 중은 사진 탭으로
 ok 579 - 떠나기 전 단추는 준비 탭, 여행 중은 사진 탭으로
   ---
-  duration_ms: 0.733671
+  duration_ms: 0.909837
   type: 'test'
   ...
 # Subtest: 막 다녀온 뒤 단추는 빠진 것 쪽으로: 글이 없으면 글 탭, 사진이 없으면 사진 탭, 둘 다 있으면 개요
 ok 580 - 막 다녀온 뒤 단추는 빠진 것 쪽으로: 글이 없으면 글 탭, 사진이 없으면 사진 탭, 둘 다 있으면 개요
   ---
-  duration_ms: 0.204548
+  duration_ms: 0.250621
   type: 'test'
   ...
 # Subtest: 예정 여행은 개요·일정·준비·사진, 다녀온 여행은 개요·들른 곳·사진·글
 ok 581 - 예정 여행은 개요·일정·준비·사진, 다녀온 여행은 개요·들른 곳·사진·글
   ---
-  duration_ms: 0.100184
+  duration_ms: 0.166376
   type: 'test'
   ...
 # Subtest: 다음 예정 여행이 해외면 그 여행, 국내면 없음
 ok 582 - 다음 예정 여행이 해외면 그 여행, 국내면 없음
   ---
-  duration_ms: 0.355754
+  duration_ms: 0.482353
   type: 'test'
   ...
 # Subtest: 여행 중 오늘 일정 한 줄: 오늘 할 것 수와 다음 것(지금 시각 뒤 첫 것, 시간 없으면 안 한 것 중 첫 것)
 ok 583 - 여행 중 오늘 일정 한 줄: 오늘 할 것 수와 다음 것(지금 시각 뒤 첫 것, 시간 없으면 안 한 것 중 첫 것)
   ---
-  duration_ms: 0.990915
+  duration_ms: 0.978689
   type: 'test'
   ...
 # Subtest: '어디서 자요?'에서 고른 숙소는 숙소 예약이 된다 (12-21 사용자: 넣는 길이 많아 헷갈림 → 정보 하나로)
 ok 584 - '어디서 자요?'에서 고른 숙소는 숙소 예약이 된다 (12-21 사용자: 넣는 길이 많아 헷갈림 → 정보 하나로)
   ---
-  duration_ms: 1.781201
+  duration_ms: 1.505679
   type: 'test'
   ...
 # Subtest: 같은 숙소 예약이 이미 있으면 새로 만들지 않고 빈 자리·주소만 채운다
 ok 585 - 같은 숙소 예약이 이미 있으면 새로 만들지 않고 빈 자리·주소만 채운다
   ---
-  duration_ms: 0.381486
+  duration_ms: 0.300124
   type: 'test'
   ...
 # Subtest: 다른 숙소 예약만 있으면(숙소를 옮기는 여행) 그 예약은 그대로 두고 새 숙소를 더한다
 ok 586 - 다른 숙소 예약만 있으면(숙소를 옮기는 여행) 그 예약은 그대로 두고 새 숙소를 더한다
   ---
-  duration_ms: 0.289392
+  duration_ms: 0.30403
   type: 'test'
   ...
 # Subtest: 오늘 목록: 그날 것만, 시각 순, 시각 없는 것은 순서대로 뒤에
 ok 587 - 오늘 목록: 그날 것만, 시각 순, 시각 없는 것은 순서대로 뒤에
   ---
-  duration_ms: 1.602863
+  duration_ms: 1.882736
   type: 'test'
   ...
 # Subtest: 다음 곳: 아직 안 간 첫 곳 (숙소는 다른 곳이 다 끝난 뒤에만)
 ok 588 - 다음 곳: 아직 안 간 첫 곳 (숙소는 다른 곳이 다 끝난 뒤에만)
   ---
-  duration_ms: 0.283279
+  duration_ms: 0.258833
   type: 'test'
   ...
 # Subtest: 이동 어림: 가까우면 걸어서, 멀면 차로 (길이 굽은 만큼 더해)
 ok 589 - 이동 어림: 가까우면 걸어서, 멀면 차로 (길이 굽은 만큼 더해)
   ---
-  duration_ms: 0.265058
+  duration_ms: 0.350419
   type: 'test'
   ...
 # Subtest: 해 지는 시각: 서울 11월 중순은 오후 5시 20분 무렵
 ok 590 - 해 지는 시각: 서울 11월 중순은 오후 5시 20분 무렵
   ---
-  duration_ms: 0.383266
+  duration_ms: 0.414864
   type: 'test'
   ...
 # Subtest: 오늘로 정한 곳이 없으면 날짜 안 정한 곳을 오늘 후보로 (다른 날로 정한 곳은 빼고)
 ok 591 - 오늘로 정한 곳이 없으면 날짜 안 정한 곳을 오늘 후보로 (다른 날로 정한 곳은 빼고)
   ---
-  duration_ms: 0.284834
+  duration_ms: 0.330949
   type: 'test'
   ...
 # Subtest: 오늘 것도 날짜 안 정한 것도 없으면(여행 날짜를 옮긴 뒤 등) 아직 안 간 곳을 날짜·시각 순으로
 ok 592 - 오늘 것도 날짜 안 정한 것도 없으면(여행 날짜를 옮긴 뒤 등) 아직 안 간 곳을 날짜·시각 순으로
   ---
-  duration_ms: 0.234669
+  duration_ms: 0.268117
   type: 'test'
   ...
 # Subtest: 도착했어요로 새로 남길 때 일정 종류 → 장소 종류 (먹을 곳=맛집, 살 곳=가게, 나머지 볼거리)
 ok 593 - 도착했어요로 새로 남길 때 일정 종류 → 장소 종류 (먹을 곳=맛집, 살 곳=가게, 나머지 볼거리)
   ---
-  duration_ms: 0.189775
+  duration_ms: 0.212475
   type: 'test'
   ...
 # Subtest: 하루 끝: 오늘 다녀온 곳(순서대로)·오늘 찍은 사진·내일 첫 일정
 ok 594 - 하루 끝: 오늘 다녀온 곳(순서대로)·오늘 찍은 사진·내일 첫 일정
   ---
-  duration_ms: 0.52476
+  duration_ms: 0.53369
   type: 'test'
   ...
 # Subtest: 하루 끝: 일정 날짜가 달라도(날짜 없이 담았거나 어긋났어도) 오늘 도착한 곳은 오늘 다닌 곳
 ok 595 - 하루 끝: 일정 날짜가 달라도(날짜 없이 담았거나 어긋났어도) 오늘 도착한 곳은 오늘 다닌 곳
   ---
-  duration_ms: 0.392921
+  duration_ms: 0.414103
   type: 'test'
   ...
 # Subtest: 처음(음식점 칸이 거의 없음): 한 번에 60곳씩 채운다
 ok 596 - 처음(음식점 칸이 거의 없음): 한 번에 60곳씩 채운다
   ---
-  duration_ms: 2.245009
+  duration_ms: 1.696511
   type: 'test'
   ...
 # Subtest: 평소: 받은 지 6일 넘은 곳 중 가장 오래된 25곳, 다 새것이면 없음
 ok 597 - 평소: 받은 지 6일 넘은 곳 중 가장 오래된 25곳, 다 새것이면 없음
   ---
-  duration_ms: 0.734391
+  duration_ms: 0.878861
   type: 'test'
   ...
 # Subtest: 받은 날이 없는 칸(새로 생긴 칸)이 먼저
 ok 598 - 받은 날이 없는 칸(새로 생긴 칸)이 먼저
   ---
-  duration_ms: 0.812795
+  duration_ms: 0.478909
   type: 'test'
   ...
 # Subtest: aboutTime: 10분 단위로 둥글게
 ok 599 - aboutTime: 10분 단위로 둥글게
   ---
-  duration_ms: 0.894336
+  duration_ms: 0.869227
   type: 'test'
   ...
 # Subtest: build: 한쪽만 나온 노선은 반대 방향도 (표시), 같은 시·군 짝은 뺀다
 ok 600 - build: 한쪽만 나온 노선은 반대 방향도 (표시), 같은 시·군 짝은 뺀다
   ---
-  duration_ms: 0.545045
+  duration_ms: 0.578436
   type: 'test'
   ...
 # Subtest: directWays: 기차는 KTX 편수·시간으로, 기차 → 고속 → 시외 순
 ok 601 - directWays: 기차는 KTX 편수·시간으로, 기차 → 고속 → 시외 순
   ---
-  duration_ms: 0.914701
+  duration_ms: 0.865821
   type: 'test'
   ...
 # Subtest: directFrom: 우리 시·군에서 한 번에 가는 곳마다 가장 빠른 길
 ok 602 - directFrom: 우리 시·군에서 한 번에 가는 곳마다 가장 빠른 길
   ---
-  duration_ms: 0.258349
+  duration_ms: 0.254386
   type: 'test'
   ...
 # Subtest: plausible: 이름만 같은 먼 곳(대곡→장흥 30분)은 버린다
 ok 603 - plausible: 이름만 같은 먼 곳(대곡→장흥 30분)은 버린다
   ---
-  duration_ms: 0.111023
+  duration_ms: 0.133047
   type: 'test'
   ...
 # Subtest: 바로 가기 · 가장 빠른 길 · 들러 가기
 ok 604 - 바로 가기 · 가장 빠른 길 · 들러 가기
   ---
-  duration_ms: 1.505921
+  duration_ms: 2.163712
   type: 'test'
   ...
 # Subtest: 버스만: 첫 구간도 버스여야 해서 기차 출발 길은 빠진다
 ok 605 - 버스만: 첫 구간도 버스여야 해서 기차 출발 길은 빠진다
   ---
-  duration_ms: 0.218146
+  duration_ms: 0.145445
   type: 'test'
   ...
 # Subtest: 가 본 곳보다 처음 가는 곳을 먼저
 ok 606 - 가 본 곳보다 처음 가는 곳을 먼저
   ---
-  duration_ms: 0.322064
+  duration_ms: 0.358601
   type: 'test'
   ...
 # Subtest: clock · span
 ok 607 - clock · span
   ---
-  duration_ms: 0.140938
+  duration_ms: 0.160618
   type: 'test'
   ...
 # Subtest: 막차: 바로 가기는 그 노선의 마지막 출발
 ok 608 - 막차: 바로 가기는 그 노선의 마지막 출발
   ---
-  duration_ms: 0.191092
+  duration_ms: 0.176521
   type: 'test'
   ...
 # Subtest: 토요일: 받은 토요일 시각표를 쓰고, 아직 안 받은 노선은 평일 것
 ok 609 - 토요일: 받은 토요일 시각표를 쓰고, 아직 안 받은 노선은 평일 것
   ---
-  duration_ms: 0.270072
+  duration_ms: 0.218794
   type: 'test'
   ...
 # Subtest: 갈아타기: 자리를 알면 걸어서(700m 안)·택시(4km 안), 모르면 시내 이동 30분
 ok 610 - 갈아타기: 자리를 알면 걸어서(700m 안)·택시(4km 안), 모르면 시내 이동 30분
   ---
-  duration_ms: 0.515168
+  duration_ms: 0.530304
   type: 'test'
   ...
 # Subtest: 일요일: 일요일 시각표가 아직 없으면 토요일 것
 ok 611 - 일요일: 일요일 시각표가 아직 없으면 토요일 것
   ---
-  duration_ms: 0.230688
+  duration_ms: 0.250951
   type: 'test'
   ...
 # Subtest: 가까운 역·공항: 강릉은 강릉역·양양공항, 제주는 제주공항만, 해외는 공항 코드
 ok 612 - 가까운 역·공항: 강릉은 강릉역·양양공항, 제주는 제주공항만, 해외는 공항 코드
   ---
-  duration_ms: 1.305293
+  duration_ms: 1.659026
   type: 'test'
   ...
 # Subtest: 여권 만료일: 날짜 모양만 받는다
 ok 613 - 여권 만료일: 날짜 모양만 받는다
   ---
-  duration_ms: 0.655465
+  duration_ms: 0.962274
   type: 'test'
   ...
 # Subtest: 마일리지: 빈 줄 빼고, 길이 자르고, 열 개까지
 ok 614 - 마일리지: 빈 줄 빼고, 길이 자르고, 열 개까지
   ---
-  duration_ms: 0.623179
+  duration_ms: 0.907964
   type: 'test'
   ...
 # Subtest: 여권번호: 영문·숫자만 대문자로, 화면에는 가려서
 ok 615 - 여권번호: 영문·숫자만 대문자로, 화면에는 가려서
   ---
-  duration_ms: 0.145691
+  duration_ms: 0.269629
   type: 'test'
   ...
 # Subtest: 여권번호는 사람마다 다른 칸에, 이 기기에만 (칸 이름에 계정 번호)
 ok 616 - 여권번호는 사람마다 다른 칸에, 이 기기에만 (칸 이름에 계정 번호)
   ---
-  duration_ms: 0.073997
+  duration_ms: 0.138705
   type: 'test'
   ...
 # Subtest: 만료 알림: 1년 안이면 알려 주고, 6개월 안이면 서두르라고, 지났으면 지났다고
 ok 617 - 만료 알림: 1년 안이면 알려 주고, 6개월 안이면 서두르라고, 지났으면 지났다고
   ---
-  duration_ms: 0.221603
+  duration_ms: 0.382236
   type: 'test'
   ...
 # Subtest: 여행마다: 그 나라 기준이 있으면 그 기준으로, 없으면 6개월로 조심스럽게
 ok 618 - 여행마다: 그 나라 기준이 있으면 그 기준으로, 없으면 6개월로 조심스럽게
   ---
-  duration_ms: 0.393686
+  duration_ms: 0.589312
   type: 'test'
   ...
 # Subtest: 시·군 코드 맞추기: 5자리 그대로, 광역시·제주는 구를 앞 2자리로, 행정구는 시로, 이름으로도
 ok 619 - 시·군 코드 맞추기: 5자리 그대로, 광역시·제주는 구를 앞 2자리로, 행정구는 시로, 이름으로도
   ---
-  duration_ms: 2.116839
+  duration_ms: 2.077635
   type: 'test'
   ...
 # Subtest: (a) 외지인(touDivCd 2) 하루 평균·작년 대비·순위: 현지인·외국인 줄은 빼고, 날짜 수로 나눈다
 ok 620 - (a) 외지인(touDivCd 2) 하루 평균·작년 대비·순위: 현지인·외국인 줄은 빼고, 날짜 수로 나눈다
   ---
-  duration_ms: 1.124625
+  duration_ms: 1.280596
   type: 'test'
   ...
 # Subtest: (b) 광역시는 구들을 날짜별로 더한 뒤 평균, sub는 외지인 많은 구 순
 ok 621 - (b) 광역시는 구들을 날짜별로 더한 뒤 평균, sub는 외지인 많은 구 순
   ---
-  duration_ms: 0.474506
+  duration_ms: 0.366743
   type: 'test'
   ...
 # Subtest: (c) 요즘 뜨는 곳은 growth 높은 순 중 out이 중앙값 이상인 곳만 15개, 한적한 곳은 out 낮은 순 20개(광역시 제외)
 ok 622 - (c) 요즘 뜨는 곳은 growth 높은 순 중 out이 중앙값 이상인 곳만 15개, 한적한 곳은 out 낮은 순 20개(광역시 제외)
   ---
-  duration_ms: 0.96237
+  duration_ms: 0.859492
   type: 'test'
   ...
 # Subtest: (d) 연관 관광지: 이름이 많이 나온 순 최대 6개, 같으면 연관 순위 좋은 순, 자기 자신은 빼고, m은 연관 지역 시·군
 ok 623 - (d) 연관 관광지: 이름이 많이 나온 순 최대 6개, 같으면 연관 순위 좋은 순, 자기 자신은 빼고, m은 연관 지역 시·군
   ---
-  duration_ms: 6.352813
+  duration_ms: 7.424259
   type: 'test'
   ...
 # Subtest: (e) 붐빔: 관광지마다 자료에 있는 마지막 7일 평균, 높은 순 8개
 ok 624 - (e) 붐빔: 관광지마다 자료에 있는 마지막 7일 평균, 높은 순 8개
   ---
-  duration_ms: 0.514931
+  duration_ms: 0.81122
   type: 'test'
   ...
 # Subtest: (f) trendHealth: regions 100곳 이상이어야 내용 있음, 저장소의 자리표시는 내용 없음
 ok 625 - (f) trendHealth: regions 100곳 이상이어야 내용 있음, 저장소의 자리표시는 내용 없음
   ---
-  duration_ms: 1.208648
+  duration_ms: 1.809829
   type: 'test'
   ...
 # Subtest: 기간: 최근 28일은 마지막 날까지, 작년은 364일 전(요일 맞춤) · 기준 달은 지난달부터
 ok 626 - 기간: 최근 28일은 마지막 날까지, 작년은 364일 전(요일 맞춤) · 기준 달은 지난달부터
   ---
-  duration_ms: 0.339474
+  duration_ms: 0.29023
   type: 'test'
   ...
 # Subtest: 광주·전남은 관광공사 옛 번호 12로 오므로 구는 광주(29), 시·군은 이름으로 전남 코드에 맞춘다
 ok 627 - 광주·전남은 관광공사 옛 번호 12로 오므로 구는 광주(29), 시·군은 이름으로 전남 코드에 맞춘다
   ---
-  duration_ms: 0.875335
+  duration_ms: 0.930608
   type: 'test'
   ...
 # Subtest: 요즘 뜨는 곳: 작년보다 두 배 넘게 뛴 곳(행사·집계 변화일 때가 많음)은 순위에서 뺀다
 ok 628 - 요즘 뜨는 곳: 작년보다 두 배 넘게 뛴 곳(행사·집계 변화일 때가 많음)은 순위에서 뺀다
   ---
-  duration_ms: 0.661239
+  duration_ms: 0.764121
   type: 'test'
   ...
 # Subtest: 주제 알아듣기: 뜨는 곳·한적한 곳·많이 안 걷는 곳 표현, 해 뜨는 곳은 아니다
 ok 629 - 주제 알아듣기: 뜨는 곳·한적한 곳·많이 안 걷는 곳 표현, 해 뜨는 곳은 아니다
   ---
-  duration_ms: 2.003761
+  duration_ms: 2.005588
   type: 'test'
   ...
 # Subtest: 요즘 뜨는 곳: hot 순서로 3곳, 가 본 강릉은 뒤로, 안 가본 곳 먼저
 ok 630 - 요즘 뜨는 곳: hot 순서로 3곳, 가 본 강릉은 뒤로, 안 가본 곳 먼저
   ---
-  duration_ms: 138.535665
+  duration_ms: 139.027626
   type: 'test'
   ...
 # Subtest: 요즘 뜨는 곳: 집이 있으면 가까운 곳 가산 (집이 순천이면 여수가 1등, 광역 조건이면 그 안에서만)
 ok 631 - 요즘 뜨는 곳: 집이 있으면 가까운 곳 가산 (집이 순천이면 여수가 1등, 광역 조건이면 그 안에서만)
   ---
-  duration_ms: 18.513433
+  duration_ms: 17.236061
   type: 'test'
   ...
 # Subtest: '우리 집 근처'로 좁히면: 집을 모르면 되묻고, 알면 거리를 크게 본다
 ok 632 - '우리 집 근처'로 좁히면: 집을 모르면 되묻고, 알면 거리를 크게 본다
   ---
-  duration_ms: 29.875793
+  duration_ms: 28.539582
   type: 'test'
   ...
 # Subtest: 한적한 곳: quiet 순서로, 되묻지 않고 답한다 (조용·한산이 지명으로 읽히지 않는다)
 ok 633 - 한적한 곳: quiet 순서로, 되묻지 않고 답한다 (조용·한산이 지명으로 읽히지 않는다)
   ---
-  duration_ms: 23.279575
+  duration_ms: 23.113
   type: 'test'
   ...
 # Subtest: 많이 안 걷는 곳: 무장애 관광지 수 많은 순, 가 본 서울은 뒤로
 ok 634 - 많이 안 걷는 곳: 무장애 관광지 수 많은 순, 가 본 서울은 뒤로
   ---
-  duration_ms: 65.295633
+  duration_ms: 89.686626
   type: 'test'
   ...
 # Subtest: 이어 묻기: 앞 지역이 있어도 요즘 주제는 새로 고르고, 거기라고 하면 그 지역 답
 ok 635 - 이어 묻기: 앞 지역이 있어도 요즘 주제는 새로 고르고, 거기라고 하면 그 지역 답
   ---
-  duration_ms: 21.237909
+  duration_ms: 24.61311
   type: 'test'
   ...
 # Subtest: 자료가 없으면 지어내지 않고 없다고 한다 (규칙형이 끝까지 맡는다)
 ok 636 - 자료가 없으면 지어내지 않고 없다고 한다 (규칙형이 끝까지 맡는다)
   ---
-  duration_ms: 66.364282
+  duration_ms: 58.456472
   type: 'test'
   ...
 # Subtest: 지역 답(개요·볼거리)에 요즘 줄: 뜨는 곳·붐빔·같이 가면 좋은 곳·편하게, 자료 없으면 그 줄이 없다
 ok 637 - 지역 답(개요·볼거리)에 요즘 줄: 뜨는 곳·붐빔·같이 가면 좋은 곳·편하게, 자료 없으면 그 줄이 없다
   ---
-  duration_ms: 3.640392
+  duration_ms: 3.016004
   type: 'test'
   ...
 # Subtest: AI 도구: place_info에 요즘 한 줄, recommend는 주제면 요즘 자료로만, 아니면 후보에 꼬리표
 ok 638 - AI 도구: place_info에 요즘 한 줄, recommend는 주제면 요즘 자료로만, 아니면 후보에 꼬리표
   ---
-  duration_ms: 10.987344
+  duration_ms: 16.466311
   type: 'test'
   ...
 # Subtest: 자료 모양 다듬기: 자리표시·빠진 칸·엉뚱한 값에도 깨지지 않는다
 ok 639 - 자료 모양 다듬기: 자리표시·빠진 칸·엉뚱한 값에도 깨지지 않는다
   ---
-  duration_ms: 1.571914
+  duration_ms: 1.258493
   type: 'test'
   ...
 # Subtest: 꼬리표: 뜨는 곳(왜: 외지인 늘어난 비율)·한적해요, 없으면 빈 목록
 ok 640 - 꼬리표: 뜨는 곳(왜: 외지인 늘어난 비율)·한적해요, 없으면 빈 목록
   ---
-  duration_ms: 0.456046
+  duration_ms: 0.370338
   type: 'test'
   ...
 # Subtest: 붐빔: 20 미만 한적, 50 미만 보통, 그 밖은 붐벼요 · 관광지 이름으로 찾기(띄어쓰기 무시)
 ok 641 - 붐빔: 20 미만 한적, 50 미만 보통, 그 밖은 붐벼요 · 관광지 이름으로 찾기(띄어쓰기 무시)
   ---
-  duration_ms: 0.285151
+  duration_ms: 0.235529
   type: 'test'
   ...
 # Subtest: 같이 가면 좋은 곳: 중복 없이, 없으면 빈 목록 · 카카오맵 검색 링크
 ok 642 - 같이 가면 좋은 곳: 중복 없이, 없으면 빈 목록 · 카카오맵 검색 링크
   ---
-  duration_ms: 0.187257
+  duration_ms: 0.152155
   type: 'test'
   ...
 # Subtest: 기준 날: '10월 20일 기준', 날짜가 없으면 빈 글
 ok 643 - 기준 날: '10월 20일 기준', 날짜가 없으면 빈 글
   ---
-  duration_ms: 0.195426
+  duration_ms: 0.164353
   type: 'test'
   ...
 # Subtest: 한 지역 요약(물어보기·AI 사실용): 있는 칸만 글이 된다
 ok 644 - 한 지역 요약(물어보기·AI 사실용): 있는 칸만 글이 된다
   ---
-  duration_ms: 0.277166
+  duration_ms: 0.227376
   type: 'test'
   ...
 # Subtest: 고르기: 뜨는 곳은 hot 순서, 안 가본 곳 먼저, 집이 있으면 가까운 곳 가산·집은 뺌
 ok 645 - 고르기: 뜨는 곳은 hot 순서, 안 가본 곳 먼저, 집이 있으면 가까운 곳 가산·집은 뺌
   ---
-  duration_ms: 0.615062
+  duration_ms: 0.485129
   type: 'test'
   ...
 # Subtest: 고르기: 한적한 곳은 quiet 순서, 테마·광역 조건(allow)으로 거른다
 ok 646 - 고르기: 한적한 곳은 quiet 순서, 테마·광역 조건(allow)으로 거른다
   ---
-  duration_ms: 0.163518
+  duration_ms: 0.146647
   type: 'test'
   ...
 # Subtest: 고르기: 많이 안 걷는 곳은 무장애 관광지 수 많은 순 (0곳은 뺌), 자료가 없으면 null
 ok 647 - 고르기: 많이 안 걷는 곳은 무장애 관광지 수 많은 순 (0곳은 뺌), 자료가 없으면 null
   ---
-  duration_ms: 0.386297
+  duration_ms: 0.374885
   type: 'test'
   ...
 # Subtest: 해외 첫날: 도착 시각 + 입국·시내까지 1시간 반, 30분 단위로 올림
 ok 648 - 해외 첫날: 도착 시각 + 입국·시내까지 1시간 반, 30분 단위로 올림
   ---
-  duration_ms: 1.386764
+  duration_ms: 1.578627
   type: 'test'
   ...
 # Subtest: 해외 마지막 날: 출발 3시간 전까지만 다님, 30분 단위로 내림
 ok 649 - 해외 마지막 날: 출발 3시간 전까지만 다님, 30분 단위로 내림
   ---
-  duration_ms: 0.242287
+  duration_ms: 0.238463
   type: 'test'
   ...
 # Subtest: 도착 시각이 없으면 출발 시각으로 짐작하고 적어 달라고 한다
 ok 650 - 도착 시각이 없으면 출발 시각으로 짐작하고 적어 달라고 한다
   ---
-  duration_ms: 0.158935
+  duration_ms: 0.217823
   type: 'test'
   ...
 # Subtest: 숙소 체크인·체크아웃 시각이 첫날·마지막 날 줄에 나온다
 ok 651 - 숙소 체크인·체크아웃 시각이 첫날·마지막 날 줄에 나온다
   ---
-  duration_ms: 0.134334
+  duration_ms: 0.180387
   type: 'test'
   ...
 # Subtest: 밤늦게 도착하면 그날은 비운다 (무게 0)
 ok 652 - 밤늦게 도착하면 그날은 비운다 (무게 0)
   ---
-  duration_ms: 0.232943
+  duration_ms: 0.251112
   type: 'test'
   ...
 # Subtest: 국내 기차는 앞뒤 여유가 짧다
 ok 653 - 국내 기차는 앞뒤 여유가 짧다
   ---
-  duration_ms: 0.25492
+  duration_ms: 0.310509
   type: 'test'
   ...
 # Subtest: 갈아타는 비행기는 마지막 편 도착으로, 돌아오는 날은 첫 편 출발로
 ok 654 - 갈아타는 비행기는 마지막 편 도착으로, 돌아오는 날은 첫 편 출발로
   ---
-  duration_ms: 0.326626
+  duration_ms: 0.375976
   type: 'test'
   ...
 # Subtest: 하루의 무게: 반나절이면 1보다 작다
 ok 655 - 하루의 무게: 반나절이면 1보다 작다
   ---
-  duration_ms: 0.257397
+  duration_ms: 0.240766
   type: 'test'
   ...
 # Subtest: 동선 정리: 무게 0인 날엔 아무것도 안 넣고, 반나절 날엔 덜 넣는다
 ok 656 - 동선 정리: 무게 0인 날엔 아무것도 안 넣고, 반나절 날엔 덜 넣는다
   ---
-  duration_ms: 1.188709
+  duration_ms: 1.380383
   type: 'test'
   ...
 # Subtest: 동선 정리: 무게를 안 주면 예전처럼 고르게
 ok 657 - 동선 정리: 무게를 안 주면 예전처럼 고르게
   ---
-  duration_ms: 0.550215
+  duration_ms: 0.609943
   type: 'test'
   ...
 # Subtest: 여행 지도: 해외가 한 곳이라도 있으면 세계 지도 (국내+해외 섞인 여행도 둘 다 보이게)
 ok 658 - 여행 지도: 해외가 한 곳이라도 있으면 세계 지도 (국내+해외 섞인 여행도 둘 다 보이게)
   ---
-  duration_ms: 0.721629
+  duration_ms: 0.75621
   type: 'test'
   ...
 # Subtest: 예보 구간: 20일 남았으면 아직 없음, 12일 남으면 여행 날짜 그대로
 ok 659 - 예보 구간: 20일 남았으면 아직 없음, 12일 남으면 여행 날짜 그대로
   ---
-  duration_ms: 1.545537
+  duration_ms: 1.388365
   type: 'test'
   ...
 # Subtest: 예보 구간: 15일 뒤까지만 걸치면 그날까지, 여행 중이면 오늘부터, 끝났으면 없음
 ok 660 - 예보 구간: 15일 뒤까지만 걸치면 그날까지, 여행 중이면 오늘부터, 끝났으면 없음
   ---
-  duration_ms: 0.245605
+  duration_ms: 0.147619
   type: 'test'
   ...
 # Subtest: 날까지 안 정한 여행·해를 넘기는 여행
 ok 661 - 날까지 안 정한 여행·해를 넘기는 여행
   ---
-  duration_ms: 0.13995
+  duration_ms: 0.150914
   type: 'test'
   ...
 # Subtest: 뒷단: 주소와 풀이
 ok 662 - 뒷단: 주소와 풀이
   ---
-  duration_ms: 0.72459
+  duration_ms: 0.518327
   type: 'test'
   ...
 # Subtest: 날씨 말
 ok 663 - 날씨 말
   ---
-  duration_ms: 0.162287
+  duration_ms: 0.14191
   type: 'test'
   ...
 # Subtest: 사진함용 여행 목록: 다녀온 여행만, 사진함이 그대로 읽는다
 ok 664 - 사진함용 여행 목록: 다녀온 여행만, 사진함이 그대로 읽는다
   ---
-  duration_ms: 1.579554
+  duration_ms: 1.35113
   type: 'test'
   ...
 # Subtest: 시차: 일본 0, 태국 -2, 네팔 -3.25, 파리는 겨울 -8 여름 -7, 뉴욕은 겨울 -14 여름 -13
 ok 665 - 시차: 일본 0, 태국 -2, 네팔 -3.25, 파리는 겨울 -8 여름 -7, 뉴욕은 겨울 -14 여름 -13
   ---
-  duration_ms: 17.629351
+  duration_ms: 21.275711
   type: 'test'
   ...
 # Subtest: 모든 나라에 시간대가 있고 기기가 아는 이름이다
 ok 666 - 모든 나라에 시간대가 있고 기기가 아는 이름이다
   ---
-  duration_ms: 33.26826
+  duration_ms: 60.573009
   type: 'test'
   ...
 # Subtest: 아무것도 안 하고 있으면(작업 없음·커서 없음·손 뗀 지 좀 됨) 새 버전이 오자마자 받는다 — 옛 버전이 남지 않게
 ok 667 - 아무것도 안 하고 있으면(작업 없음·커서 없음·손 뗀 지 좀 됨) 새 버전이 오자마자 받는다 — 옛 버전이 남지 않게
   ---
-  duration_ms: 0.843784
+  duration_ms: 1.06723
   type: 'test'
   ...
 # Subtest: 글·답을 쓰는 중이거나 사진을 올리는 중(작업 중)이면 새 버전이 와도 바로 새로 고치지 않는다
 ok 668 - 글·답을 쓰는 중이거나 사진을 올리는 중(작업 중)이면 새 버전이 와도 바로 새로 고치지 않는다
   ---
-  duration_ms: 0.114846
+  duration_ms: 0.161139
   type: 'test'
   ...
 # Subtest: 입력칸에 커서가 있으면 미룬다 (작업으로 세지 않은 칸이라도)
 ok 669 - 입력칸에 커서가 있으면 미룬다 (작업으로 세지 않은 칸이라도)
   ---
-  duration_ms: 0.068767
+  duration_ms: 0.170623
   type: 'test'
   ...
 # Subtest: 막 도착했을 때 손을 대고 있으면(누르는 중) 바로 바꾸지 않고 다음 기회를 기다린다
 ok 670 - 막 도착했을 때 손을 대고 있으면(누르는 중) 바로 바꾸지 않고 다음 기회를 기다린다
   ---
-  duration_ms: 0.092625
+  duration_ms: 0.143182
   type: 'test'
   ...
 # Subtest: 다음 화면으로 넘어갈 때·숨겼다가 돌아올 때: 작업 중이 아니면 받고, 작업 중이면 또 기다린다
 ok 671 - 다음 화면으로 넘어갈 때·숨겼다가 돌아올 때: 작업 중이 아니면 받고, 작업 중이면 또 기다린다
   ---
-  duration_ms: 0.120491
+  duration_ms: 0.226025
   type: 'test'
   ...
 # Subtest: 띠의 '지금 바꾸기'는 사용자가 고른 것이니 언제든 받는다
 ok 672 - 띠의 '지금 바꾸기'는 사용자가 고른 것이니 언제든 받는다
   ---
-  duration_ms: 0.055059
+  duration_ms: 0.125727
   type: 'test'
   ...
 # Subtest: 커서가 글 쓰는 칸에 있는지: 글상자·글 입력칸·고를 수 있는 칸·편집 영역은 맞고, 단추·체크·본문은 아니다
 ok 673 - 커서가 글 쓰는 칸에 있는지: 글상자·글 입력칸·고를 수 있는 칸·편집 영역은 맞고, 단추·체크·본문은 아니다
   ---
-  duration_ms: 0.171968
+  duration_ms: 0.31125
   type: 'test'
   ...
 # Subtest: 열람 세기 이름: 나라:도시·나라·국내 시군만
 ok 674 - 열람 세기 이름: 나라:도시·나라·국내 시군만
   ---
-  duration_ms: 0.708811
+  duration_ms: 0.896147
   type: 'test'
   ...
 # Subtest: 가는 길 줄은 장소가 아니다
 ok 675 - 가는 길 줄은 장소가 아니다
   ---
-  duration_ms: 0.874087
+  duration_ms: 0.899121
   type: 'test'
   ...
 # Subtest: 일정 종류 → 장소 종류
 ok 676 - 일정 종류 → 장소 종류
   ---
-  duration_ms: 0.305763
+  duration_ms: 0.26331
   type: 'test'
   ...
 # Subtest: 담기 주소에 여행·일정 줄·이름·자리가 들어간다
 ok 677 - 담기 주소에 여행·일정 줄·이름·자리가 들어간다
   ---
-  duration_ms: 0.400838
+  duration_ms: 0.442525
   type: 'test'
   ...
 # Subtest: 고른 길 저장 모양과 글
 ok 678 - 고른 길 저장 모양과 글
   ---
-  duration_ms: 1.326916
+  duration_ms: 1.210131
   type: 'test'
   ...
 # Subtest: 자동차는 출발 한 줄이 없다
 ok 679 - 자동차는 출발 한 줄이 없다
   ---
-  duration_ms: 0.14054
+  duration_ms: 0.099437
   type: 'test'
   ...
 # Subtest: 저장 모양에 목록 안 목록이 없다 (Firestore가 못 담아 저장이 막혔던 일)
 ok 680 - 저장 모양에 목록 안 목록이 없다 (Firestore가 못 담아 저장이 막혔던 일)
   ---
-  duration_ms: 0.19535
+  duration_ms: 0.217662
   type: 'test'
   ...
 # Subtest: 가는 길과 겹치는 일정: 첫날 닿기 전 시각, 마지막 날 떠난 뒤 시각 (들르기·하룻밤 줄은 빼고)
 ok 681 - 가는 길과 겹치는 일정: 첫날 닿기 전 시각, 마지막 날 떠난 뒤 시각 (들르기·하룻밤 줄은 빼고)
   ---
-  duration_ms: 0.860908
+  duration_ms: 0.719825
   type: 'test'
   ...
 # Subtest: 기온에 따라 옷차림
 ok 682 - 기온에 따라 옷차림
   ---
-  duration_ms: 0.949149
+  duration_ms: 1.090304
   type: 'test'
   ...
 # Subtest: 비가 잦으면 우산, 숫자는 반올림
 ok 683 - 비가 잦으면 우산, 숫자는 반올림
   ---
-  duration_ms: 0.208055
+  duration_ms: 0.219465
   type: 'test'
   ...
 # Subtest: 자료가 없거나 달이 이상하면 null
 ok 684 - 자료가 없거나 달이 이상하면 null
   ---
-  duration_ms: 0.092212
+  duration_ms: 0.139917
   type: 'test'
   ...
 # Subtest: 자료 파일이 있으면 세계 도시 대부분을 덮는다
 ok 685 - 자료 파일이 있으면 세계 도시 대부분을 덮는다
   ---
-  duration_ms: 2.388222
+  duration_ms: 3.033159
   type: 'test'
   ...
 # Subtest: 그 지역 가고 싶은 곳이 없으면 새로 만든다
 ok 686 - 그 지역 가고 싶은 곳이 없으면 새로 만든다
   ---
-  duration_ms: 1.348595
+  duration_ms: 1.053028
   type: 'test'
   ...
 # Subtest: 있으면 볼거리는 spots, 먹거리는 foods에 보탠다
 ok 687 - 있으면 볼거리는 spots, 먹거리는 foods에 보탠다
   ---
-  duration_ms: 0.326702
+  duration_ms: 0.244081
   type: 'test'
   ...
 # Subtest: 이미 여행으로 만든 가고 싶은 곳에는 보태지 않는다
 ok 688 - 이미 여행으로 만든 가고 싶은 곳에는 보태지 않는다
   ---
-  duration_ms: 0.124576
+  duration_ms: 0.102932
   type: 'test'
   ...
 # Subtest: 해외 도시는 같은 도시끼리만
 ok 689 - 해외 도시는 같은 도시끼리만
   ---
-  duration_ms: 0.133249
+  duration_ms: 0.13536
   type: 'test'
   ...
 # Subtest: 예정 여행에 이곳이 들어 있으면 그 여행으로 담는다 (다녀온 여행은 아님)
 ok 690 - 예정 여행에 이곳이 들어 있으면 그 여행으로 담는다 (다녀온 여행은 아님)
   ---
-  duration_ms: 0.593815
+  duration_ms: 0.444267
   type: 'test'
   ...
 # Subtest: 투어·티켓 검색 주소: 도시 이름을 안전하게 넣고, 기본은 누를 때마다 고르기
 ok 691 - 투어·티켓 검색 주소: 도시 이름을 안전하게 넣고, 기본은 누를 때마다 고르기
   ---
-  duration_ms: 33.178137
+  duration_ms: 58.103038
   type: 'test'
   ...
 # Subtest: 이름 맞추기: 띄어쓰기·괄호를 빼고 한쪽이 다른 쪽을 품으면 같은 곳
 ok 692 - 이름 맞추기: 띄어쓰기·괄호를 빼고 한쪽이 다른 쪽을 품으면 같은 곳
   ---
-  duration_ms: 0.996951
+  duration_ms: 1.005859
   type: 'test'
   ...
 # Subtest: 남은 곳: 다녀옴 표시와 그 지역 장소 기록 이름은 뺀다
 ok 693 - 남은 곳: 다녀옴 표시와 그 지역 장소 기록 이름은 뺀다
   ---
-  duration_ms: 2.12358
+  duration_ms: 2.143723
   type: 'test'
   ...
 # Subtest: 다녀왔어도 못 간 곳이 남으면 다시 가고 싶어요, 다 가 봤으면 다녀왔어요
 ok 694 - 다녀왔어도 못 간 곳이 남으면 다시 가고 싶어요, 다 가 봤으면 다녀왔어요
   ---
-  duration_ms: 0.469876
+  duration_ms: 0.429125
   type: 'test'
   ...
 # Subtest: 장소 기록 이름은 그 지역 것만
 ok 695 - 장소 기록 이름은 그 지역 것만
   ---
-  duration_ms: 0.233598
+  duration_ms: 0.298302
   type: 'test'
   ...
 # Subtest: 여행의 못 간 일정: 체크 안 한 것만, 숙소·들르기·이동·이미 담은 것은 빼고
 ok 696 - 여행의 못 간 일정: 체크 안 한 것만, 숙소·들르기·이동·이미 담은 것은 빼고
   ---
-  duration_ms: 0.4249
+  duration_ms: 0.497537
   type: 'test'
   ...
 # Subtest: 편집 화면 칩: 다녀옴 표시는 gone, 장소 기록으로 가 본 곳은 rec, 나머지는 없음
 ok 697 - 편집 화면 칩: 다녀옴 표시는 gone, 장소 기록으로 가 본 곳은 rec, 나머지는 없음
   ---
-  duration_ms: 0.571853
+  duration_ms: 2.492569
   type: 'test'
   ...
 # Subtest: 여행 만들기 단추: 아직 안 간 곳과 다시 가고 싶은 곳(못 가 본 곳이 남음)에서 보이고, 계획 중·다 가 본 곳에선 숨는다
 ok 698 - 여행 만들기 단추: 아직 안 간 곳과 다시 가고 싶은 곳(못 가 본 곳이 남음)에서 보이고, 계획 중·다 가 본 곳에선 숨는다
   ---
-  duration_ms: 0.333033
+  duration_ms: 0.309919
   type: 'test'
   ...
 # Subtest: 이름 가르기: "서산 게국지/어리굴젓" → 두 가지, 지역 이름은 떼어 본 것도 함께
 ok 699 - 이름 가르기: "서산 게국지/어리굴젓" → 두 가지, 지역 이름은 떼어 본 것도 함께
   ---
-  duration_ms: 1.590701
+  duration_ms: 3.773836
   type: 'test'
   ...
 # Subtest: 위키백과 요약: 소개·사진·주소. 동음이의 문서와 내용 없는 문서는 버린다
 ok 700 - 위키백과 요약: 소개·사진·주소. 동음이의 문서와 내용 없는 문서는 버린다
   ---
-  duration_ms: 0.515446
+  duration_ms: 0.57396
   type: 'test'
   ...
 # Subtest: 관광공사 사진 여러 장: https로, 같은 사진은 한 번, 8장까지
 ok 701 - 관광공사 사진 여러 장: https로, 같은 사진은 한 번, 8장까지
   ---
-  duration_ms: 0.311435
+  duration_ms: 0.422826
   type: 'test'
   ...
 # Subtest: 위키보이지 목록 틀: 이름·좌표·한 줄·동네, 안쪽 틀이 있어도 끝까지
 ok 702 - 위키보이지 목록 틀: 이름·좌표·한 줄·동네, 안쪽 틀이 있어도 끝까지
   ---
-  duration_ms: 4.338623
+  duration_ms: 3.579608
   type: 'test'
   ...
 # Subtest: 종류만 고르기
 ok 703 - 종류만 고르기
   ---
-  duration_ms: 0.398411
+  duration_ms: 0.252994
   type: 'test'
   ...
 # Subtest: 가격 숫자는 지운다
 ok 704 - 가격 숫자는 지운다
   ---
-  duration_ms: 0.765418
+  duration_ms: 0.511257
   type: 'test'
   ...
 # Subtest: 위키 글씨 풀기
 ok 705 - 위키 글씨 풀기
   ---
-  duration_ms: 0.206068
+  duration_ms: 0.143853
   type: 'test'
   ...
 # Subtest: 구글 로그인 토큰(메일 인증됨)은 통과하고 uid·프로젝트를 돌려준다
 ok 706 - 구글 로그인 토큰(메일 인증됨)은 통과하고 uid·프로젝트를 돌려준다
   ---
-  duration_ms: 1.428611
+  duration_ms: 1.530586
   type: 'test'
   ...
 # Subtest: 메일 인증이 안 된 토큰(이메일로 막 가입한 계정)은 거부한다
 ok 707 - 메일 인증이 안 된 토큰(이메일로 막 가입한 계정)은 거부한다
   ---
-  duration_ms: 0.142169
+  duration_ms: 0.185414
   type: 'test'
   ...
 # Subtest: 메일이 없는 토큰(익명 로그인)도 거부한다
 ok 708 - 메일이 없는 토큰(익명 로그인)도 거부한다
   ---
-  duration_ms: 0.092137
+  duration_ms: 0.151164
   type: 'test'
   ...
 # Subtest: 만료·미래 발급·다른 프로젝트·uid 없음은 거부한다
 ok 709 - 만료·미래 발급·다른 프로젝트·uid 없음은 거부한다
   ---
-  duration_ms: 0.204133
+  duration_ms: 0.2227
   type: 'test'
   ...
 # Subtest: 멤버 확인: 멤버 전용 문서를 토큰의 프로젝트로 읽고, 200만 멤버 · 401/403 아님 · 나머지는 모름
 ok 710 - 멤버 확인: 멤버 전용 문서를 토큰의 프로젝트로 읽고, 200만 멤버 · 401/403 아님 · 나머지는 모름
   ---
-  duration_ms: 0.285624
+  duration_ms: 0.313765
   type: 'test'
   ...
 # Subtest: 캐시: 시간이 지나면 잊고, 개수가 차면 지난 것·오래된 것부터 버린다
 ok 711 - 캐시: 시간이 지나면 잊고, 개수가 차면 지난 것·오래된 것부터 버린다
   ---
-  duration_ms: 0.244615
+  duration_ms: 0.349948
   type: 'test'
   ...
 # Subtest: 분당 횟수: 20번째까지 되고 21번째부터 막히며, 1분이 지나면 다시 된다 · 사람마다 따로
 ok 712 - 분당 횟수: 20번째까지 되고 21번째부터 막히며, 1분이 지나면 다시 된다 · 사람마다 따로
   ---
-  duration_ms: 0.272883
+  duration_ms: 0.32455
   type: 'test'
   ...
 # Subtest: 분당 횟수표가 너무 커지면 지난 창부터 비운다
 ok 713 - 분당 횟수표가 너무 커지면 지난 창부터 비운다
   ---
-  duration_ms: 0.166511
+  duration_ms: 0.15579
   type: 'test'
   ...
 # Subtest: 숙소 후보: 묵는 곳(호텔·게스트하우스)을 먼저, 식당은 뒤로
 ok 714 - 숙소 후보: 묵는 곳(호텔·게스트하우스)을 먼저, 식당은 뒤로
   ---
-  duration_ms: 0.919244
+  duration_ms: 1.224483
   type: 'test'
   ...
 # Subtest: 숙소 후보: 한글 이름이 있으면 한글, 없으면 영어, 그것도 없으면 현지 이름
 ok 715 - 숙소 후보: 한글 이름이 있으면 한글, 없으면 영어, 그것도 없으면 현지 이름
   ---
-  duration_ms: 0.184022
+  duration_ms: 0.263981
   type: 'test'
   ...
 # Subtest: 대만 주소는 큰 곳부터 붙여 쓰고 번지에 號 (택시 기사님께 보여 줄 모양)
 ok 716 - 대만 주소는 큰 곳부터 붙여 쓰고 번지에 號 (택시 기사님께 보여 줄 모양)
   ---
-  duration_ms: 0.102176
+  duration_ms: 0.16187
   type: 'test'
   ...
 # Subtest: 일본 주소는 큰 곳부터 붙여 쓴다
 ok 717 - 일본 주소는 큰 곳부터 붙여 쓴다
   ---
-  duration_ms: 0.106945
+  duration_ms: 0.140929
   type: 'test'
   ...
 # Subtest: 그 밖의 나라는 현지 표기 그대로에서 나라 이름만 뺀다
 ok 718 - 그 밖의 나라는 현지 표기 그대로에서 나라 이름만 뺀다
   ---
-  duration_ms: 0.232962
+  duration_ms: 0.281747
   type: 'test'
   ...
 # Subtest: 같은 이름·같은 자리는 하나만, 많아야 다섯
 ok 719 - 같은 이름·같은 자리는 하나만, 많아야 다섯
   ---
-  duration_ms: 0.255138
+  duration_ms: 0.258383
   type: 'test'
   ...
 # Subtest: 찾는 주소: 현지 말로, 이름·주소 덧붙임, 그 도시 둘레
 ok 720 - 찾는 주소: 현지 말로, 이름·주소 덧붙임, 그 도시 둘레
   ---
-  duration_ms: 0.341589
+  duration_ms: 0.361195
   type: 'test'
   ...
 # Subtest: 카카오 근처 가게: 음식점·카페를 합쳐 가까운 순, 같은 가게는 한 번, 종류·자리·주소·걸어서 몇 분
 ok 721 - 카카오 근처 가게: 음식점·카페를 합쳐 가까운 순, 같은 가게는 한 번, 종류·자리·주소·걸어서 몇 분
   ---
-  duration_ms: 1.449176
+  duration_ms: 1.537215
   type: 'test'
   ...
 # Subtest: 이상한 응답은 빈 목록
 ok 722 - 이상한 응답은 빈 목록
   ---
-  duration_ms: 0.252981
+  duration_ms: 0.221307
   type: 'test'
   ...
 # Subtest: 공개 사본 문서 → 미리보기 재료 (제목·소개·사진은 첫 것·몇 곳·1~3위)
 ok 723 - 공개 사본 문서 → 미리보기 재료 (제목·소개·사진은 첫 것·몇 곳·1~3위)
   ---
-  duration_ms: 1.393392
+  duration_ms: 1.566198
   type: 'test'
   ...
 # Subtest: 미리보기 HTML: og 태그에 제목·설명·그림, 사람은 앱 주소로 넘어간다, 글자는 안전하게
 ok 724 - 미리보기 HTML: og 태그에 제목·설명·그림, 사람은 앱 주소로 넘어간다, 글자는 안전하게
   ---
-  duration_ms: 0.495741
+  duration_ms: 0.558297
   type: 'test'
   ...
 # Subtest: 관광공사 응답 → 가까운 순, 여행코스 빼고, 걸어서 몇 분
 ok 725 - 관광공사 응답 → 가까운 순, 여행코스 빼고, 걸어서 몇 분
   ---
-  duration_ms: 1.602136
+  duration_ms: 1.705194
   type: 'test'
   ...
 # Subtest: 항목이 하나거나 없을 때
 ok 726 - 항목이 하나거나 없을 때
   ---
-  duration_ms: 0.193883
+  duration_ms: 0.190582
   type: 'test'
   ...
 # Subtest: 개요 → 한 줄: 태그 걷고 첫 문장, 길면 줄임
 ok 727 - 개요 → 한 줄: 태그 걷고 첫 문장, 길면 줄임
   ---
-  duration_ms: 0.429116
+  duration_ms: 0.440422
   type: 'test'
   ...
 # Subtest: 관광지 자세히: 가장 가까운 것 고르기(3km 넘으면 없음), 소개 짧게·전체, 이용 시간·쉬는 날
 ok 728 - 관광지 자세히: 가장 가까운 것 고르기(3km 넘으면 없음), 소개 짧게·전체, 이용 시간·쉬는 날
   ---
-  duration_ms: 1.123164
+  duration_ms: 1.179456
   type: 'test'
   ...
 # Subtest: 오픈스트리트맵 근처 가게 풀이: 이름 없는 건 버리고, 우리말 이름이 있으면 먼저, 가까운 순
 ok 729 - 오픈스트리트맵 근처 가게 풀이: 이름 없는 건 버리고, 우리말 이름이 있으면 먼저, 가까운 순
   ---
-  duration_ms: 1.533506
+  duration_ms: 1.235278
   type: 'test'
   ...
 # Subtest: 찾는 말: 반경 안의 식당·카페·빵집, 이름 있는 것만
 ok 730 - 찾는 말: 반경 안의 식당·카페·빵집, 이름 있는 것만
   ---
-  duration_ms: 0.282286
+  duration_ms: 0.195409
   type: 'test'
   ...
 # Subtest: 역 목록: name:ko 먼저, 괄호 떼고 끝에 역, 같은 이름 가까운 점은 하나만, 한글 없는 이름은 뺀다
 ok 731 - 역 목록: name:ko 먼저, 괄호 떼고 끝에 역, 같은 이름 가까운 점은 하나만, 한글 없는 이름은 뺀다
   ---
-  duration_ms: 8.404578
+  duration_ms: 6.184744
   type: 'test'
   ...
 # Subtest: 상가정보 응답 풀이: 지점명은 붙이고, 번호·좌표 없는 줄은 버린다
 ok 732 - 상가정보 응답 풀이: 지점명은 붙이고, 번호·좌표 없는 줄은 버린다
   ---
-  duration_ms: 3.428711
+  duration_ms: 1.584585
   type: 'test'
   ...
 # Subtest: 활용 신청 전이거나 오류면 빈 목록
 ok 733 - 활용 신청 전이거나 오류면 빈 목록
   ---
-  duration_ms: 0.203606
+  duration_ms: 0.139726
   type: 'test'
   ...
 # Subtest: 같은 가게 찾기: 이름이 비슷하고 가까운 곳 (제과·본점·띄어쓰기는 무시)
 ok 734 - 같은 가게 찾기: 이름이 비슷하고 가까운 곳 (제과·본점·띄어쓰기는 무시)
   ---
-  duration_ms: 0.717301
+  duration_ms: 0.639006
   type: 'test'
   ...
 # Subtest: 이름이 달라도, 이름이 같아도 너무 멀면 다른 가게로 본다
 ok 735 - 이름이 달라도, 이름이 같아도 너무 멀면 다른 가게로 본다
   ---
-  duration_ms: 0.43005
+  duration_ms: 0.356017
   type: 'test'
   ...
 # Subtest: 부르는 주소: 기본 반경 100m, json, 키는 그대로
 ok 736 - 부르는 주소: 기본 반경 100m, json, 키는 그대로
   ---
-  duration_ms: 0.444953
+  duration_ms: 0.386182
   type: 'test'
   ...
 # Subtest: 지금 여기는 폰 위치 둘레 150m로 부른다
 ok 737 - 지금 여기는 폰 위치 둘레 150m로 부른다
   ---
-  duration_ms: 0.303433
+  duration_ms: 0.268558
   type: 'test'
   ...
 # Subtest: 유튜브 찾기 풀이: 영상만, 글자 풀기, 썸네일은 중간 크기 먼저
 ok 738 - 유튜브 찾기 풀이: 영상만, 글자 풀기, 썸네일은 중간 크기 먼저
   ---
-  duration_ms: 1.505057
+  duration_ms: 1.674498
   type: 'test'
   ...
 # Subtest: 찾는 말: 이름 + 지역, 너무 길면 자르고 겹치는 지역은 한 번만
 ok 739 - 찾는 말: 이름 + 지역, 너무 길면 자르고 겹치는 지역은 한 번만
   ---
-  duration_ms: 0.203101
+  duration_ms: 0.1686
   type: 'test'
   ...
 # Subtest: 부르는 주소: 영상만, 한국·한국어, 여섯 개
 ok 740 - 부르는 주소: 영상만, 한국·한국어, 여섯 개
   ---
-  duration_ms: 0.370967
+  duration_ms: 0.401594
   type: 'test'
   ...
 # Subtest: 세계 도시 자료: 120곳 이상, 도시 목록과 맞고, 칸이 비지 않는다
 ok 741 - 세계 도시 자료: 120곳 이상, 도시 목록과 맞고, 칸이 비지 않는다
   ---
-  duration_ms: 1.354691
+  duration_ms: 1.426231
   type: 'test'
   ...
 # Subtest: 속성을 조합해 고른다: 7월 + 시원 + 가깝게 → 삿포로·하코다테 같은 곳, 우기는 빠진다
 ok 742 - 속성을 조합해 고른다: 7월 + 시원 + 가깝게 → 삿포로·하코다테 같은 곳, 우기는 빠진다
   ---
-  duration_ms: 1.148394
+  duration_ms: 1.205324
   type: 'test'
   ...
 # Subtest: 달 점수: 좋은 달 2점, 여름 시원 +1, 우기 -2
 ok 743 - 달 점수: 좋은 달 2점, 여름 시원 +1, 우기 -2
   ---
-  duration_ms: 0.12426
+  duration_ms: 0.152216
   type: 'test'
   ...
 # Subtest: 장소에서 도시 자료 찾기, 같은 곳 비교는 도시까지 본다
 ok 744 - 장소에서 도시 자료 찾기, 같은 곳 비교는 도시까지 본다
   ---
-  duration_ms: 0.16202
+  duration_ms: 0.222749
   type: 'test'
   ...
 # Subtest: 비행시간 글
 ok 745 - 비행시간 글
   ---
-  duration_ms: 0.455747
+  duration_ms: 0.57441
   type: 'test'
   ...
 # Subtest: 괄호 속 현지 글자와 로마자를 나눠 뽑는다
 ok 746 - 괄호 속 현지 글자와 로마자를 나눠 뽑는다
   ---
-  duration_ms: 3.145674
+  duration_ms: 3.504848
   type: 'test'
   ...
 # Subtest: 현지 글자가 같으면 같은 곳
 ok 747 - 현지 글자가 같으면 같은 곳
   ---
-  duration_ms: 0.454682
+  duration_ms: 0.528382
   type: 'test'
   ...
 # Subtest: 영어 이름이 거의 같으면 같은 곳
 ok 748 - 영어 이름이 거의 같으면 같은 곳
   ---
-  duration_ms: 0.257393
+  duration_ms: 0.266094
   type: 'test'
   ...
 # Subtest: 흔한 낱말 하나만 겹치면 다른 곳
 ok 749 - 흔한 낱말 하나만 겹치면 다른 곳
   ---
-  duration_ms: 0.134251
+  duration_ms: 0.146447
   type: 'test'
   ...
 # Subtest: 300m 밖이면 이름이 같아도 버린다
 ok 750 - 300m 밖이면 이름이 같아도 버린다
   ---
-  duration_ms: 0.290868
+  duration_ms: 0.259404
   type: 'test'
   ...
 # Subtest: 위키데이터 번호가 같으면 이름이 달라도 같은 곳
 ok 751 - 위키데이터 번호가 같으면 이름이 달라도 같은 곳
   ---
-  duration_ms: 0.148375
+  duration_ms: 0.153006
   type: 'test'
   ...
 # Subtest: 위키보이저 목록에서 위키데이터 번호를 남긴다
 ok 752 - 위키보이저 목록에서 위키데이터 번호를 남긴다
   ---
-  duration_ms: 1.850995
+  duration_ms: 1.806785
   type: 'test'
   ...
 # Subtest: 바로 쓸 수 있는 곳 = OSM 확인 + 한글 이름
 ok 753 - 바로 쓸 수 있는 곳 = OSM 확인 + 한글 이름
   ---
-  duration_ms: 0.827369
+  duration_ms: 0.853213
   type: 'test'
   ...
 # Subtest: 붙여 쓴 로마자도 같은 이름 (Toshodaiji = Tōshōdai-ji)
 ok 754 - 붙여 쓴 로마자도 같은 이름 (Toshodaiji = Tōshōdai-ji)
   ---
-  duration_ms: 0.343958
+  duration_ms: 0.356918
   type: 'test'
   ...
 # Subtest: 넓은 곳(길·영역)은 1km 안이면 같은 곳
 ok 755 - 넓은 곳(길·영역)은 1km 안이면 같은 곳
   ---
-  duration_ms: 0.531166
+  duration_ms: 0.580018
   type: 'test'
   ...
 # Subtest: OSM 꼬리표로 갈래 이름
 ok 756 - OSM 꼬리표로 갈래 이름
   ---
-  duration_ms: 0.530742
+  duration_ms: 0.569412
   type: 'test'
   ...
 # Subtest: 지역 문서에서 도시 링크 뽑기 (Cities·Other destinations·Districts)
 ok 757 - 지역 문서에서 도시 링크 뽑기 (Cities·Other destinations·Districts)
   ---
-  duration_ms: 0.828131
+  duration_ms: 0.862296
   type: 'test'
   ...
 # Subtest: 볼 곳에 담을 갈래: See 전부, Do·Buy는 지도에서 장소로 확인될 때만
 ok 758 - 볼 곳에 담을 갈래: See 전부, Do·Buy는 지도에서 장소로 확인될 때만
   ---
-  duration_ms: 0.33955
+  duration_ms: 0.322798
   type: 'test'
   ...
 1..758
 # tests 758
 # suites 0
-# pass 758
-# fail 0
+# pass 757
+# fail 1
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 14141.582142
+# duration_ms 16231.181931
