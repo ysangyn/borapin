@@ -1,0 +1,14 @@
+관광빅데이터: 로컬 파일에 내용이 없어 실제 주소의 지난 자료를 받아 둡니다 — https://borapin.web.app/data/trend.json (시·군 160곳)
+지난 자료를 두었어요 → src/data/trend.json, public/data/trend.json
+방문자(all) 예시 [{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"3","daywkDivNm":"수요일","touDivCd":"1","touDivNm":"현지인(a)","touNum":"193462.5","baseYmd":"20261111"},{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"3","daywkDivNm":"수요일","touDivCd":"2","touDivNm":"외지인(b)","touNum":"433237.0","baseYmd":"20261111"}] 
+방문자 받는 방식: 전체 한 번에(쪽으로)
+자료가 있는 마지막 날 2026-11-26 (어제보다 30일 전) → 최근 2026-10-30~2026-11-26, 작년 2025-10-31~2025-11-27
+방문자 원본 예시 [{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"5","daywkDivNm":"금요일","touDivCd":"1","touDivNm":"현지인(a)","touNum":"178363.5","baseYmd":"20261030"},{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"5","daywkDivNm":"금요일","touDivCd":"2","touDivNm":"외지인(b)","touNum":"490843.5","baseYmd":"20261030"}]
+방문자: 최근 22596줄 → 시·군 160곳, 작년 22176줄 → 160곳 · 호출 53번
+연관 관광지 기준 달 202611
+연관 관광지 원본 예시 [{"baseYm":"202611","tAtsCd":"3fba20a4125c4816db66636c0cff7b70","tAtsNm":"KT&G상상마당/부산","areaCd":"26","areaNm":"부산광역시","signguCd":"26230","signguNm":"부산진구","rlteTatsCd":"8877984a63c9640ad6a4dec3ef934719","rlteTatsNm":"롯데백화점/부산본점","rlteRegnCd":"26","rlteRegnNm":"부산광역시","rlteSignguCd":"26230","rlteSignguNm":"부산진구","rlteCtgryLclsNm":"관광지","rlteCtgryMclsNm":"쇼핑","rlteCtgrySclsNm":"백화점","rlteRank":"1"},{"baseYm":"202611","tAtsCd":"3fba20a4125c4816db66636c0cff7b70","tAtsNm":"KT&G상상마당/부산","areaCd":"26","areaNm":"부산광역시","signguCd":"26230","signguNm":"부산진구","rlteTatsCd":"c63b5b337225ae746ba52eb7f398aac1","rlteTatsNm":"광안리해수욕장","rlteRegnCd":"26","rlteRegnNm":"부산광역시","rlteSignguCd":"26500","rlteSignguNm":"수영구","rlteCtgryLclsNm":"관광지","rlteCtgryMclsNm":"자연관광","rlteCtgrySclsNm":"자연경관(하천/해양)","rlteRank":"2"}]
+붐빔 원본 예시 [{"baseYmd":"20261226","areaCd":"26","areaNm":"부산광역시","signguCd":"26230","signguNm":"부산진구","tAtsNm":"KT&G 상상마당 부산","cnctrRate":"98.07"},{"baseYmd":"20261227","areaCd":"26","areaNm":"부산광역시","signguCd":"26230","signguNm":"부산진구","tAtsNm":"KT&G 상상마당 부산","cnctrRate":"90.89"}]
+관광빅데이터: 시·군 160곳 (작년 비교 160곳 · 연관 137곳 · 붐빔 137곳) · 호출 556번 · 23초
+요즘 뜨는 곳: 평택시 3%, 논산시 1%, 이천시 0%, 시흥시 0%, 속초시 0%, 오산시 -1%, 안양시 -2%, 군산시 -2%
+한적한 곳: 울릉군 2316, 영양군 4790, 장수군 6944, 양구군 8398, 화천군 10403, 태백시 11865, 봉화군 12448, 의령군 12959
+저장 → src/data/trend.json, public/data/trend.json
