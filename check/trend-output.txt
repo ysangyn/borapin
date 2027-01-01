@@ -1,16 +1,7 @@
 관광빅데이터: 로컬 파일에 내용이 없어 실제 주소의 지난 자료를 받아 둡니다 — https://borapin.web.app/data/trend.json (시·군 160곳)
 지난 자료를 두었어요 → src/data/trend.json, public/data/trend.json
-방문자(all) 예시 [{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"1","daywkDivNm":"월요일","touDivCd":"1","touDivNm":"현지인(a)","touNum":"188247.5","baseYmd":"20261116"},{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"1","daywkDivNm":"월요일","touDivCd":"2","touDivNm":"외지인(b)","touNum":"382336.5","baseYmd":"20261116"}] 
-방문자 받는 방식: 전체 한 번에(쪽으로)
-자료가 있는 마지막 날 2026-12-02 (어제보다 29일 전) → 최근 2026-11-05~2026-12-02, 작년 2025-11-06~2025-12-03
-방문자 원본 예시 [{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"4","daywkDivNm":"목요일","touDivCd":"1","touDivNm":"현지인(a)","touNum":"193872.0","baseYmd":"20261105"},{"signguCode":"11110","signguNm":"종로구","daywkDivCd":"4","daywkDivNm":"목요일","touDivCd":"2","touDivNm":"외지인(b)","touNum":"414421.0","baseYmd":"20261105"}]
-방문자: 최근 22596줄 → 시·군 160곳, 작년 22176줄 → 160곳 · 호출 53번
-연관 관광지 202612: 0줄
-연관 관광지 기준 달 202611
-연관 관광지 원본 예시 [{"baseYm":"202611","tAtsCd":"0d0ef414138405cc56d8c8e0625b9c28","tAtsNm":"K현대미술관","areaCd":"11","areaNm":"서울특별시","signguCd":"11680","signguNm":"강남구","rlteTatsCd":"8a6f8fea74a42dc1c1a0fcf7d658662a","rlteTatsNm":"츠지한/압구정점 [일식]","rlteRegnCd":"11","rlteRegnNm":"서울특별시","rlteSignguCd":"11680","rlteSignguNm":"강남구","rlteCtgryLclsNm":"음식","rlteCtgryMclsNm":"음식","rlteCtgrySclsNm":"외국식","rlteRank":"1"},{"baseYm":"202611","tAtsCd":"0d0ef414138405cc56d8c8e0625b9c28","tAtsNm":"K현대미술관","areaCd":"11","areaNm":"서울특별시","signguCd":"11680","signguNm":"강남구","rlteTatsCd":"185483bb230048dbf6522a596dcd60c3","rlteTatsNm":"일공학원","rlteRegnCd":"11","rlteRegnNm":"서울특별시","rlteSignguCd":"11680","rlteSignguNm":"강남구","rlteCtgryLclsNm":"관광지","rlteCtgryMclsNm":"체험관광","rlteCtgrySclsNm":"체험관광기타","rlteRank":"2"}]
-붐빔 원본 예시 [{"baseYmd":"20270101","areaCd":"11","areaNm":"서울특별시","signguCd":"11680","signguNm":"강남구","tAtsNm":"K현대미술관","cnctrRate":"72.82"},{"baseYmd":"20270102","areaCd":"11","areaNm":"서울특별시","signguCd":"11680","signguNm":"강남구","tAtsNm":"K현대미술관","cnctrRate":"86.96"}]
-areaBasedList1 50: fetch failed
-관광빅데이터: 시·군 160곳 (작년 비교 160곳 · 연관 137곳 · 붐빔 137곳) · 호출 589번 · 87초
-요즘 뜨는 곳: 평택시 3%, 이천시 2%, 시흥시 1%, 논산시 0%, 속초시 0%, 오산시 -1%, 안성시 -1%, 안양시 -1%
-한적한 곳: 울릉군 2036, 영양군 4580, 장수군 6718, 양구군 7963, 화천군 10004, 태백시 11349, 봉화군 11620, 의령군 12781
-저장 → src/data/trend.json, public/data/trend.json
+방문자(all) 예시 [] fetch failed
+방문자 전체 한 번에 방식은 안 돼요: fetch failed
+방문자(area) 예시 [] 
+방문자 광역별 방식은 안 돼요: 0줄
+방문자 자료를 받지 못해 지난 자료 그대로
